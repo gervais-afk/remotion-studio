@@ -1,5 +1,5 @@
-import React from 'react';
-import { AbsoluteFill, Audio, Easing, Sequence, staticFile } from 'remotion';
+import React, { useEffect, useState } from 'react';
+import { AbsoluteFill, Audio, Easing, Sequence, continueRender, delayRender, staticFile, useVideoConfig } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
 import { fade } from '@remotion/transitions/fade';
 import { slide } from '@remotion/transitions/slide';
@@ -46,6 +46,52 @@ const SCENE_COMPONENTS: Record<string, React.FC> = {
 };
 
 /**
+ * L3 — Alignement mot-à-mot réel (scripts/align_narration.py) : détection des
+ * respirations sur les WAV + répartition syllabique intra-clause. Fichier
+ * optionnel (généré localement) : en son absence, repli sur la répartition
+ * proportionnelle par caractères (buildProportionalWords).
+ */
+interface AlignedWord {
+  w: string;
+  startMs: number;
+  endMs: number;
+}
+
+interface AlignedNarration {
+  generator: string;
+  scenes: { id: string; words: AlignedWord[] }[];
+}
+
+const useAlignedNarration = (): AlignedNarration | null => {
+  const [aligned, setAligned] = useState<AlignedNarration | null>(null);
+  useEffect(() => {
+    const handle = delayRender('Alignement mot-à-mot (public/align/narration_aligned.json)');
+    fetch(staticFile('align/narration_aligned.json'))
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error('absent'))))
+      .then((data: AlignedNarration) => setAligned(data))
+      .catch(() => undefined)
+      .finally(() => continueRender(handle));
+  }, []);
+  return aligned;
+};
+
+const buildAlignedWords = (
+  scene: { voiceOffsetFrames: number },
+  alignedScene: { words: AlignedWord[] },
+  fps: number,
+): WordToken[] => {
+  const offsetMs = (scene.voiceOffsetFrames * 1000) / fps;
+  return alignedScene.words.map((word) => {
+    const startFrame = Math.round(((word.startMs + offsetMs) / 1000) * fps);
+    return {
+      word: word.w,
+      startFrame,
+      endFrame: Math.max(startFrame + 2, Math.round(((word.endMs + offsetMs) / 1000) * fps)),
+    };
+  });
+};
+
+/**
  * Transitions en queue de scène (@remotion/transitions).
  *
  * Chaque frontière reçoit une transition de TRANSITION_FRAMES qui recouvre les
@@ -82,6 +128,8 @@ const BOUNDARY_PRESENTATIONS: Record<
 };
 
 export const ArchiCamPresentation: React.FC = () => {
+  const aligned = useAlignedNarration();
+  const { fps } = useVideoConfig();
   const visualScenes = narrationData.scenes.filter((scene) => Boolean(SCENE_COMPONENTS[scene.id]));
   const lastVisualIndex = visualScenes.length - 1;
 
@@ -128,7 +176,12 @@ export const ArchiCamPresentation: React.FC = () => {
           from/duration identiques à narration.json pour chaque scène —
           inchangés par le refactor des transitions visuelles. */}
       {narrationData.scenes.map((scene, index) => {
-        const words = buildProportionalWords(scene.text, scene.voiceDurationFrames, scene.voiceOffsetFrames);
+        // Alignement réel si disponible (respirations calées), sinon proportionnel.
+        const alignedScene = aligned?.scenes.find((entry) => entry.id === scene.id);
+        const words =
+          alignedScene && alignedScene.words.length > 0
+            ? buildAlignedWords(scene, alignedScene, fps)
+            : buildProportionalWords(scene.text, scene.voiceDurationFrames, scene.voiceOffsetFrames);
         return (
           <Sequence
             key={`${scene.id}-audio`}
