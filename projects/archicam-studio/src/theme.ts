@@ -44,19 +44,10 @@ export const F3_SKETCH_SEGMENTS = [
   { x1: 966, y1: 448, x2: 1234, y2: 448, w: 3 },
 ];
 
-/** Données vérifiées via CostEstimate.estimate(residence-verandas) & planche F3 */
-export const VERANDAS_METRICS = {
-  surfaceHabitableNet: '218,3 m²',
-  surfaceHabitableBrut: '244,8 m²',
-  surfaceHorsOeuvre: '303,1 m²',
-  tarifM2: '290 000 FCFA/m²',
-  fourchetteBati: '79,3 M – 101,2 M FCFA',
-  budgetGlobal: '84,9 M – 115,3 M FCFA',
-  parpaings20: '2 979 u',
-  parpaings15: '1 934 u',
-  carrelage: '74,1 m²',
-  dalleToit: '144,5 m²',
-  fidelityDining: '0,855',
-  fidelityLiving: '0,753',
-  fidelityKitchen: '0,756',
-} as const;
+/*
+ * Les métriques Vérandas (surfaces, fourchette FCFA, parpaings, scores de
+ * fidélité) ne vivent plus ici : source unique de vérité dans
+ * `src/generated/metrics.json`, générée par `npm run sync-metrics` depuis
+ * js/costEstimate.js et le manifest.json réels du dépôt plan-to-3d-house.
+ * Consommation typée : `src/metrics.ts`.
+ */
