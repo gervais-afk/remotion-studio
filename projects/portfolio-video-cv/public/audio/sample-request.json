@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "model": "google/gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "text": "Je suis KOA Marie Gervais Nelly. Du génie civil à l’intelligence artificielle, je construis des outils pour comprendre et structurer les données. Découvrez mes projets à Ngaoundéré et sur mon portfolio.",
+  "direction": "Voix masculine adulte, français avec un accent camerounais francophone léger et naturel, sans caricature. Ton chaleureux et professionnel, diction claire, rythme posé mais vivant. Respecter exactement le texte, ne prononcer aucune consigne. Prononcer naturellement les noms camerounais et Ngaoundéré.",
+  "requests": 1,
+  "accentStatus": "Requires human listening validation",
+  "cost": "Not reported/verified",
+  "durationSeconds": 10.64,
+  "file": "public\\audio\\sample-cameroon.src.wav"
+}

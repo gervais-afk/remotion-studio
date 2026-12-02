@@ -1,0 +1,31 @@
+{
+  "name": "gervais-video-cv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CV film éditorial narré, 120 secondes, paysage et mobile",
+  "scripts": {
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "studio": "node scripts/prepare-assets.mjs && remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "stills": "node scripts/prepare-assets.mjs && node scripts/render-stills.mjs",
+    "still:desktop": "node scripts/prepare-assets.mjs && remotion still src/index.ts CV-Desktop out/desktop.png --frame=1260",
+    "still:mobile": "node scripts/prepare-assets.mjs && remotion still src/index.ts CV-Mobile out/mobile.png --frame=2670",
+    "render:desktop": "node scripts/prepare-assets.mjs && remotion render src/index.ts CV-Desktop out/cv-desktop.mp4 --codec=h264 --crf=18",
+    "render:mobile": "node scripts/prepare-assets.mjs && remotion render src/index.ts CV-Mobile out/cv-mobile.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "4.0.529",
+    "@remotion/media-utils": "4.0.529",
+    "@remotion/three": "^4.0.529",
+    "@types/three": "^0.160.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.529",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "typescript": "5.9.3"
+  }
+}

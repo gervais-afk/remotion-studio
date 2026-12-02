@@ -1,0 +1,15 @@
+{
+  "name": "remotion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Studio central Remotion (node_modules unique partagé entre tous les projets vidéo)",
+  "workspaces": [
+    "projects/*"
+  ],
+  "scripts": {
+    "studio:archicam": "npm --workspace=archicam-studio-video run studio",
+    "build:archicam": "npm --workspace=archicam-studio-video run build",
+    "studio:k1": "npm --workspace=k1-remotion-motion-design run start",
+    "studio:cv": "npm --workspace=gervais-video-cv run studio"
+  }
+}

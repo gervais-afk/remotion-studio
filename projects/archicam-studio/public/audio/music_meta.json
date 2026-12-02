@@ -1,0 +1,8 @@
+{
+  "file": "audio/archicam_theme.wav",
+  "sampleRate": 48000,
+  "channels": 2,
+  "bpm": 90.0,
+  "durationSeconds": 96.0,
+  "framesPerBeatAt30Fps": 20
+}

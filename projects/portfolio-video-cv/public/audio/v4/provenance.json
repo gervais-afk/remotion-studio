@@ -1,0 +1,9 @@
+{
+  "type": "Original procedural composition (Node, scripts/build-v4-audio.mjs)",
+  "externalSamples": false,
+  "externalApiCalls": 0,
+  "bpm": 112.5,
+  "key": "D minor",
+  "narration": "Existing normalized sentences reused unchanged; no new TTS call",
+  "loudnessTarget": "-14 LUFS integrated, sample-peak limited at -1.5 dBFS"
+}

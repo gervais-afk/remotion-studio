@@ -1,0 +1,19 @@
+{
+  "model": "google/veo-3.1-fast",
+  "clips": {
+    "veo_f3_croquis_vers_3d": {
+      "jobId": "gen-vid-1796225782-TyprcOc0TOqqgqvwoPU1",
+      "status": "completed",
+      "file": "veo_f3_croquis_vers_3d.mp4",
+      "cost": 0.4,
+      "size": 2888286
+    },
+    "veo_f3_facade_vivante": {
+      "jobId": "gen-vid-1796225894-pGnxLYpcmrOt5VEP3Abb",
+      "status": "completed",
+      "file": "veo_f3_facade_vivante.mp4",
+      "cost": 0.4,
+      "size": 8869302
+    }
+  }
+}

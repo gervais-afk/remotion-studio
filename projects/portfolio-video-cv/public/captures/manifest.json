@@ -1,0 +1,203 @@
+{
+  "recordedAt": "2026-11-16T13:27:09.944289+00:00",
+  "source": "https://portfolio-gervais.vercel.app",
+  "kind": "Real browser recordings; guided scrolling, no application functionality simulated.",
+  "recordings": [
+    {
+      "id": "desktop-portfolio",
+      "url": "https://portfolio-gervais.vercel.app/?lang=fr",
+      "file": "captures/desktop-portfolio.webm",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "markers": [
+        {
+          "label": "intro",
+          "secondsFromReady": 0.021
+        },
+        {
+          "label": "projects",
+          "secondsFromReady": 2.257
+        },
+        {
+          "label": "project-k1",
+          "secondsFromReady": 5.763
+        },
+        {
+          "label": "project-archi",
+          "secondsFromReady": 13.668
+        },
+        {
+          "label": "project-dataset",
+          "secondsFromReady": 31.019
+        },
+        {
+          "label": "project-sovereign",
+          "secondsFromReady": 39.798
+        },
+        {
+          "label": "project-asu",
+          "secondsFromReady": 45.399
+        },
+        {
+          "label": "project-vigie",
+          "secondsFromReady": 50.811
+        },
+        {
+          "label": "about",
+          "secondsFromReady": 56.106
+        },
+        {
+          "label": "skills",
+          "secondsFromReady": 59.488
+        },
+        {
+          "label": "resources",
+          "secondsFromReady": 62.855
+        },
+        {
+          "label": "contact",
+          "secondsFromReady": 66.253
+        },
+        {
+          "label": "end",
+          "secondsFromReady": 69.88
+        }
+      ],
+      "pageErrors": [],
+      "videoIncludesInitialLoad": true,
+      "note": "Marker times relative to ready state, not exact encoded-video timestamps."
+    },
+    {
+      "id": "desktop-cv",
+      "url": "https://portfolio-gervais.vercel.app/cv.html?lang=fr",
+      "file": "captures/desktop-cv.webm",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "markers": [
+        {
+          "label": "intro",
+          "secondsFromReady": 0.004
+        },
+        {
+          "label": "cv-409",
+          "secondsFromReady": 2.032
+        },
+        {
+          "label": "end",
+          "secondsFromReady": 7.111
+        }
+      ],
+      "pageErrors": [],
+      "videoIncludesInitialLoad": true,
+      "note": "Marker times relative to ready state, not exact encoded-video timestamps."
+    },
+    {
+      "id": "mobile-portfolio",
+      "url": "https://portfolio-gervais.vercel.app/?lang=fr",
+      "file": "captures/mobile-portfolio.webm",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "markers": [
+        {
+          "label": "intro",
+          "secondsFromReady": 0.007
+        },
+        {
+          "label": "projects",
+          "secondsFromReady": 1.946
+        },
+        {
+          "label": "project-k1",
+          "secondsFromReady": 5.394
+        },
+        {
+          "label": "project-archi",
+          "secondsFromReady": 18.257
+        },
+        {
+          "label": "project-dataset",
+          "secondsFromReady": 31.669
+        },
+        {
+          "label": "project-sovereign",
+          "secondsFromReady": 39.367
+        },
+        {
+          "label": "project-asu",
+          "secondsFromReady": 44.748
+        },
+        {
+          "label": "project-vigie",
+          "secondsFromReady": 50.113
+        },
+        {
+          "label": "about",
+          "secondsFromReady": 55.427
+        },
+        {
+          "label": "skills",
+          "secondsFromReady": 58.806
+        },
+        {
+          "label": "resources",
+          "secondsFromReady": 62.171
+        },
+        {
+          "label": "contact",
+          "secondsFromReady": 65.537
+        },
+        {
+          "label": "end",
+          "secondsFromReady": 68.988
+        }
+      ],
+      "pageErrors": [],
+      "videoIncludesInitialLoad": true,
+      "note": "Marker times relative to ready state, not exact encoded-video timestamps."
+    },
+    {
+      "id": "mobile-cv",
+      "url": "https://portfolio-gervais.vercel.app/cv.html?lang=fr",
+      "file": "captures/mobile-cv.webm",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "markers": [
+        {
+          "label": "intro",
+          "secondsFromReady": 0.007
+        },
+        {
+          "label": "cv-590",
+          "secondsFromReady": 2.018
+        },
+        {
+          "label": "cv-1180",
+          "secondsFromReady": 4.275
+        },
+        {
+          "label": "cv-1770",
+          "secondsFromReady": 6.541
+        },
+        {
+          "label": "cv-1930",
+          "secondsFromReady": 8.806
+        },
+        {
+          "label": "end",
+          "secondsFromReady": 13.588
+        }
+      ],
+      "pageErrors": [],
+      "videoIncludesInitialLoad": true,
+      "note": "Marker times relative to ready state, not exact encoded-video timestamps."
+    }
+  ]
+}

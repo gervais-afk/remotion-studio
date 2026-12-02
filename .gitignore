@@ -1,0 +1,30 @@
+# Dependencies & Remotion caches/renders
+node_modules/
+**/node_modules/
+.remotion/
+**/.remotion/
+out/
+**/out/
+dist/
+**/dist/
+.cache/
+__pycache__/
+*.pyc
+
+# Heavy audio & video binaries (reproduced locally via scripts/)
+*.mp4
+*.webm
+*.mov
+*.avi
+*.wav
+*.mp3
+
+# Standalone repository already tracked separately on GitHub (gervais-afk/k1-mathinfo-remotion-showcase)
+projects/k1-mathinfo/
+
+# Secrets & OS files
+.env
+.env.*
+*.key
+.DS_Store
+Thumbs.db

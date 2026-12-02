@@ -1,0 +1,198 @@
+{
+  "fps": 30,
+  "durationInFrames": 3627,
+  "durationSeconds": 120.9,
+  "scenes": [
+    {
+      "id": "intro",
+      "start": 0,
+      "end": 8.8,
+      "label": "Rencontre"
+    },
+    {
+      "id": "parcours",
+      "start": 8.8,
+      "end": 23.8,
+      "label": "Parcours"
+    },
+    {
+      "id": "portfolio",
+      "start": 23.8,
+      "end": 36.8,
+      "label": "Portfolio"
+    },
+    {
+      "id": "k1",
+      "start": 36.8,
+      "end": 55.9,
+      "label": "K1-MathInfo"
+    },
+    {
+      "id": "archi",
+      "start": 55.9,
+      "end": 70.9,
+      "label": "Archi Cam AI"
+    },
+    {
+      "id": "dataset",
+      "start": 70.9,
+      "end": 85.9,
+      "label": "Dataset Automator"
+    },
+    {
+      "id": "cv",
+      "start": 85.9,
+      "end": 102.9,
+      "label": "CV mobile"
+    },
+    {
+      "id": "contacts",
+      "start": 102.9,
+      "end": 120.9,
+      "label": "Échangeons"
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.453333,
+      "end": 3.853333,
+      "text": "Je suis KOA Marie Gervais Nelly, basé au Cameroun.",
+      "file": "audio/narration/01-d8487fa3b602d80f.src.wav",
+      "durationSeconds": 3.4
+    },
+    {
+      "start": 4.306667,
+      "end": 8.346667,
+      "text": "Je développe des outils de recherche documentaire et d’automatisation Data.",
+      "file": "audio/narration/02-5b8663f180143339.src.wav",
+      "durationSeconds": 4.04
+    },
+    {
+      "start": 9.58,
+      "end": 13.06,
+      "text": "Le génie civil m’a appris à structurer un problème.",
+      "file": "audio/narration/03-02d5dda2a174b08c.src.wav",
+      "durationSeconds": 3.48
+    },
+    {
+      "start": 13.84,
+      "end": 17.96,
+      "text": "La sûreté aéroportuaire, à documenter et à vérifier.",
+      "file": "audio/narration/04-06fb6f5577286717.src.wav",
+      "durationSeconds": 4.12
+    },
+    {
+      "start": 18.74,
+      "end": 23.02,
+      "text": "En Master d’IA appliquée, je prolonge cette rigueur dans mes projets.",
+      "file": "audio/narration/05-5a2818f6621ec1ff.src.wav",
+      "durationSeconds": 4.28
+    },
+    {
+      "start": 24.666667,
+      "end": 29.026667,
+      "text": "Mon portfolio rassemble mes projets, leur contexte et leurs limites.",
+      "file": "audio/narration/06-d0596fc73dbefccf.src.wav",
+      "durationSeconds": 4.36
+    },
+    {
+      "start": 29.893333,
+      "end": 35.933333,
+      "text": "Recherche documentaire, outils métier et automatisation : trois terrains complémentaires.",
+      "file": "audio/narration/07-84a62337195fcdcf.src.wav",
+      "durationSeconds": 6.04
+    },
+    {
+      "start": 37.255,
+      "end": 42.095,
+      "text": "K1-MathInfo est un projet de Master réalisé avec ABDOUL AZIZ Hamadou.",
+      "file": "audio/narration/08-fa9ccc30c69e8906.src.wav",
+      "durationSeconds": 4.84
+    },
+    {
+      "start": 42.55,
+      "end": 48.31,
+      "text": "Le corpus réunit 525 travaux universitaires, de 2010 à 2026.",
+      "file": "audio/narration/09-c92053d6ab54211e.src.wav",
+      "durationSeconds": 5.76
+    },
+    {
+      "start": 48.765,
+      "end": 55.445,
+      "text": "Recherche hybride, références et recommandations explicables ; la pertinence dépend du corpus.",
+      "file": "audio/narration/10-536b44867ed9feca.src.wav",
+      "durationSeconds": 6.68
+    },
+    {
+      "start": 57.086667,
+      "end": 62.046667,
+      "text": "Archi Cam AI relie mon parcours en génie civil à l’intelligence artificielle.",
+      "file": "audio/narration/11-dc9013237853b022.src.wav",
+      "durationSeconds": 4.96
+    },
+    {
+      "start": 63.233333,
+      "end": 69.713333,
+      "text": "Métrés et estimation : des outils à vérifier par un professionnel, pas une conformité garantie.",
+      "file": "audio/narration/12-bcd2708e4cc46511.src.wav",
+      "durationSeconds": 6.48
+    },
+    {
+      "start": 72.673333,
+      "end": 78.113333,
+      "text": "Dataset Automator explore un workflow de préparation et de comparaison de modèles.",
+      "file": "audio/narration/13-1bd933b2a58cb9f3.src.wav",
+      "durationSeconds": 5.44
+    },
+    {
+      "start": 79.886667,
+      "end": 84.126667,
+      "text": "C’est un prototype individuel : certaines vues et métriques sont simulées.",
+      "file": "audio/narration/14-341d44b926d7c6f2.src.wav",
+      "durationSeconds": 4.24
+    },
+    {
+      "start": 86.7,
+      "end": 91.3,
+      "text": "Mon CV présente mon expérience, ma formation et mes compétences.",
+      "file": "audio/narration/15-70df89530c74b01a.src.wav",
+      "durationSeconds": 4.6
+    },
+    {
+      "start": 92.1,
+      "end": 97.06,
+      "text": "Python, TypeScript et SQL, au service de solutions documentées.",
+      "file": "audio/narration/16-c0ced356d4f2e145.src.wav",
+      "durationSeconds": 4.96
+    },
+    {
+      "start": 97.86,
+      "end": 102.1,
+      "text": "Les projets universitaires et personnels restent distingués des missions clients.",
+      "file": "audio/narration/17-31d12e3c9dc91466.src.wav",
+      "durationSeconds": 4.24
+    },
+    {
+      "start": 104.73,
+      "end": 109.01,
+      "text": "Une opportunité IA et Data, une mission ou une collaboration ?",
+      "file": "audio/narration/18-135740a215dd861d.src.wav",
+      "durationSeconds": 4.28
+    },
+    {
+      "start": 110.84,
+      "end": 114.28,
+      "text": "Retrouvez mon travail sur mon portfolio et sur GitHub.",
+      "file": "audio/narration/19-30e8efec8fe45305.src.wav",
+      "durationSeconds": 3.44
+    },
+    {
+      "start": 116.11,
+      "end": 119.07,
+      "text": "Un besoin concret ? Commençons par en parler.",
+      "file": "audio/narration/20-e0b36b2fe55b968f.src.wav",
+      "durationSeconds": 2.96
+    }
+  ],
+  "timing": "Sentence-level boundaries from actual generated WAV duration; no claimed word-level forced alignment. Listening review still required."
+}

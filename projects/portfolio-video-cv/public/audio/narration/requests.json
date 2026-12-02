@@ -1,0 +1,187 @@
+{
+  "model": "google/gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "attempts": [
+    {
+      "id": 1,
+      "digest": "d8487fa3b602d80f",
+      "text": "Je suis KOA Marie Gervais Nelly, basé au Cameroun.",
+      "status": "success",
+      "requests": 1,
+      "file": "01-d8487fa3b602d80f.src.wav",
+      "durationSeconds": 3.4
+    },
+    {
+      "id": 2,
+      "digest": "5b8663f180143339",
+      "text": "Je développe des outils de recherche documentaire et d’automatisation Data.",
+      "status": "success",
+      "requests": 1,
+      "file": "02-5b8663f180143339.src.wav",
+      "durationSeconds": 4.04
+    },
+    {
+      "id": 3,
+      "digest": "02d5dda2a174b08c",
+      "text": "Le génie civil m’a appris à structurer un problème.",
+      "status": "success",
+      "requests": 1,
+      "file": "03-02d5dda2a174b08c.src.wav",
+      "durationSeconds": 3.48
+    },
+    {
+      "id": 4,
+      "digest": "06fb6f5577286717",
+      "text": "La sûreté aéroportuaire, à documenter et à vérifier.",
+      "status": "success",
+      "requests": 1,
+      "file": "04-06fb6f5577286717.src.wav",
+      "durationSeconds": 4.12
+    },
+    {
+      "id": 5,
+      "digest": "5a2818f6621ec1ff",
+      "text": "En Master d’IA appliquée, je prolonge cette rigueur dans mes projets.",
+      "status": "success",
+      "requests": 1,
+      "file": "05-5a2818f6621ec1ff.src.wav",
+      "durationSeconds": 4.28
+    },
+    {
+      "id": 6,
+      "digest": "d0596fc73dbefccf",
+      "text": "Mon portfolio rassemble mes projets, leur contexte et leurs limites.",
+      "status": "success",
+      "requests": 1,
+      "file": "06-d0596fc73dbefccf.src.wav",
+      "durationSeconds": 4.36
+    },
+    {
+      "id": 7,
+      "digest": "84a62337195fcdcf",
+      "text": "Recherche documentaire, outils métier et automatisation : trois terrains complémentaires.",
+      "status": "success",
+      "requests": 1,
+      "file": "07-84a62337195fcdcf.src.wav",
+      "durationSeconds": 6.04
+    },
+    {
+      "id": 8,
+      "digest": "fa9ccc30c69e8906",
+      "text": "K1-MathInfo est un projet de Master réalisé avec ABDOUL AZIZ Hamadou.",
+      "status": "success",
+      "requests": 1,
+      "file": "08-fa9ccc30c69e8906.src.wav",
+      "durationSeconds": 4.84
+    },
+    {
+      "id": 9,
+      "digest": "c92053d6ab54211e",
+      "text": "Le corpus réunit 525 travaux universitaires, de 2010 à 2026.",
+      "status": "success",
+      "requests": 1,
+      "file": "09-c92053d6ab54211e.src.wav",
+      "durationSeconds": 5.76
+    },
+    {
+      "id": 10,
+      "digest": "536b44867ed9feca",
+      "text": "Recherche hybride, références et recommandations explicables ; la pertinence dépend du corpus.",
+      "status": "success",
+      "requests": 1,
+      "file": "10-536b44867ed9feca.src.wav",
+      "durationSeconds": 6.68
+    },
+    {
+      "id": 11,
+      "digest": "dc9013237853b022",
+      "text": "Archi Cam AI relie mon parcours en génie civil à l’intelligence artificielle.",
+      "status": "success",
+      "requests": 1,
+      "file": "11-dc9013237853b022.src.wav",
+      "durationSeconds": 4.96
+    },
+    {
+      "id": 12,
+      "digest": "bcd2708e4cc46511",
+      "text": "Métrés et estimation : des outils à vérifier par un professionnel, pas une conformité garantie.",
+      "status": "success",
+      "requests": 1,
+      "file": "12-bcd2708e4cc46511.src.wav",
+      "durationSeconds": 6.48
+    },
+    {
+      "id": 13,
+      "digest": "1bd933b2a58cb9f3",
+      "text": "Dataset Automator explore un workflow de préparation et de comparaison de modèles.",
+      "status": "success",
+      "requests": 1,
+      "file": "13-1bd933b2a58cb9f3.src.wav",
+      "durationSeconds": 5.44
+    },
+    {
+      "id": 14,
+      "digest": "341d44b926d7c6f2",
+      "text": "C’est un prototype individuel : certaines vues et métriques sont simulées.",
+      "status": "success",
+      "requests": 1,
+      "file": "14-341d44b926d7c6f2.src.wav",
+      "durationSeconds": 4.24
+    },
+    {
+      "id": 15,
+      "digest": "70df89530c74b01a",
+      "text": "Mon CV présente mon expérience, ma formation et mes compétences.",
+      "status": "success",
+      "requests": 1,
+      "file": "15-70df89530c74b01a.src.wav",
+      "durationSeconds": 4.6
+    },
+    {
+      "id": 16,
+      "digest": "c0ced356d4f2e145",
+      "text": "Python, TypeScript et SQL, au service de solutions documentées.",
+      "status": "success",
+      "requests": 1,
+      "file": "16-c0ced356d4f2e145.src.wav",
+      "durationSeconds": 4.96
+    },
+    {
+      "id": 17,
+      "digest": "31d12e3c9dc91466",
+      "text": "Les projets universitaires et personnels restent distingués des missions clients.",
+      "status": "success",
+      "requests": 1,
+      "file": "17-31d12e3c9dc91466.src.wav",
+      "durationSeconds": 4.24
+    },
+    {
+      "id": 18,
+      "digest": "135740a215dd861d",
+      "text": "Une opportunité IA et Data, une mission ou une collaboration ?",
+      "status": "success",
+      "requests": 1,
+      "file": "18-135740a215dd861d.src.wav",
+      "durationSeconds": 4.28
+    },
+    {
+      "id": 19,
+      "digest": "30e8efec8fe45305",
+      "text": "Retrouvez mon travail sur mon portfolio et sur GitHub.",
+      "status": "success",
+      "requests": 1,
+      "file": "19-30e8efec8fe45305.src.wav",
+      "durationSeconds": 3.44
+    },
+    {
+      "id": 20,
+      "digest": "e0b36b2fe55b968f",
+      "text": "Un besoin concret ? Commençons par en parler.",
+      "status": "success",
+      "requests": 1,
+      "file": "20-e0b36b2fe55b968f.src.wav",
+      "durationSeconds": 2.96
+    }
+  ],
+  "price": "not reported/verified"
+}

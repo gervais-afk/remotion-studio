@@ -1,0 +1,96 @@
+{
+  "type": "Editorial selections from user recordings; original audio removed. Accelerations labeled onscreen; no real-time performance claims.",
+  "sources": {
+    "archi": {
+      "source": "video á acelerer pour archicam ai.mp4",
+      "sourceSha256": "5870f437ed764b3060331c3833a652a2f6df50a0144cd32eaa2dca7a7854f181",
+      "file": "captures-v2/archi.mp4",
+      "segments": [
+        {
+          "sourceStart": 1,
+          "sourceEnd": 9,
+          "speed": 1.5,
+          "start": 0,
+          "end": 5.333333333333333
+        },
+        {
+          "sourceStart": 12,
+          "sourceEnd": 22,
+          "speed": 2,
+          "start": 5.333333333333333,
+          "end": 10.333333333333332
+        },
+        {
+          "sourceStart": 23,
+          "sourceEnd": 30,
+          "speed": 1.5,
+          "start": 10.333333333333332,
+          "end": 15.0
+        }
+      ],
+      "durationSeconds": 15.0,
+      "originalPreserved": true
+    },
+    "k1": {
+      "source": "video á acelerer pour k1 math infos.mp4",
+      "sourceSha256": "c1b8ecb7cd0fa0cb9c3960731cef54ac55f1c2d1302efe647847de77d71cf501",
+      "file": "captures-v2/k1.mp4",
+      "segments": [
+        {
+          "sourceStart": 0.5,
+          "sourceEnd": 15.5,
+          "speed": 1,
+          "start": 0,
+          "end": 15.0
+        },
+        {
+          "sourceStart": 32,
+          "sourceEnd": 37.125,
+          "speed": 1.25,
+          "start": 15.0,
+          "end": 19.1
+        }
+      ],
+      "durationSeconds": 19.1,
+      "originalPreserved": true
+    },
+    "dataset": {
+      "source": "video á acelerer pour dataset automator.mp4",
+      "sourceSha256": "323a2e90381c67adcecd65ccacbd8c641452b2946bc474851c097d86b34839aa",
+      "file": "captures-v2/dataset.mp4",
+      "segments": [
+        {
+          "sourceStart": 9,
+          "sourceEnd": 16,
+          "speed": 1,
+          "start": 0,
+          "end": 7
+        },
+        {
+          "sourceStart": 22,
+          "sourceEnd": 31.8,
+          "speed": 1.25,
+          "start": 7,
+          "end": 14.84
+        }
+      ],
+      "durationSeconds": 15,
+      "originalPreserved": true,
+      "tailHoldSeconds": 0.16,
+      "privacyMask": {"x": 0, "y": 0, "width": 360, "height": 96},
+      "privacyNote": "Removed source 16–22 seconds after review found credential fragments. No credential values transcribed."
+    },
+    "desktop-portfolio": {
+      "file": "captures-v2/desktop-portfolio.mp4",
+      "sourceStartSeconds": 6,
+      "durationSeconds": 13,
+      "reason": "Exclude initial browser loading; inspected source frames."
+    },
+    "mobile-portfolio": {
+      "file": "captures-v2/mobile-portfolio.mp4",
+      "sourceStartSeconds": 6,
+      "durationSeconds": 13,
+      "reason": "Exclude initial browser loading; inspected source frames."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "model": "google/gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "entries": {
+    "9db5aa096597f9f4": {
+      "status": "success",
+      "file": "01_s1_accroche_9db5aa096597f9f4.wav",
+      "durationSeconds": 8.64,
+      "text": "Un croquis au stylo sur la table, ou un plan d’exécution. En quelques secondes avec ArchiCam Studio, toute votre présentation client prend vie."
+    },
+    "4d63bbe5c3d6b4cb": {
+      "status": "success",
+      "file": "02_s2_editeur_4d63bbe5c3d6b4cb.wav",
+      "durationSeconds": 7.12,
+      "text": "Importez vos planches et naviguez instantanément entre plan coté et maquette trois D temps réel, du rez-de-chaussée jusqu’à l’étage."
+    },
+    "02a546de90a8bce5": {
+      "status": "success",
+      "file": "03_s3_visite_veo_02a546de90a8bce5.wav",
+      "durationSeconds": 8.77,
+      "text": "Faites explorer chaque espace comme si votre client y habitait déjà : de la villa F trois dessinée à la main jusqu’aux vérandas baignées de lumière."
+    },
+    "3aa35aab4021a6cf": {
+      "status": "success",
+      "file": "04_s4_photorealisme_3aa35aab4021a6cf.wav",
+      "durationSeconds": 9.28,
+      "text": "Chaque rendu photoréaliste respecte vos murs, vos ouvertures et vos proportions, validé automatiquement par notre contrôle de fidélité géométrique."
+    },
+    "8876c138979305c9": {
+      "status": "success",
+      "file": "05_s5_devis_planche_8876c138979305c9.wav",
+      "durationSeconds": 8.8,
+      "text": "En un clic, le métré complet en francs CFA chiffre vos parpaings et vos lots, tandis que la planche maquette F trois réunit plans, matériaux et perspectives."
+    },
+    "2b90cdcf8510c27f": {
+      "status": "success",
+      "file": "06_s6_portail_2b90cdcf8510c27f.wav",
+      "durationSeconds": 9.15,
+      "text": "Partagez un portail clair pour valider chaque décision sereinement. ArchiCam Studio : dessinez, chiffrez, impressionnez."
+    }
+  }
+}

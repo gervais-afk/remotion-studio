@@ -1,0 +1,9 @@
+{
+  "type": "Original procedural synthesis",
+  "externalSamples": false,
+  "externalApiCalls": 0,
+  "durationSeconds": 120,
+  "bpm": 92,
+  "status": "Draft for listening approval; not yet mixed with narration",
+  "script": "scripts/generate_music.py"
+}
