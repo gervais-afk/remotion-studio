@@ -1,0 +1,390 @@
+{
+  "generator": "sync_project_metrics.mjs",
+  "sources": {
+    "project": "plan-to-3d-house · projects/residence-verandas/project.json",
+    "costEstimate": "plan-to-3d-house · js/costEstimate.js · CostEstimate.estimate(project, {})",
+    "manifest": "plan-to-3d-house · projects/residence-verandas/generated/manifest.json",
+    "estimateInput": "réglages par défaut de l’atelier — LeFisk (août 2026) · Moyen standing · annexes × 0,5 · imprévus 10 % (réglages résolus dans estimate.settings)"
+  },
+  "project": {
+    "name": "Résidence des Vérandas",
+    "slug": "residence-verandas",
+    "subtitle": "Maison R+1 · Deux niveaux ouverts sur les vérandas",
+    "levels": 2,
+    "wallHeight": 2.85,
+    "floorHeight": 3,
+    "footprint": {
+      "x": 11.6,
+      "z": 11.6
+    }
+  },
+  "counts": {
+    "walls": 22,
+    "rooms": 19,
+    "columns": 8,
+    "canopies": 2,
+    "stairwells": 1,
+    "furniture": 35,
+    "doors": 12,
+    "windows": 18
+  },
+  "surfaces": {
+    "habitableNet": 218.3,
+    "habitableGross": 244.8,
+    "horsOeuvre": 303.1
+  },
+  "estimate": {
+    "perM2": 290000,
+    "profileLabel": "LeFisk (août 2026) · Moyen standing",
+    "built": {
+      "low": 79329404,
+      "mid": 88067691.25,
+      "high": 101175122.125
+    },
+    "overall": {
+      "low": 84904157.875,
+      "high": 115310604.25
+    },
+    "lots": [
+      {
+        "id": "gros-oeuvre",
+        "label": "Gros œuvre (fondations, élévation, dalle ou toiture)",
+        "low": 39322293,
+        "mid": 43691436,
+        "high": 50245152
+      },
+      {
+        "id": "finitions",
+        "label": "Second œuvre et finitions",
+        "low": 32172785,
+        "mid": 35747539,
+        "high": 41109670
+      },
+      {
+        "id": "imprevus",
+        "label": "Imprévus (10 %)",
+        "low": 7149508,
+        "mid": 7943898,
+        "high": 9135482
+      },
+      {
+        "id": "permis",
+        "label": "Permis de bâtir — Douala",
+        "low": 684819,
+        "mid": 684819,
+        "high": 684819
+      }
+    ],
+    "materials": [
+      {
+        "id": "parpaing-20",
+        "label": "Parpaings creux de 20 (murs extérieurs)",
+        "quantity": 2979,
+        "unit": "u",
+        "unitPrice": 425,
+        "cost": 1266075,
+        "source": "Spécifications techniques Plan / 3D (2026)",
+        "sourced": true
+      },
+      {
+        "id": "parpaing-15",
+        "label": "Parpaings de 15 (cloisons)",
+        "quantity": 1934,
+        "unit": "u",
+        "unitPrice": 365,
+        "cost": 705910,
+        "source": "Bativel",
+        "sourced": true
+      },
+      {
+        "id": "carrelage",
+        "label": "Carrelage grès cérame 40 × 40 (surface carrelée, chutes 10 %)",
+        "quantity": 74.1,
+        "unit": "m²",
+        "unitPrice": 11000,
+        "cost": 815100,
+        "source": "Spécifications techniques Plan / 3D (2026)",
+        "sourced": true
+      },
+      {
+        "id": "couverture",
+        "label": "Toiture-terrasse en dalle béton armé étanchée (surface couverte estimée)",
+        "quantity": 144.5,
+        "unit": "m²",
+        "unitPrice": 28000,
+        "cost": 4046000,
+        "source": "Spécifications techniques Plan / 3D (2026)",
+        "sourced": true
+      },
+      {
+        "id": "ba-semelles",
+        "label": "BA/HA — Semelles filantes — béton 350 kg/m³ (pertes 5 %, prévisionnel)",
+        "quantity": 7.308,
+        "unit": "m³",
+        "unitPrice": 75000,
+        "cost": 548100,
+        "source": "Hypothèses BA/HA utilisateur — prix Cameroun à confirmer",
+        "sourced": false
+      },
+      {
+        "id": "ba-poteaux",
+        "label": "BA/HA — Poteaux aux jonctions — béton 350 kg/m³ (pertes 5 %, prévisionnel)",
+        "quantity": 3.4713000000000007,
+        "unit": "m³",
+        "unitPrice": 75000,
+        "cost": 260348,
+        "source": "Hypothèses BA/HA utilisateur — prix Cameroun à confirmer",
+        "sourced": false
+      },
+      {
+        "id": "ba-chainages",
+        "label": "BA/HA — Chaînages bas et hauts — béton 350 kg/m³ (pertes 5 %, prévisionnel)",
+        "quantity": 12.654600000000002,
+        "unit": "m³",
+        "unitPrice": 75000,
+        "cost": 949095,
+        "source": "Hypothèses BA/HA utilisateur — prix Cameroun à confirmer",
+        "sourced": false
+      },
+      {
+        "id": "ha-12",
+        "label": "BA/HA — HA 12, barre de 12 m (chutes 10 %, prévisionnel)",
+        "quantity": 35,
+        "unit": "barre",
+        "unitPrice": 7800,
+        "cost": 273000,
+        "source": "Hypothèses BA/HA utilisateur — prix Cameroun à confirmer",
+        "sourced": false
+      },
+      {
+        "id": "ha-10",
+        "label": "BA/HA — HA 10, barre de 12 m (chutes 10 %, prévisionnel)",
+        "quantity": 117,
+        "unit": "barre",
+        "unitPrice": 5400,
+        "cost": 631800,
+        "source": "Hypothèses BA/HA utilisateur — prix Cameroun à confirmer",
+        "sourced": false
+      },
+      {
+        "id": "ha-6",
+        "label": "BA/HA — HA 6, barre de 12 m (chutes 10 %, prévisionnel)",
+        "quantity": 129,
+        "unit": "barre",
+        "unitPrice": 3500,
+        "cost": 451500,
+        "source": "Hypothèses BA/HA utilisateur — prix Cameroun à confirmer",
+        "sourced": false
+      }
+    ],
+    "sanity": {
+      "valid": true,
+      "warnings": 3,
+      "errors": 0
+    },
+    "settings": {
+      "version": 2,
+      "currency": "XAF",
+      "profile": "lefisk",
+      "structure": {
+        "enabled": true,
+        "foundationLevel": 0,
+        "footingWidth": 0.6,
+        "footingHeight": 0.25,
+        "columnWidth": 0.2,
+        "columnDepth": 0.2,
+        "beamWidth": 0.2,
+        "beamHeight": 0.2,
+        "cover": 0.025,
+        "stirrupSpacing": 0.2,
+        "stirrupDiameter": 6,
+        "lapLength": 0.4,
+        "hookLength": 0.06,
+        "concreteWaste": 0.05,
+        "steelWaste": 0.1,
+        "concretePrice": 75000,
+        "ha12Price": 7800,
+        "ha10Price": 5400,
+        "stirrupPrice": 3500
+      },
+      "standing": "moyen",
+      "city": "douala",
+      "perM2": null,
+      "vat": false,
+      "annexWeight": 0.5,
+      "grossShare": 0.55,
+      "contingency": 0.1,
+      "rangeLow": 0.1,
+      "rangeHigh": 0.15,
+      "permitOther": 0,
+      "blockPrice15": 365,
+      "blockPrice20": 425,
+      "blocksPerM2": 12.5,
+      "blockWaste": 0.05,
+      "tileFormat": "40x40",
+      "tileWaste": 0.1,
+      "roofType": "dalle",
+      "studies": true,
+      "studiesLow": 2000000,
+      "studiesHigh": 5000000,
+      "exterior": true,
+      "exteriorLow": 0.05,
+      "exteriorHigh": 0.1,
+      "land": false,
+      "landZone": "peripherie",
+      "plotArea": 0
+    }
+  },
+  "fidelity": [
+    {
+      "id": "photor-perspective-01",
+      "label": "Façade et perron — photoréaliste",
+      "room": null,
+      "roomName": null,
+      "verdict": "unfaithful",
+      "score": 0.266,
+      "reference": "projects/residence-verandas/generated/images/perspective-01.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-plan-2d",
+      "label": "Plan du rez-de-chaussée — rendu d’ambiance colorisé",
+      "room": null,
+      "roomName": null,
+      "verdict": "unfaithful",
+      "score": 0.267,
+      "reference": "projects/residence-verandas/planches/063306.webp",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-plan-etage",
+      "label": "Plan de l’étage (R+1) — rendu d’ambiance colorisé",
+      "room": null,
+      "roomName": null,
+      "verdict": "unfaithful",
+      "score": 0.189,
+      "reference": "projects/residence-verandas/planches/063245.webp",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-plan-masse",
+      "label": "Plan de masse paysager — rendu d’ambiance colorisé",
+      "room": null,
+      "roomName": null,
+      "verdict": "unfaithful",
+      "score": 0.386,
+      "reference": "projects/residence-verandas/planches/063243.webp",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-facade-avant",
+      "label": "Façade avant — élévation colorisée réaliste",
+      "room": null,
+      "roomName": null,
+      "verdict": "review",
+      "score": 0.515,
+      "reference": "projects/residence-verandas/planches/063252.webp",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-coupe-bb",
+      "label": "Coupe transversale B–B — perspective en coupe habitée",
+      "room": null,
+      "roomName": null,
+      "verdict": "review",
+      "score": 0.57,
+      "reference": "projects/residence-verandas/planches/063240.webp",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-sejour-veranda",
+      "label": "Séjour cathédrale & véranda — photoréaliste",
+      "room": "r12",
+      "roomName": "Séjour",
+      "verdict": "faithful",
+      "score": 0.753,
+      "reference": "projects/residence-verandas/generated/images/interieur-sejour-reference.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-cuisine",
+      "label": "Cuisine contemporaine — photoréaliste",
+      "room": "r2",
+      "roomName": "Cuisine",
+      "verdict": "faithful",
+      "score": 0.756,
+      "reference": "projects/residence-verandas/generated/renders/r2.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-salle-a-manger",
+      "label": "Salle à manger — photoréaliste",
+      "room": "r13",
+      "roomName": "Salle à manger",
+      "verdict": "faithful",
+      "score": 0.855,
+      "reference": "projects/residence-verandas/generated/renders/r13.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-suite-parentale",
+      "label": "Suite parentale — photoréaliste",
+      "room": "r16",
+      "roomName": "Chambre parents",
+      "verdict": "faithful",
+      "score": 0.637,
+      "reference": "projects/residence-verandas/generated/renders/r16.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-sejour-etage",
+      "label": "Salon haut & galerie de l’étage — photoréaliste",
+      "room": "r15",
+      "roomName": "Séjour étage",
+      "verdict": "review",
+      "score": 0.551,
+      "reference": "projects/residence-verandas/generated/renders/r15.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-perspective-02",
+      "label": "Véranda arrière & terrasse jardin — photoréaliste",
+      "room": null,
+      "roomName": null,
+      "verdict": "unfaithful",
+      "score": 0.18,
+      "reference": "projects/residence-verandas/generated/images/perspective-02.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-perspective-03",
+      "label": "Portique d’entrée & perron — photoréaliste",
+      "room": null,
+      "roomName": null,
+      "verdict": "unfaithful",
+      "score": 0.069,
+      "reference": "projects/residence-verandas/generated/images/perspective-03.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-perspective-04",
+      "label": "Jardin latéral & façade ouest — photoréaliste",
+      "room": null,
+      "roomName": null,
+      "verdict": "unfaithful",
+      "score": 0.241,
+      "reference": "projects/residence-verandas/generated/images/perspective-04.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    },
+    {
+      "id": "photor-perspective-05",
+      "label": "Terrasse haute de l’étage — photoréaliste",
+      "room": null,
+      "roomName": null,
+      "verdict": "unfaithful",
+      "score": 0.264,
+      "reference": "projects/residence-verandas/generated/images/perspective-05.jpg",
+      "generator": "OpenRouter · google/gemini-3.1-flash-image"
+    }
+  ]
+}

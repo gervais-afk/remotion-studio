@@ -6,6 +6,8 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
+    "sync-metrics": "node scripts/sync_project_metrics.mjs",
+    "sync-metrics:check": "node scripts/sync_project_metrics.mjs --check",
     "still": "remotion still src/index.ts ArchiCamPresentation out/preview.png --frame=90",
     "build": "remotion render src/index.ts ArchiCamPresentation out/ArchiCam_F3_Verandas_1080p.mp4 --codec=h264 --crf=18 --audio-bitrate=192k --pixel-format=yuv420p"
   },
