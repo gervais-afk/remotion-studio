@@ -3,6 +3,7 @@ import { Composition } from 'remotion';
 import { ArchiCamPresentation } from './ArchiCamPresentation';
 import { ArchiCamHeroLoop } from './HeroLoop';
 import { ArchiCamVertical } from './ArchiCamVertical';
+import { ArchiCamPlanQuatreVies } from './PlanQuatreVies';
 import narrationData from './generated/narration.json';
 
 export const RemotionRoot: React.FC = () => {
@@ -39,6 +40,18 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+
+      {/* Fil rouge « Un plan, quatre vies » : le même plan traversé en un
+          mouvement continu — plan coté, extrusion 3D, rendu fidèle, prix FCFA.
+          15 s, muet (page d'accueil / réseaux). */}
+      <Composition
+        id="ArchiCamPlanQuatreVies"
+        component={ArchiCamPlanQuatreVies}
+        durationInFrames={450}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );
