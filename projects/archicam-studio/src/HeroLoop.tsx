@@ -237,6 +237,19 @@ export const ArchiCamHeroLoop: React.FC = () => {
           >
             DESSINEZ · CHIFFREZ · IMPRESSIONNEZ
           </div>
+          <div
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 15,
+              letterSpacing: '0.26em',
+              color: PALETTE.gold,
+              fontWeight: 700,
+              marginTop: 20,
+              opacity: fade(368, 392),
+            }}
+          >
+            TOUS VOS PROJETS · UN SEUL ATELIER
+          </div>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

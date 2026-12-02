@@ -348,6 +348,18 @@ export const ArchiCamVertical: React.FC = () => {
           <div style={{ fontFamily: FONTS.mono, fontSize: 22, letterSpacing: '0.28em', color: PALETTE.gold, marginTop: 30, fontWeight: 700 }}>
             DESSINEZ · CHIFFREZ · IMPRESSIONNEZ
           </div>
+          <div
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 15,
+              letterSpacing: '0.24em',
+              color: 'rgba(245,242,235,0.85)',
+              marginTop: 18,
+              opacity: fade(676, 700),
+            }}
+          >
+            TOUS VOS PROJETS · UN SEUL ATELIER
+          </div>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
