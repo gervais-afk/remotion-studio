@@ -26,8 +26,17 @@ STYLE = (
     "Respecter exactement le texte sans lire d'indication."
 )
 
-# 6 scènes mixtes : Villa F3 tracée à la main + Résidence des Vérandas (R+1)
+# 7 scènes : tension (la table du cabinet) + arc produit mixte
+# Villa F3 tracée à la main + Résidence des Vérandas (R+1)
 SCENES = [
+    {
+        "id": "s0_cabinet",
+        "label": "La table du cabinet",
+        "minDurationS": 12.0,
+        "leadS": 0.65,
+        "tailS": 0.95,
+        "text": "Chaque cabinet connaît cette table. Des plans corrigés au feutre, un métré recopié à la main, des relances qui s’empilent. Vendredi soir, la présentation est lundi. C’est exactement ici qu’ArchiCam Studio est né.",
+    },
     {
         "id": "s1_accroche",
         "label": "De la feuille au volume 3D",
@@ -157,8 +166,29 @@ def main() -> None:
         wav_name = f"{idx:02d}_{sc['id']}_{digest}.wav"
         wav_path = OUT_DIR / wav_name
 
-        if wav_path.exists() and digest in ledger["entries"] and ledger["entries"][digest].get("status") == "success":
-            dur_s = float(ledger["entries"][digest]["durationSeconds"])
+        # Cache par CONTENU (SHA du texte), pas par nom de fichier : insérer,
+        # réordonner ou renommer des scènes ne re-facture JAMAIS un texte déjà
+        # synthétisé. Si le nom attendu change (l'index préfixe le nom, ex.
+        # 01_s1_… devient 02_s1_…), l'ancien fichier annoncé par le ledger est
+        # renommé vers le nom attendu — zéro appel API.
+        entry = ledger["entries"].get(digest)
+        if (
+            entry
+            and entry.get("status") == "success"
+            and entry.get("file")
+            and not wav_path.exists()
+        ):
+            previous = OUT_DIR / entry["file"]
+            if previous.exists() and previous != wav_path:
+                previous.replace(wav_path)
+                entry["file"] = wav_name
+                LEDGER_PATH.write_text(
+                    json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+                print(f"[RENAME] {previous.name} -> {wav_name} (cache conservé, zéro appel API)")
+
+        if wav_path.exists() and entry and entry.get("status") == "success":
+            dur_s = float(entry["durationSeconds"])
             print(f"[CACHE] {sc['id']} -> {wav_name} ({dur_s:.2f}s)")
         else:
             print(f"[TTS] {sc['id']} via {MODEL} ({VOICE})...")

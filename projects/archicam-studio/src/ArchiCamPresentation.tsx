@@ -6,6 +6,7 @@ import { slide } from '@remotion/transitions/slide';
 import { BackgroundMusicWithDucking, WordLevelSubtitles, WordToken } from '../../../shared';
 import { SfxCue } from './SfxCue';
 import narrationData from './generated/narration.json';
+import { Scene0CabinetTable } from './scenes/Scene0CabinetTable';
 import { Scene1Accroche } from './scenes/Scene1Accroche';
 import { Scene2EditeurRPlus1 } from './scenes/Scene2EditeurRPlus1';
 import { Scene3VisiteAndVeo } from './scenes/Scene3VisiteAndVeo';
@@ -35,6 +36,7 @@ function buildProportionalWords(text: string, durationInFrames: number, offsetFr
 }
 
 const SCENE_COMPONENTS: Record<string, React.FC> = {
+  s0_cabinet: Scene0CabinetTable,
   s1_accroche: Scene1Accroche,
   s2_editeur: Scene2EditeurRPlus1,
   s3_visite_veo: Scene3VisiteAndVeo,
@@ -66,14 +68,18 @@ const transitionTiming = linearTiming({
   easing: Easing.inOut(Easing.quad),
 });
 
-/** Une présentation par frontière, dans l'ordre des scènes — sobre, Calm Luxury. */
-const BOUNDARY_PRESENTATIONS = [
-  slide({ direction: 'from-right' }), // S1 → S2 : entrée dans l'atelier (glissé)
-  fade(), // S2 → S3 : éditeur → visite (fondu doux, sortante tenue sous l'entrante)
-  fade(), // S3 → S4 : visite → fidélité photoréaliste
-  slide({ direction: 'from-bottom' }), // S4 → S5 : la planche FCFA se lève
-  fade(), // S5 → S6 : devis → portail final
-];
+/** Une présentation par frontière (clé = scène sortante) — sobre, Calm Luxury. */
+const BOUNDARY_PRESENTATIONS: Record<
+  string,
+  ReturnType<typeof fade> | ReturnType<typeof slide>
+> = {
+  s0_cabinet: fade(), // S0 -> S1 : la feuille blanche s'efface dans le croquis réel
+  s1_accroche: slide({ direction: 'from-right' }), // S1 -> S2 : entrée dans l'atelier (glissé)
+  s2_editeur: fade(), // S2 -> S3 : éditeur -> visite (fondu doux)
+  s3_visite_veo: fade(), // S3 -> S4 : visite -> fidélité photoréaliste
+  s4_photorealisme: slide({ direction: 'from-bottom' }), // S4 -> S5 : la planche FCFA se lève
+  s5_devis_planche: fade(), // S5 -> S6 : devis -> portail final
+};
 
 export const ArchiCamPresentation: React.FC = () => {
   const visualScenes = narrationData.scenes.filter((scene) => Boolean(SCENE_COMPONENTS[scene.id]));
@@ -99,7 +105,7 @@ export const ArchiCamPresentation: React.FC = () => {
       visualChildren.push(
         <TransitionSeries.Transition
           key={`${scene.id}-transition`}
-          presentation={BOUNDARY_PRESENTATIONS[index]}
+          presentation={BOUNDARY_PRESENTATIONS[scene.id] ?? fade()}
           timing={transitionTiming}
         />,
       );
