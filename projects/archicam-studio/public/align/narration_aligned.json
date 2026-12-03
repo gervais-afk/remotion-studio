@@ -1,0 +1,860 @@
+{
+  "generator": "align_narration.py",
+  "method": "détection de pauses RMS + répartition syllabique intra-burst, respirations collées entre les mots",
+  "fps": 30,
+  "unit": "startMs/endMs relatifs au DÉBUT du wav — ajouter scene.voiceOffsetFrames/fps côté consommateur",
+  "scenes": [
+    {
+      "id": "s0_cabinet",
+      "audioFile": "audio/narration/01_s0_cabinet_3bd6e28ea830775a.wav",
+      "words": [
+        {
+          "w": "Chaque",
+          "startMs": 10,
+          "endMs": 240
+        },
+        {
+          "w": "cabinet",
+          "startMs": 547,
+          "endMs": 920
+        },
+        {
+          "w": "connaît",
+          "startMs": 921,
+          "endMs": 1290
+        },
+        {
+          "w": "cette",
+          "startMs": 1422,
+          "endMs": 1689
+        },
+        {
+          "w": "table.",
+          "startMs": 1690,
+          "endMs": 1780
+        },
+        {
+          "w": "Des",
+          "startMs": 2435,
+          "endMs": 2594
+        },
+        {
+          "w": "plans",
+          "startMs": 2595,
+          "endMs": 2784
+        },
+        {
+          "w": "corrigés",
+          "startMs": 2785,
+          "endMs": 3172
+        },
+        {
+          "w": "au",
+          "startMs": 3173,
+          "endMs": 3393
+        },
+        {
+          "w": "feutre,",
+          "startMs": 3394,
+          "endMs": 3630
+        },
+        {
+          "w": "un",
+          "startMs": 4080,
+          "endMs": 4225
+        },
+        {
+          "w": "métré",
+          "startMs": 4226,
+          "endMs": 4491
+        },
+        {
+          "w": "recopié",
+          "startMs": 4492,
+          "endMs": 4939
+        },
+        {
+          "w": "à",
+          "startMs": 4940,
+          "endMs": 5068
+        },
+        {
+          "w": "la",
+          "startMs": 5069,
+          "endMs": 5213
+        },
+        {
+          "w": "main,",
+          "startMs": 5214,
+          "endMs": 5360
+        },
+        {
+          "w": "des",
+          "startMs": 5624,
+          "endMs": 5784
+        },
+        {
+          "w": "relances",
+          "startMs": 5785,
+          "endMs": 6171
+        },
+        {
+          "w": "qui",
+          "startMs": 6172,
+          "endMs": 6407
+        },
+        {
+          "w": "s’empilent.",
+          "startMs": 6408,
+          "endMs": 6710
+        },
+        {
+          "w": "Vendredi",
+          "startMs": 7290,
+          "endMs": 7678
+        },
+        {
+          "w": "soir,",
+          "startMs": 7679,
+          "endMs": 7929
+        },
+        {
+          "w": "la",
+          "startMs": 7930,
+          "endMs": 7990
+        },
+        {
+          "w": "présentation",
+          "startMs": 8423,
+          "endMs": 9024
+        },
+        {
+          "w": "est",
+          "startMs": 9025,
+          "endMs": 9183
+        },
+        {
+          "w": "lundi.",
+          "startMs": 9184,
+          "endMs": 9280
+        },
+        {
+          "w": "C’est",
+          "startMs": 10350,
+          "endMs": 10524
+        },
+        {
+          "w": "exactement",
+          "startMs": 10525,
+          "endMs": 11119
+        },
+        {
+          "w": "ici",
+          "startMs": 11120,
+          "endMs": 11354
+        },
+        {
+          "w": "qu’ArchiCam",
+          "startMs": 11355,
+          "endMs": 11480
+        },
+        {
+          "w": "Studio",
+          "startMs": 12029,
+          "endMs": 12386
+        },
+        {
+          "w": "est",
+          "startMs": 12387,
+          "endMs": 12546
+        },
+        {
+          "w": "né.",
+          "startMs": 12547,
+          "endMs": 12690
+        }
+      ]
+    },
+    {
+      "id": "s1_accroche",
+      "audioFile": "audio/narration/02_s1_accroche_9db5aa096597f9f4.wav",
+      "words": [
+        {
+          "w": "Un",
+          "startMs": 240,
+          "endMs": 373
+        },
+        {
+          "w": "croquis",
+          "startMs": 374,
+          "endMs": 715
+        },
+        {
+          "w": "au",
+          "startMs": 716,
+          "endMs": 917
+        },
+        {
+          "w": "stylo",
+          "startMs": 918,
+          "endMs": 1161
+        },
+        {
+          "w": "sur",
+          "startMs": 1162,
+          "endMs": 1308
+        },
+        {
+          "w": "la",
+          "startMs": 1309,
+          "endMs": 1440
+        },
+        {
+          "w": "table,",
+          "startMs": 1441,
+          "endMs": 1680
+        },
+        {
+          "w": "ou",
+          "startMs": 2154,
+          "endMs": 2357
+        },
+        {
+          "w": "un",
+          "startMs": 2358,
+          "endMs": 2489
+        },
+        {
+          "w": "plan",
+          "startMs": 2490,
+          "endMs": 2650
+        },
+        {
+          "w": "d’exécution.",
+          "startMs": 2651,
+          "endMs": 3150
+        },
+        {
+          "w": "En",
+          "startMs": 3933,
+          "endMs": 4066
+        },
+        {
+          "w": "quelques",
+          "startMs": 4067,
+          "endMs": 4492
+        },
+        {
+          "w": "secondes",
+          "startMs": 4493,
+          "endMs": 4810
+        },
+        {
+          "w": "avec",
+          "startMs": 5167,
+          "endMs": 5398
+        },
+        {
+          "w": "ArchiCam",
+          "startMs": 5399,
+          "endMs": 5754
+        },
+        {
+          "w": "Studio,",
+          "startMs": 5755,
+          "endMs": 6082
+        },
+        {
+          "w": "toute",
+          "startMs": 6083,
+          "endMs": 6230
+        },
+        {
+          "w": "votre",
+          "startMs": 6866,
+          "endMs": 7110
+        },
+        {
+          "w": "présentation",
+          "startMs": 7111,
+          "endMs": 7661
+        },
+        {
+          "w": "client",
+          "startMs": 7662,
+          "endMs": 7919
+        },
+        {
+          "w": "prend",
+          "startMs": 7920,
+          "endMs": 8094
+        },
+        {
+          "w": "vie.",
+          "startMs": 8095,
+          "endMs": 8310
+        }
+      ]
+    },
+    {
+      "id": "s2_editeur",
+      "audioFile": "audio/narration/03_s2_editeur_4d63bbe5c3d6b4cb.wav",
+      "words": [
+        {
+          "w": "Importez",
+          "startMs": 220,
+          "endMs": 593
+        },
+        {
+          "w": "vos",
+          "startMs": 594,
+          "endMs": 746
+        },
+        {
+          "w": "planches",
+          "startMs": 747,
+          "endMs": 1046
+        },
+        {
+          "w": "et",
+          "startMs": 1047,
+          "endMs": 1185
+        },
+        {
+          "w": "naviguez",
+          "startMs": 1186,
+          "endMs": 1630
+        },
+        {
+          "w": "instantanément",
+          "startMs": 1631,
+          "endMs": 2327
+        },
+        {
+          "w": "entre",
+          "startMs": 2328,
+          "endMs": 2673
+        },
+        {
+          "w": "plan",
+          "startMs": 2674,
+          "endMs": 2841
+        },
+        {
+          "w": "coté",
+          "startMs": 2842,
+          "endMs": 3162
+        },
+        {
+          "w": "et",
+          "startMs": 3163,
+          "endMs": 3301
+        },
+        {
+          "w": "maquette",
+          "startMs": 3302,
+          "endMs": 3856
+        },
+        {
+          "w": "trois",
+          "startMs": 3857,
+          "endMs": 4112
+        },
+        {
+          "w": "D",
+          "startMs": 4113,
+          "endMs": 4236
+        },
+        {
+          "w": "temps",
+          "startMs": 4237,
+          "endMs": 4419
+        },
+        {
+          "w": "réel,",
+          "startMs": 4420,
+          "endMs": 4660
+        },
+        {
+          "w": "du",
+          "startMs": 4661,
+          "endMs": 4799
+        },
+        {
+          "w": "rez-de-chaussée",
+          "startMs": 4800,
+          "endMs": 4860
+        },
+        {
+          "w": "jusqu’à",
+          "startMs": 5743,
+          "endMs": 5803
+        },
+        {
+          "w": "l’étage.",
+          "startMs": 6377,
+          "endMs": 6720
+        }
+      ]
+    },
+    {
+      "id": "s3_visite_veo",
+      "audioFile": "audio/narration/04_s3_visite_veo_02a546de90a8bce5.wav",
+      "words": [
+        {
+          "w": "Faites",
+          "startMs": 100,
+          "endMs": 448
+        },
+        {
+          "w": "explorer",
+          "startMs": 449,
+          "endMs": 509
+        },
+        {
+          "w": "chaque",
+          "startMs": 1016,
+          "endMs": 1365
+        },
+        {
+          "w": "espace",
+          "startMs": 1366,
+          "endMs": 1793
+        },
+        {
+          "w": "comme",
+          "startMs": 1794,
+          "endMs": 2152
+        },
+        {
+          "w": "si",
+          "startMs": 2153,
+          "endMs": 2293
+        },
+        {
+          "w": "votre",
+          "startMs": 2294,
+          "endMs": 2552
+        },
+        {
+          "w": "client",
+          "startMs": 2553,
+          "endMs": 2827
+        },
+        {
+          "w": "y",
+          "startMs": 2828,
+          "endMs": 2953
+        },
+        {
+          "w": "habitait",
+          "startMs": 2954,
+          "endMs": 3495
+        },
+        {
+          "w": "déjà",
+          "startMs": 3496,
+          "endMs": 3739
+        },
+        {
+          "w": ":",
+          "startMs": 3740,
+          "endMs": 3850
+        },
+        {
+          "w": "de",
+          "startMs": 3851,
+          "endMs": 3930
+        },
+        {
+          "w": "la",
+          "startMs": 4551,
+          "endMs": 4692
+        },
+        {
+          "w": "villa",
+          "startMs": 4693,
+          "endMs": 4951
+        },
+        {
+          "w": "F",
+          "startMs": 4952,
+          "endMs": 5077
+        },
+        {
+          "w": "trois",
+          "startMs": 5078,
+          "endMs": 5337
+        },
+        {
+          "w": "dessinée",
+          "startMs": 5338,
+          "endMs": 5789
+        },
+        {
+          "w": "à",
+          "startMs": 5790,
+          "endMs": 5915
+        },
+        {
+          "w": "la",
+          "startMs": 5916,
+          "endMs": 6055
+        },
+        {
+          "w": "main",
+          "startMs": 6056,
+          "endMs": 6300
+        },
+        {
+          "w": "jusqu’aux",
+          "startMs": 6301,
+          "endMs": 6361
+        },
+        {
+          "w": "vérandas",
+          "startMs": 6992,
+          "endMs": 7370
+        },
+        {
+          "w": "baignées",
+          "startMs": 7371,
+          "endMs": 7822
+        },
+        {
+          "w": "de",
+          "startMs": 7823,
+          "endMs": 7963
+        },
+        {
+          "w": "lumière.",
+          "startMs": 7964,
+          "endMs": 8400
+        }
+      ]
+    },
+    {
+      "id": "s4_photorealisme",
+      "audioFile": "audio/narration/05_s4_photorealisme_3aa35aab4021a6cf.wav",
+      "words": [
+        {
+          "w": "Chaque",
+          "startMs": 40,
+          "endMs": 427
+        },
+        {
+          "w": "rendu",
+          "startMs": 428,
+          "endMs": 714
+        },
+        {
+          "w": "photoréaliste",
+          "startMs": 715,
+          "endMs": 1463
+        },
+        {
+          "w": "respecte",
+          "startMs": 1464,
+          "endMs": 1882
+        },
+        {
+          "w": "vos",
+          "startMs": 1883,
+          "endMs": 2055
+        },
+        {
+          "w": "murs,",
+          "startMs": 2056,
+          "endMs": 2244
+        },
+        {
+          "w": "vos",
+          "startMs": 2245,
+          "endMs": 2417
+        },
+        {
+          "w": "ouvertures",
+          "startMs": 2418,
+          "endMs": 2570
+        },
+        {
+          "w": "et",
+          "startMs": 3404,
+          "endMs": 3560
+        },
+        {
+          "w": "vos",
+          "startMs": 3561,
+          "endMs": 3733
+        },
+        {
+          "w": "proportions,",
+          "startMs": 3734,
+          "endMs": 3820
+        },
+        {
+          "w": "validé",
+          "startMs": 4524,
+          "endMs": 4760
+        },
+        {
+          "w": "automatiquement",
+          "startMs": 5511,
+          "endMs": 6556
+        },
+        {
+          "w": "par",
+          "startMs": 6557,
+          "endMs": 6729
+        },
+        {
+          "w": "notre",
+          "startMs": 6730,
+          "endMs": 7017
+        },
+        {
+          "w": "contrôle",
+          "startMs": 7018,
+          "endMs": 7436
+        },
+        {
+          "w": "de",
+          "startMs": 7437,
+          "endMs": 7593
+        },
+        {
+          "w": "fidélité",
+          "startMs": 7594,
+          "endMs": 8094
+        },
+        {
+          "w": "géométrique.",
+          "startMs": 8095,
+          "endMs": 8810
+        }
+      ]
+    },
+    {
+      "id": "s5_devis_planche",
+      "audioFile": "audio/narration/06_s5_devis_planche_8876c138979305c9.wav",
+      "words": [
+        {
+          "w": "En",
+          "startMs": 1,
+          "endMs": 148
+        },
+        {
+          "w": "un",
+          "startMs": 149,
+          "endMs": 297
+        },
+        {
+          "w": "clic,",
+          "startMs": 298,
+          "endMs": 477
+        },
+        {
+          "w": "le",
+          "startMs": 478,
+          "endMs": 625
+        },
+        {
+          "w": "métré",
+          "startMs": 626,
+          "endMs": 686
+        },
+        {
+          "w": "complet",
+          "startMs": 1199,
+          "endMs": 1503
+        },
+        {
+          "w": "en",
+          "startMs": 1504,
+          "endMs": 1652
+        },
+        {
+          "w": "francs",
+          "startMs": 1653,
+          "endMs": 1863
+        },
+        {
+          "w": "CFA",
+          "startMs": 1864,
+          "endMs": 2027
+        },
+        {
+          "w": "chiffre",
+          "startMs": 2028,
+          "endMs": 2332
+        },
+        {
+          "w": "vos",
+          "startMs": 2333,
+          "endMs": 2496
+        },
+        {
+          "w": "parpaings",
+          "startMs": 2497,
+          "endMs": 2910
+        },
+        {
+          "w": "et",
+          "startMs": 2911,
+          "endMs": 3058
+        },
+        {
+          "w": "vos",
+          "startMs": 3059,
+          "endMs": 3222
+        },
+        {
+          "w": "lots,",
+          "startMs": 3223,
+          "endMs": 3402
+        },
+        {
+          "w": "tandis",
+          "startMs": 3403,
+          "endMs": 3691
+        },
+        {
+          "w": "que",
+          "startMs": 3692,
+          "endMs": 3933
+        },
+        {
+          "w": "la",
+          "startMs": 3934,
+          "endMs": 4082
+        },
+        {
+          "w": "planche",
+          "startMs": 4083,
+          "endMs": 4170
+        },
+        {
+          "w": "maquette",
+          "startMs": 4937,
+          "endMs": 5413
+        },
+        {
+          "w": "F",
+          "startMs": 5414,
+          "endMs": 5546
+        },
+        {
+          "w": "trois",
+          "startMs": 5547,
+          "endMs": 5819
+        },
+        {
+          "w": "réunit",
+          "startMs": 5820,
+          "endMs": 6187
+        },
+        {
+          "w": "plans,",
+          "startMs": 6188,
+          "endMs": 6382
+        },
+        {
+          "w": "matériaux",
+          "startMs": 6383,
+          "endMs": 6820
+        },
+        {
+          "w": "et",
+          "startMs": 7332,
+          "endMs": 7481
+        },
+        {
+          "w": "perspectives.",
+          "startMs": 7482,
+          "endMs": 7640
+        }
+      ]
+    },
+    {
+      "id": "s6_portail",
+      "audioFile": "audio/narration/07_s6_portail_2b90cdcf8510c27f.wav",
+      "words": [
+        {
+          "w": "Partagez",
+          "startMs": 1,
+          "endMs": 514
+        },
+        {
+          "w": "un",
+          "startMs": 515,
+          "endMs": 668
+        },
+        {
+          "w": "portail",
+          "startMs": 669,
+          "endMs": 960
+        },
+        {
+          "w": "clair",
+          "startMs": 1196,
+          "endMs": 1460
+        },
+        {
+          "w": "pour",
+          "startMs": 1690,
+          "endMs": 1958
+        },
+        {
+          "w": "valider",
+          "startMs": 1959,
+          "endMs": 2270
+        },
+        {
+          "w": "chaque",
+          "startMs": 2516,
+          "endMs": 2640
+        },
+        {
+          "w": "décision",
+          "startMs": 3088,
+          "endMs": 3420
+        },
+        {
+          "w": "sereinement.",
+          "startMs": 3763,
+          "endMs": 4130
+        },
+        {
+          "w": "ArchiCam",
+          "startMs": 5248,
+          "endMs": 5662
+        },
+        {
+          "w": "Studio",
+          "startMs": 5663,
+          "endMs": 5910
+        },
+        {
+          "w": ":",
+          "startMs": 6474,
+          "endMs": 6595
+        },
+        {
+          "w": "dessinez,",
+          "startMs": 6596,
+          "endMs": 6900
+        },
+        {
+          "w": "chiffrez,",
+          "startMs": 7370,
+          "endMs": 7702
+        },
+        {
+          "w": "impressionnez.",
+          "startMs": 7703,
+          "endMs": 7763
+        }
+      ]
+    }
+  ]
+}

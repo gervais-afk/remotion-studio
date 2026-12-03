@@ -46,8 +46,8 @@ export const ArchiCamVertical: React.FC = () => {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const metricRow = (i: number) => fade(382 + i * 14, 402 + i * 14);
-  const rangePop = spring({ frame: frame - 448, fps, config: { damping: 20, stiffness: 130 } });
+  const metricRow = (i: number) => fade(362 + i * 12, 382 + i * 12);
+  const rangePop = spring({ frame: frame - 426, fps, config: { damping: 20, stiffness: 130 } });
   const finalIn = fade(640, 664);
 
   const gridRows = [
@@ -217,7 +217,7 @@ export const ArchiCamVertical: React.FC = () => {
             fontSize: 58,
             color: PALETTE.ink,
             fontWeight: 700,
-            opacity: fade(366, 388),
+            opacity: fade(350, 370),
           }}
         >
           Le métré, en un clic
@@ -233,7 +233,7 @@ export const ArchiCamVertical: React.FC = () => {
             fontSize: 19,
             letterSpacing: '0.24em',
             color: PALETTE.inkMuted,
-            opacity: fade(374, 396),
+            opacity: fade(356, 376),
           }}
         >
           QUANTITÉS CALCULÉES DEPUIS LE PLAN

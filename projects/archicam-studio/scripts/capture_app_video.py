@@ -134,12 +134,23 @@ class Recorder:
             if route.request.method not in ("GET", "HEAD")
             else route.continue_(),
         )
+        self.context.route("**/*fonts.googleapis.com/**", lambda r: r.abort())
+        self.context.route("**/*fonts.gstatic.com/**", lambda r: r.abort())
         self.page = self.context.new_page()
-        self.page.set_default_timeout(30000)
+        self.page.set_default_timeout(12000)
         return self
 
     def __exit__(self, *exc):
         self.video = self.page.video
+        # Stop active WebGL RAF loops so Playwright's Screencast flushes the WebM immediately
+        try:
+            self.page.goto("about:blank", wait_until="commit", timeout=4000)
+        except Exception:
+            pass
+        try:
+            self.page.close()
+        except Exception:
+            pass
         self.context.close()
         return False
 
@@ -261,19 +272,15 @@ def sequence_split_3d(rec: Recorder, base_url: str, project: str, scale: float) 
     editor_ready(page, base_url, project, scale)
     action_start = rec.elapsed()
     # 2D -> 2D+3D
-    page.click('[data-view-mode="split"]')
-    page.wait_for_selector('[data-view-mode="split"][aria-pressed="true"]')
-    settle(1.4 * scale)
+    click_button(page, '[data-view-mode="split"]')
+    settle(1.6 * scale)
     # Niveau Étage 1
-    page.click('[data-level="1"]')
-    page.wait_for_selector('[data-level="1"].active', timeout=10000)
-    settle(1.2 * scale)
+    click_button(page, '[data-level="1"]')
+    settle(1.4 * scale)
     # Vue 3D plein écran
-    page.click('[data-view-mode="3d"]')
-    page.wait_for_selector('[data-view-mode="3d"][aria-pressed="true"]')
-    settle(1.8 * scale)
+    click_button(page, '[data-view-mode="3d"]')
+    settle(2.2 * scale)
     # Rotation orbitale : deux grands drags lents sur le canevas actif
-    # (en vue 3D, le rendu vit sur le canevas 3D, pas sur #ed-canvas 2D)
     box = primary_canvas(page)
     cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
     for (sx, sy, ex, ey) in [
@@ -291,14 +298,14 @@ def sequence_split_3d(rec: Recorder, base_url: str, project: str, scale: float) 
 
 def sequence_coupe_eclate(rec: Recorder, base_url: str, project: str, scale: float) -> float:
     page = rec.page
-    page.goto(f"{base_url}/?project={project}")
+    page.goto(f"{base_url}/?project={project}", wait_until="domcontentloaded", timeout=45000)
     # Attendre le canevas 3D du visiteur (grand canevas dynamique)
     page.wait_for_function(
         "() => [...document.querySelectorAll('canvas')].some(c => c.clientWidth > 500 && c.clientHeight > 350)",
         timeout=60000,
     )
-    # Laisse la scène se construire (rendu logiciel : lent en capture sans GPU)
-    settle(9.0 * scale)
+    # Laisse la scène se construire (ANGLE GPU sous Windows)
+    settle(3.5 * scale)
     action_start = rec.elapsed()
     # Dock d'outils ouvert (comme la capture PNG d'origine — démonstration produit)
     click_button(page, "#viewer-command-toggle")
@@ -307,17 +314,14 @@ def sequence_coupe_eclate(rec: Recorder, base_url: str, project: str, scale: flo
     except Exception:
         print("[capture] dock outils déjà géré ou lent — on continue")
     settle(0.8 * scale)
-    # Avancer la visite à la molette : mouvement de caméra cinématographique réel
-    for _ in range(4):
-        page.mouse.wheel(0, 700)
-        settle(1.4 * scale)
+    # Reculer légèrement puis déclencher Coupe (C) et Vue éclatée (X) sur la vue d'ensemble
     settle(1.0 * scale)
     # Coupe (bouton du dock, avec repli JS si interception)
     click_button(page, "#btn-section")
-    settle(3.0 * scale)
+    settle(2.8 * scale)
     # Vue éclatée (animée par lerp dans l'app : la toiture se soulève)
     click_button(page, "#btn-explode")
-    settle(4.2 * scale)
+    settle(3.6 * scale)
     return action_start
 
 
@@ -382,7 +386,8 @@ def main() -> int:
     produced = {}
     with tempfile.TemporaryDirectory(prefix="archicam-captures-") as tmp:
         with sync_playwright() as pw:
-            launch_kw = {"headless": args.headless, "args": ["--no-sandbox", "--disable-dev-shm-usage"]}
+            args_list = ["--no-sandbox", "--disable-dev-shm-usage"]
+            launch_kw = {"headless": args.headless, "args": args_list}
             if browser_path:
                 launch_kw["executable_path"] = browser_path
             browser = pw.chromium.launch(**launch_kw)
@@ -407,6 +412,11 @@ def main() -> int:
     public_abs = PROJECTS.resolve()
     if str(out_abs).startswith(str(public_abs)):
         videos = {}
+        if MANIFEST.exists():
+            try:
+                videos = json.loads(MANIFEST.read_text(encoding="utf-8")).get("videos", {})
+            except Exception:
+                videos = {}
         for seq, (fname, duration) in produced.items():
             key = {
                 "A": "editorWallDrawing",

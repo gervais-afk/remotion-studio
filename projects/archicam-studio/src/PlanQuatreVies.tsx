@@ -136,24 +136,25 @@ export const ArchiCamPlanQuatreVies: React.FC = () => {
       </AbsoluteFill>
 
       {/* ---------- VIE 3 : L'IMAGE (rendu fidèle de la salle à manger) ---------- */}
-      <AbsoluteFill
-        style={{
-          opacity: vie3,
-          transform: `scale(${motionScale}) translateX(${motionPan}px)`,
-        }}
-      >
-        <Img
-          src={staticFile('verandas/images/photor-salle-a-manger.png')}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-        <div
+      <AbsoluteFill style={{ opacity: vie3 }}>
+        <AbsoluteFill
           style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(180deg, rgba(20,34,28,0.42) 0%, rgba(20,34,28,0.0) 40%, rgba(20,34,28,0.55) 100%)',
+            transform: `scale(${motionScale}) translateX(${motionPan}px)`,
           }}
-        />
+        >
+          <Img
+            src={staticFile('verandas/images/photor-salle-a-manger.png')}
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background:
+                'linear-gradient(180deg, rgba(20,34,28,0.42) 0%, rgba(20,34,28,0.0) 40%, rgba(20,34,28,0.55) 100%)',
+            }}
+          />
+        </AbsoluteFill>
         <div
           style={{
             position: 'absolute',
@@ -303,11 +304,9 @@ export const ArchiCamPlanQuatreVies: React.FC = () => {
       </AbsoluteFill>
 
       {/* ---------- Chip de vie active (fil rouge) ---------- */}
-      <div
+      <AbsoluteFill
         style={{
-          position: 'absolute',
-          top: 46,
-          left: 64,
+          pointerEvents: 'none',
           transform: `translateY(${(1 - chipEnter(1)) * 14}px)`,
           opacity: vie4 < 1 ? chipEnter(1) : 0,
         }}
@@ -316,12 +315,12 @@ export const ArchiCamPlanQuatreVies: React.FC = () => {
           label={activeChip.label}
           sublabel="UN PLAN · QUATRE VIES · UN SEUL ATELIER"
           position="top-left"
-          offsetX={0}
-          offsetY={0}
+          offsetX={64}
+          offsetY={46}
           delayInFrames={0}
           accentColor={PALETTE.gold}
         />
-      </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

@@ -115,19 +115,21 @@ export const ArchiCamHeroLoop: React.FC = () => {
       </AbsoluteFill>
 
       {/* ---------- Phase B : surgissement de la maquette aérienne ---------- */}
-      <AbsoluteFill style={{ opacity: aerialOpacity, transform: `scale(${aerialScale})` }}>
-        <Img
-          src={staticFile('verandas/renders/vue-aerienne.jpg')}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(180deg, rgba(20,34,28,0.5) 0%, rgba(20,34,28,0.08) 38%, rgba(20,34,28,0.7) 100%)',
-          }}
-        />
+      <AbsoluteFill style={{ opacity: aerialOpacity }}>
+        <AbsoluteFill style={{ transform: `scale(${aerialScale})` }}>
+          <Img
+            src={staticFile('verandas/renders/vue-aerienne.jpg')}
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background:
+                'linear-gradient(180deg, rgba(20,34,28,0.5) 0%, rgba(20,34,28,0.08) 38%, rgba(20,34,28,0.7) 100%)',
+            }}
+          />
+        </AbsoluteFill>
         <FloatingBadge
           label="RÉSIDENTIEL R+1 · DEUX NIVEAUX"
           sublabel={`${fmtDec(METRICS.surfaces.habitableNet)} m² habitables nets`}

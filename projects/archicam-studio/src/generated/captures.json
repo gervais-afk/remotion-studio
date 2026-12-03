@@ -1,5 +1,26 @@
 {
   "generator": "capture_app_video.py",
   "fps": 30,
-  "videos": {}
+  "videos": {
+    "editorWallDrawing": {
+      "file": "verandas/videos/editor_wall_drawing.mp4",
+      "durationSeconds": 6.53,
+      "description": "Tracé de mur à la souris (éditeur, clics successifs)"
+    },
+    "editorEstimateModal": {
+      "file": "verandas/videos/editor_estimate_modal.mp4",
+      "durationSeconds": 7.77,
+      "description": "Modale Estimation FCFA (CostEstimate.estimate)"
+    },
+    "editorSplit3d": {
+      "file": "verandas/videos/editor_split_3d.mp4",
+      "durationSeconds": 29.77,
+      "description": "2D+3D, niveau Étage, vue 3D, rotation orbitale"
+    },
+    "viewerCoupeEclate": {
+      "file": "verandas/videos/viewer_coupe_eclate.mp4",
+      "durationSeconds": 21.13,
+      "description": "Visiteur : coupe (C) puis vue éclatée (X)"
+    }
+  }
 }
