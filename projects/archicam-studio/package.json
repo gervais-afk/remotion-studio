@@ -14,7 +14,8 @@
     "still:hero": "remotion still src/index.ts ArchiCamHeroLoop out/hero_poster.png --frame=250",
     "build": "remotion render src/index.ts ArchiCamPresentation out/ArchiCam_F3_Verandas_1080p.mp4 --codec=h264 --crf=18 --audio-bitrate=192k --pixel-format=yuv420p",
     "build:hero": "remotion render src/index.ts ArchiCamHeroLoop out/ArchiCam_HeroLoop_1080p.mp4 --codec=h264 --crf=21 --pixel-format=yuv420p",
-    "build:vertical": "remotion render src/index.ts ArchiCamVertical out/ArchiCam_Vertical_916.mp4 --codec=h264 --crf=20 --audio-bitrate=160k --pixel-format=yuv420p"
+    "build:vertical": "remotion render src/index.ts ArchiCamVertical out/ArchiCam_Vertical_916.mp4 --codec=h264 --crf=20 --audio-bitrate=160k --pixel-format=yuv420p",
+    "build:quatre-vies": "remotion render src/index.ts ArchiCamPlanQuatreVies out/ArchiCam_PlanQuatreVies_1080p.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p"
   },
   "dependencies": {
     "@react-three/fiber": "^8.17.10",
