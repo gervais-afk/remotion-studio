@@ -1,30 +1,23 @@
-import React, {useEffect, useState} from 'react';
-import {Audio, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import React from 'react';
+import {Audio, interpolate, useVideoConfig} from 'remotion';
+import type {WhatsAppTrack} from '../data/subtitles';
+import {clamp} from '../lib/anim';
+import {useOptionalFile} from '../lib/useOptionalFile';
 import type {Lang} from '../theme';
 
-const useAvailable = (src: string) => {
-  const [available, setAvailable] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    fetch(src, {method: 'HEAD'}).then((r) => { if (alive) setAvailable(r.ok); }).catch(() => { if (alive) setAvailable(false); });
-    return () => { alive = false; };
-  }, [src]);
-  return available;
-};
-
-const Track: React.FC<{src: string; volume: (frame: number, duration: number) => number}> = ({src, volume}) => {
-  const frame = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
-  const available = useAvailable(src);
-  return available ? <Audio src={src} volume={volume(frame, durationInFrames)} /> : null;
-};
-
-/** Optional audio files are probed with HEAD; missing tracks never break a render. */
-export const AudioTrack: React.FC<{lang: Lang}> = ({lang}) => {
-  const fade = (frame: number, duration: number, level: number) =>
-    level * interpolate(frame, [0, 45, duration - 45, duration], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  return <>
-    <Track src="/audio/music.mp3" volume={(f, d) => fade(f, d, 0.18)} />
-    <Track src={`/audio/voice-${lang}.mp3`} volume={(f, d) => fade(f, d, 1)} />
-  </>;
+/** Une voix facultative par capsule et par langue, indépendante de celle du master. */
+export const AudioTrack: React.FC<{lang: Lang; capsule?: WhatsAppTrack}> = ({lang, capsule}) => {
+  const {durationInFrames: end} = useVideoConfig();
+  const customMusic = useOptionalFile('audio/music.mp3');
+  const instrumental = useOptionalFile(capsule ? 'audio/wa-theme.wav' : null);
+  const voice = useOptionalFile(`audio/voice-${capsule ? `${capsule}-` : ''}${lang}.mp3`);
+  const music = customMusic ?? instrumental;
+  const fade = (level: number) => (frame: number) =>
+    level * interpolate(frame, [0, 45, end - 45, end], [0, 1, 1, 0], clamp);
+  return (
+    <>
+      {music && <Audio src={music} volume={fade(customMusic || voice ? 0.18 : 0.85)} />}
+      {voice && <Audio src={voice} volume={fade(1)} />}
+    </>
+  );
 };

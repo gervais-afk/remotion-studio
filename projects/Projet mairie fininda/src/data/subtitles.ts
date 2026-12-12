@@ -5,7 +5,8 @@ import type {Lang} from '../theme';
  * Les deux langues `fr` et `en` sont exportées dans `subtitles`.
  */
 export type SubtitleCue = {start: number; end: number; text: string};
-export type TrackName = 'master' | 'capsule';
+export type WhatsAppTrack = 'eauSante' | 'numBagyeli' | 'emploiLittoral' | 'proximite';
+export type TrackName = 'master' | 'capsule' | WhatsAppTrack;
 
 type BilingualCue = {start: number; end: number; fr: string; en: string};
 
@@ -53,11 +54,62 @@ const CAPSULE: BilingualCue[] = [
   {start: 38, end: 45, fr: 'S.O.S 2027–2032. Ensemble, on avance.', en: 'S.O.S 2027–2032. Together, we move forward.'},
 ];
 
+/** Six plans de cinq secondes. Les images et les deux langues partagent ce découpage. */
+export type SixShots<T> = readonly [T, T, T, T, T, T];
+export const WHATSAPP_SECONDS = 30;
+
+const whatsapp = (lines: SixShots<Pick<BilingualCue, Lang>>): BilingualCue[] => {
+  const step = WHATSAPP_SECONDS / lines.length;
+  return lines.map((line, i) => ({start: i * step, end: (i + 1) * step, ...line}));
+};
+
+const EAU_SANTE = whatsapp([
+  {fr: 'À Lokoundjé, chacun doit avoir accès à l’eau potable.', en: 'Everyone in Lokoundjé should have safe drinking water.'},
+  {fr: 'Notre priorité : 1 forage dans chaque village sans eau.', en: 'Our priority: 1 borehole in every village without water.'},
+  {fr: 'Nous réparerons aussi les forages en panne.', en: 'We will also fix broken water pumps.'},
+  {fr: 'Nous construirons et équiperons 2 nouveaux centres de santé.', en: 'We will build and equip 2 new health centres.'},
+  {fr: 'Le premier sera à Bipaga 1, près des familles bagyeli.', en: 'One will be in Bipaga 1, close to Bagyeli families.'},
+  {fr: 'Le second, à Bonguen, rapprochera les soins des habitants.', en: 'The other, in Bonguen, will bring care closer to home.'},
+]);
+
+const NUM_BAGYELI = whatsapp([
+  {fr: 'La Mairie Numérique reliera Fifinda aux 36 villages.', en: 'The Digital Town Hall will link Fifinda to all 36 villages.'},
+  {fr: 'Suivre ses demandes d’actes d’état civil à distance.', en: 'Track requests for civil registry documents online.'},
+  {fr: 'CNI et actes de naissance pour tous, y compris les Bagyeli.', en: 'National IDs and birth certificates for all, including the Bagyeli.'},
+  {fr: 'Les équipes d’état civil iront dans les campements.', en: 'Civil registry teams will visit Bagyeli communities.'},
+  {fr: 'Payer par mobile money et recevoir un reçu numérique.', en: 'Pay by mobile money and get a digital receipt.'},
+  {fr: 'L’objectif : zéro déplacement coûteux pour ces démarches.', en: 'The goal: no more costly trips for these services.'},
+]);
+
+const EMPLOI_LITTORAL = whatsapp([
+  {fr: 'Créer le Crédit Municipal de Lokoundjé pour financer vos projets.', en: 'Set up Lokoundjé Municipal Credit to fund local projects.'},
+  {fr: 'Transformer sur place les vivres, soit 50 % de notre production agricole.', en: 'Process food crops locally. They make up 50% of our farm output.'},
+  {fr: 'Des entrepôts pour stocker le cacao avant la vente.', en: 'Warehouses to store cocoa until it is sold.'},
+  {fr: 'Construire le marché de Bidou pour nos producteurs.', en: 'Build a market in Bidou for local growers.'},
+  {fr: 'Sur nos 30 km de littoral, soutenir la pêche et le tourisme.', en: 'Support fishing and tourism along 30 km of coastline.'},
+  {fr: 'Au moins 10 jeunes subventionnés par an en agriculture et élevage.', en: 'Farm grants for at least 10 young people every year.'},
+]);
+
+const PROXIMITE = whatsapp([
+  {fr: 'Et si la mairie se rapprochait de votre village ?', en: 'What if town hall were closer to your village?'},
+  {fr: 'Ouvrir 4 annexes communales avec un conseiller sur place.', en: 'Open 4 local council offices, each with a councillor on site.'},
+  {fr: 'Étendre le réseau électrique de 108 km.', en: 'Extend the power grid by 108 km.'},
+  {fr: 'Reprofiler 46 km de routes, dont l’axe Pama–Bella.', en: 'Regrade 46 km of roads, including the Pama–Bella route.'},
+  {fr: 'Transparence sur les fonds du FEICOM et du PNDP.', en: 'Show how FEICOM and PNDP funds are spent.'},
+  {fr: 'Chacun pourra suivre le coût et l’avancement des travaux.', en: 'Everyone will be able to track project costs and progress.'},
+]);
+
 const project = (cues: BilingualCue[], lang: Lang): SubtitleCue[] =>
   cues.map((c) => ({start: c.start, end: c.end, text: c[lang]}));
 
+const tracks = (lang: Lang): Record<TrackName, SubtitleCue[]> => ({
+  master: project(MASTER, lang),
+  capsule: project(CAPSULE, lang),
+  eauSante: project(EAU_SANTE, lang),
+  numBagyeli: project(NUM_BAGYELI, lang),
+  emploiLittoral: project(EMPLOI_LITTORAL, lang),
+  proximite: project(PROXIMITE, lang),
+});
+
 /** Données finales, par langue puis par piste. */
-export const subtitles: Record<Lang, Record<TrackName, SubtitleCue[]>> = {
-  fr: {master: project(MASTER, 'fr'), capsule: project(CAPSULE, 'fr')},
-  en: {master: project(MASTER, 'en'), capsule: project(CAPSULE, 'en')},
-};
+export const subtitles = {fr: tracks('fr'), en: tracks('en')};

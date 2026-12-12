@@ -1,14 +1,6 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {
-  continueRender,
-  delayRender,
-  Img,
-  interpolate,
-  OffthreadVideo,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from 'remotion';
+import React, {useState} from 'react';
+import {Img, interpolate, OffthreadVideo, useCurrentFrame, useVideoConfig} from 'remotion';
+import {useOptionalFile} from '../lib/useOptionalFile';
 import {COLORS, FONT_STACK} from '../theme';
 
 export type FlowScene = 'A' | 'B' | 'C' | 'D' | 'E';
@@ -21,26 +13,6 @@ type Props = {
   style?: React.CSSProperties;
 };
 
-const probeCache = new Map<string, Promise<boolean>>();
-
-/**
- * Vérifie l'existence réelle du MP4. (Les serveurs de dev renvoient souvent
- * index.html avec un code 200 pour un fichier manquant : on exclut text/html.)
- */
-const probe = (url: string): Promise<boolean> => {
-  let p = probeCache.get(url);
-  if (!p) {
-    p = fetch(url, {method: 'HEAD'})
-      .then((r) => {
-        const type = r.headers.get('content-type') ?? '';
-        return r.ok && !type.includes('text/html');
-      })
-      .catch(() => false);
-    probeCache.set(url, p);
-  }
-  return p;
-};
-
 /**
  * Emplacement pour un clip Google Flow.
  * - Si `public/flow/scene{X}.mp4` existe → lecture via <OffthreadVideo />.
@@ -51,39 +23,9 @@ const probe = (url: string): Promise<boolean> => {
 export const FlowVideoSlot: React.FC<Props> = ({scene, hint, style}) => {
   const file = `flow/scene${scene}.mp4`;
   const imgFile = `flow/scene${scene}.jpeg`;
-  const src = staticFile(file);
-  const imgSrc = staticFile(imgFile);
-  const [status, setStatus] = useState<'checking' | 'video' | 'image' | 'missing'>('checking');
-  const [handle] = useState(() =>
-    delayRender(`Sonde Flow ${scene}`, {timeoutInMilliseconds: 15000}),
-  );
-  const released = useRef(false);
-  const release = useCallback(() => {
-    if (!released.current) {
-      released.current = true;
-      continueRender(handle);
-    }
-  }, [handle]);
-
-  useEffect(() => {
-    let alive = true;
-    probe(src).then(async (hasVideo) => {
-      if (!alive) return;
-      if (hasVideo) {
-        setStatus('video');
-        release();
-        return;
-      }
-      const hasImage = await probe(imgSrc);
-      if (!alive) return;
-      setStatus(hasImage ? 'image' : 'missing');
-      release();
-    });
-    return () => {
-      alive = false;
-      release();
-    };
-  }, [src, imgSrc, release]);
+  const src = useOptionalFile(file);
+  const imgSrc = useOptionalFile(imgFile);
+  const [failedVideo, setFailedVideo] = useState<string>();
 
   return (
     <div
@@ -95,18 +37,18 @@ export const FlowVideoSlot: React.FC<Props> = ({scene, hint, style}) => {
         ...style,
       }}
     >
-      {status === 'video' ? (
+      {src && src !== failedVideo ? (
         <OffthreadVideo
           src={src}
           muted
-          onError={() => setStatus('image')}
+          onError={() => setFailedVideo(src)}
           style={{width: '100%', height: '100%', objectFit: 'cover'}}
         />
-      ) : status === 'image' ? (
+      ) : imgSrc ? (
         <KenBurnsStill src={imgSrc} />
-      ) : (
+      ) : src !== undefined && imgSrc !== undefined ? (
         <Fallback scene={scene} hint={hint} file={file} />
-      )}
+      ) : null}
     </div>
   );
 };
