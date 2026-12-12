@@ -1,0 +1,1237 @@
+{
+  "generator": "sync_house_model.mjs",
+  "sources": {
+    "project": "plan-to-3d-house · projects/residence-verandas/project.json",
+    "solar": "plan-to-3d-house · js/solarStudy.js (table NOAA `keys`, interpolation SolarStudy.sample)"
+  },
+  "meta": {
+    "name": "Résidence des Vérandas",
+    "slug": "residence-verandas"
+  },
+  "config": {
+    "wallHeight": 2.85,
+    "floorHeight": 3
+  },
+  "levels": [
+    {
+      "id": 0,
+      "name": "RDC",
+      "elevation": 0
+    },
+    {
+      "id": 1,
+      "name": "Étage",
+      "elevation": 3
+    }
+  ],
+  "walls": [
+    {
+      "level": 0,
+      "type": "ext",
+      "thick": 0.2,
+      "from": [
+        -5.8,
+        -5.8
+      ],
+      "to": [
+        5.8,
+        -5.8
+      ],
+      "openings": [
+        {
+          "type": "window",
+          "at": 2.1,
+          "w": 1.2,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "window",
+          "at": 5,
+          "w": 0.6,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "window",
+          "at": 8,
+          "w": 1.5,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "door",
+          "at": 10.5,
+          "w": 1.15,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "type": "ext",
+      "thick": 0.2,
+      "from": [
+        -5.8,
+        -5.8
+      ],
+      "to": [
+        -5.8,
+        5.8
+      ],
+      "openings": [
+        {
+          "type": "window",
+          "at": 8,
+          "w": 1.2,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "window",
+          "at": 10.4,
+          "w": 1.2,
+          "h": 1.2,
+          "sill": 0.9
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "type": "ext",
+      "thick": 0.2,
+      "from": [
+        5.8,
+        -5.8
+      ],
+      "to": [
+        5.8,
+        5.8
+      ],
+      "openings": [
+        {
+          "type": "window",
+          "at": 3,
+          "w": 1.2,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "window",
+          "at": 9.2,
+          "w": 1.5,
+          "h": 1.2,
+          "sill": 0.9
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "type": "ext",
+      "thick": 0.2,
+      "from": [
+        -5.8,
+        5.8
+      ],
+      "to": [
+        5.8,
+        5.8
+      ],
+      "openings": [
+        {
+          "type": "window",
+          "at": 1.65,
+          "w": 2,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "door",
+          "at": 6.7,
+          "w": 1.15,
+          "h": 2.1,
+          "sill": 0
+        },
+        {
+          "type": "window",
+          "at": 10,
+          "w": 1.2,
+          "h": 1.2,
+          "sill": 0.9
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        -1.8,
+        -5.8
+      ],
+      "to": [
+        -1.8,
+        -1.8
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "at": 3.45,
+          "w": 0.8,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        -5.8,
+        -1.8
+      ],
+      "to": [
+        -1.8,
+        -1.8
+      ],
+      "openings": []
+    },
+    {
+      "level": 0,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        0,
+        -5.8
+      ],
+      "to": [
+        0,
+        -2.95
+      ],
+      "openings": []
+    },
+    {
+      "level": 0,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        -1.8,
+        -2.95
+      ],
+      "to": [
+        0,
+        -2.95
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "at": 0.9,
+          "w": 0.8,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "ext",
+      "thick": 0.2,
+      "from": [
+        -5.8,
+        -5.8
+      ],
+      "to": [
+        5.8,
+        -5.8
+      ],
+      "openings": [
+        {
+          "type": "window",
+          "at": 2.1,
+          "w": 1.2,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "window",
+          "at": 5,
+          "w": 0.6,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "window",
+          "at": 8,
+          "w": 1.5,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "window",
+          "at": 10.5,
+          "w": 1.15,
+          "h": 1.2,
+          "sill": 0.9
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "ext",
+      "thick": 0.2,
+      "from": [
+        -5.8,
+        -5.8
+      ],
+      "to": [
+        -5.8,
+        5.8
+      ],
+      "openings": [
+        {
+          "type": "window",
+          "at": 8,
+          "w": 1.2,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "window",
+          "at": 10.4,
+          "w": 1.2,
+          "h": 1.2,
+          "sill": 0.9
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "ext",
+      "thick": 0.2,
+      "from": [
+        5.8,
+        -5.8
+      ],
+      "to": [
+        5.8,
+        5.8
+      ],
+      "openings": [
+        {
+          "type": "window",
+          "at": 3,
+          "w": 1.2,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "window",
+          "at": 9.2,
+          "w": 1.5,
+          "h": 1.2,
+          "sill": 0.9
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "ext",
+      "thick": 0.2,
+      "from": [
+        -5.8,
+        5.8
+      ],
+      "to": [
+        5.8,
+        5.8
+      ],
+      "openings": [
+        {
+          "type": "window",
+          "at": 1.65,
+          "w": 2,
+          "h": 1.2,
+          "sill": 0.9
+        },
+        {
+          "type": "door",
+          "at": 3.65,
+          "w": 1.15,
+          "h": 2.1,
+          "sill": 0
+        },
+        {
+          "type": "door",
+          "at": 6.65,
+          "w": 1.2,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        -1.8,
+        -5.8
+      ],
+      "to": [
+        -1.8,
+        -1.8
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "at": 3.45,
+          "w": 0.8,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        -5.8,
+        -1.8
+      ],
+      "to": [
+        -1.8,
+        -1.8
+      ],
+      "openings": []
+    },
+    {
+      "level": 1,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        0,
+        -5.8
+      ],
+      "to": [
+        0,
+        -1.8
+      ],
+      "openings": []
+    },
+    {
+      "level": 1,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        -1.8,
+        -2.95
+      ],
+      "to": [
+        0,
+        -2.95
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "at": 0.9,
+          "w": 0.8,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        0,
+        -2.95
+      ],
+      "to": [
+        5.8,
+        -2.95
+      ],
+      "openings": [
+        {
+          "type": "open",
+          "at": 3.8,
+          "w": 1.9,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        0,
+        -1.8
+      ],
+      "to": [
+        5.8,
+        -1.8
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "at": 0.6,
+          "w": 0.85,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        0,
+        -1.8
+      ],
+      "to": [
+        0,
+        5.8
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "at": 1.1,
+          "w": 0.85,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        1.5,
+        -1.8
+      ],
+      "to": [
+        1.5,
+        1.8
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "at": 1,
+          "w": 0.75,
+          "h": 2.1,
+          "sill": 0
+        },
+        {
+          "type": "door",
+          "at": 2.8,
+          "w": 0.8,
+          "h": 2.1,
+          "sill": 0
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        1.5,
+        0
+      ],
+      "to": [
+        5.8,
+        0
+      ],
+      "openings": []
+    },
+    {
+      "level": 1,
+      "type": "int",
+      "thick": 0.15,
+      "from": [
+        1.5,
+        1.8
+      ],
+      "to": [
+        5.8,
+        1.8
+      ],
+      "openings": []
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r0",
+      "name": "Chambre invités",
+      "level": 0,
+      "bounds": {
+        "xMin": -5.8,
+        "xMax": -1.8,
+        "zMin": -5.8,
+        "zMax": -1.8
+      },
+      "floorType": "parquet",
+      "habitable": true
+    },
+    {
+      "id": "r1",
+      "name": "Salle d’eau",
+      "level": 0,
+      "bounds": {
+        "xMin": -1.8,
+        "xMax": 0,
+        "zMin": -5.8,
+        "zMax": -2.95
+      },
+      "floorType": "tiles",
+      "habitable": true
+    },
+    {
+      "id": "r2",
+      "name": "Cuisine",
+      "level": 0,
+      "bounds": {
+        "xMin": 0,
+        "xMax": 5.8,
+        "zMin": -5.8,
+        "zMax": -2.95
+      },
+      "floorType": "tiles",
+      "habitable": true
+    },
+    {
+      "id": "r3",
+      "name": "Palier",
+      "level": 0,
+      "bounds": {
+        "xMin": -2.65,
+        "xMax": 0,
+        "zMin": -1.8,
+        "zMax": 0.55
+      },
+      "floorType": "tiles",
+      "habitable": true
+    },
+    {
+      "id": "r4",
+      "name": "Escalier",
+      "level": 0,
+      "bounds": {
+        "xMin": -5.8,
+        "xMax": -2.65,
+        "zMin": -1.8,
+        "zMax": 0.55
+      },
+      "floorType": "stone",
+      "habitable": false
+    },
+    {
+      "id": "r5",
+      "name": "Véranda",
+      "level": 0,
+      "bounds": {
+        "xMin": -5.8,
+        "xMax": 5.8,
+        "zMin": 5.8,
+        "zMax": 7.3
+      },
+      "floorType": "stone",
+      "habitable": false
+    },
+    {
+      "id": "r6",
+      "name": "Chambre 1",
+      "level": 1,
+      "bounds": {
+        "xMin": -5.8,
+        "xMax": -1.8,
+        "zMin": -5.8,
+        "zMax": -1.8
+      },
+      "floorType": "parquet",
+      "habitable": true
+    },
+    {
+      "id": "r7",
+      "name": "Salle d’eau",
+      "level": 1,
+      "bounds": {
+        "xMin": -1.8,
+        "xMax": 0,
+        "zMin": -5.8,
+        "zMax": -2.95
+      },
+      "floorType": "tiles",
+      "habitable": true
+    },
+    {
+      "id": "r8",
+      "name": "Chambre enfants",
+      "level": 1,
+      "bounds": {
+        "xMin": 0,
+        "xMax": 5.8,
+        "zMin": -5.8,
+        "zMax": -1.8
+      },
+      "floorType": "parquet",
+      "habitable": true
+    },
+    {
+      "id": "r9",
+      "name": "Palier",
+      "level": 1,
+      "bounds": {
+        "xMin": -2.65,
+        "xMax": 0,
+        "zMin": -1.8,
+        "zMax": 0.55
+      },
+      "floorType": "tiles",
+      "habitable": true
+    },
+    {
+      "id": "r10",
+      "name": "Escalier",
+      "level": 1,
+      "bounds": {
+        "xMin": -5.8,
+        "xMax": -2.65,
+        "zMin": -1.8,
+        "zMax": 0.55
+      },
+      "floorType": "stone",
+      "habitable": false
+    },
+    {
+      "id": "r11",
+      "name": "Terrasse",
+      "level": 1,
+      "bounds": {
+        "xMin": -5.8,
+        "xMax": 5.8,
+        "zMin": 5.8,
+        "zMax": 7.3
+      },
+      "floorType": "stone",
+      "habitable": false
+    },
+    {
+      "id": "r12",
+      "name": "Séjour",
+      "level": 0,
+      "bounds": {
+        "xMin": -5.8,
+        "xMax": 5.8,
+        "zMin": 0.55,
+        "zMax": 5.8
+      },
+      "floorType": "parquet",
+      "habitable": true
+    },
+    {
+      "id": "r13",
+      "name": "Salle à manger",
+      "level": 0,
+      "bounds": {
+        "xMin": 0,
+        "xMax": 5.8,
+        "zMin": -2.95,
+        "zMax": 0.55
+      },
+      "floorType": "tiles",
+      "habitable": true
+    },
+    {
+      "id": "r14",
+      "name": "Véranda cuisine",
+      "level": 0,
+      "bounds": {
+        "xMin": 0,
+        "xMax": 5.8,
+        "zMin": -7.3,
+        "zMax": -5.8
+      },
+      "floorType": "stone",
+      "habitable": false
+    },
+    {
+      "id": "r15",
+      "name": "Séjour étage",
+      "level": 1,
+      "bounds": {
+        "xMin": -5.8,
+        "xMax": 0,
+        "zMin": 0.55,
+        "zMax": 5.8
+      },
+      "floorType": "parquet",
+      "habitable": true
+    },
+    {
+      "id": "r16",
+      "name": "Chambre parents",
+      "level": 1,
+      "bounds": {
+        "xMin": 0,
+        "xMax": 5.8,
+        "zMin": 1.8,
+        "zMax": 5.8
+      },
+      "floorType": "parquet",
+      "habitable": true
+    },
+    {
+      "id": "r17",
+      "name": "Dressing",
+      "level": 1,
+      "bounds": {
+        "xMin": 1.5,
+        "xMax": 5.8,
+        "zMin": 0,
+        "zMax": 1.8
+      },
+      "floorType": "parquet",
+      "habitable": true
+    },
+    {
+      "id": "r18",
+      "name": "Salle d’eau parents",
+      "level": 1,
+      "bounds": {
+        "xMin": 1.5,
+        "xMax": 5.8,
+        "zMin": -1.8,
+        "zMax": 0
+      },
+      "floorType": "tiles",
+      "habitable": true
+    }
+  ],
+  "columns": [
+    {
+      "x": -5.7,
+      "z": 7.2,
+      "level": 0,
+      "size": 0.24,
+      "base": 0.34,
+      "capital": 0.34
+    },
+    {
+      "x": -5.7,
+      "z": 7.2,
+      "level": 1,
+      "size": 0.24,
+      "base": 0.34,
+      "capital": 0.34
+    },
+    {
+      "x": -1.8,
+      "z": 7.2,
+      "level": 0,
+      "size": 0.24,
+      "base": 0.34,
+      "capital": 0.34
+    },
+    {
+      "x": -1.8,
+      "z": 7.2,
+      "level": 1,
+      "size": 0.24,
+      "base": 0.34,
+      "capital": 0.34
+    },
+    {
+      "x": 2.85,
+      "z": 7.2,
+      "level": 0,
+      "size": 0.24,
+      "base": 0.34,
+      "capital": 0.34
+    },
+    {
+      "x": 2.85,
+      "z": 7.2,
+      "level": 1,
+      "size": 0.24,
+      "base": 0.34,
+      "capital": 0.34
+    },
+    {
+      "x": 5.7,
+      "z": 7.2,
+      "level": 0,
+      "size": 0.24,
+      "base": 0.34,
+      "capital": 0.34
+    },
+    {
+      "x": 5.7,
+      "z": 7.2,
+      "level": 1,
+      "size": 0.24,
+      "base": 0.34,
+      "capital": 0.34
+    }
+  ],
+  "canopies": [
+    {
+      "type": "hip",
+      "level": 1,
+      "y": 3,
+      "thick": 0.15,
+      "xMin": -6.5,
+      "xMax": 6.5,
+      "zMin": -6.5,
+      "zMax": 8,
+      "vertices": [
+        [
+          -6.5,
+          0,
+          -6.5
+        ],
+        [
+          6.5,
+          0,
+          -6.5
+        ],
+        [
+          6.5,
+          0,
+          8
+        ],
+        [
+          -6.5,
+          0,
+          8
+        ],
+        [
+          0,
+          2.6,
+          0
+        ],
+        [
+          0,
+          2.6,
+          1.5
+        ],
+        [
+          -2.85,
+          0,
+          8
+        ],
+        [
+          3.95,
+          0,
+          8
+        ],
+        [
+          0.55,
+          1.36,
+          4.6
+        ],
+        [
+          -2.85,
+          0,
+          9.45
+        ],
+        [
+          3.95,
+          0,
+          9.45
+        ],
+        [
+          0.55,
+          1.36,
+          9.45
+        ],
+        [
+          0.55,
+          0,
+          9.45
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          3,
+          5,
+          4
+        ],
+        [
+          1,
+          4,
+          5,
+          2
+        ],
+        [
+          3,
+          6,
+          8,
+          5
+        ],
+        [
+          2,
+          5,
+          8,
+          7
+        ],
+        [
+          6,
+          9,
+          11,
+          8
+        ],
+        [
+          7,
+          8,
+          11,
+          10
+        ],
+        [
+          9,
+          12,
+          11
+        ],
+        [
+          12,
+          10,
+          11
+        ]
+      ],
+      "rise": 2.6,
+      "color": "#456754"
+    },
+    {
+      "type": "hip",
+      "level": 0,
+      "y": 3,
+      "xMin": -0.6,
+      "xMax": 6.3,
+      "zMin": -7.95,
+      "zMax": -5.65,
+      "vertices": [
+        [
+          -0.6,
+          0,
+          -7.95
+        ],
+        [
+          6.3,
+          0,
+          -7.95
+        ],
+        [
+          6.3,
+          0.75,
+          -5.65
+        ],
+        [
+          -0.6,
+          0.75,
+          -5.65
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          3,
+          2,
+          1
+        ]
+      ],
+      "color": "#456754"
+    }
+  ],
+  "stairwells": [
+    {
+      "level": 1,
+      "xMin": -5.7,
+      "xMax": -2.75,
+      "zMin": -1.7,
+      "zMax": 0.4
+    }
+  ],
+  "sun": {
+    "source": "js/solarStudy.js · sample()",
+    "hourFrom": 8,
+    "hourTo": 19,
+    "azimuthConvention": "degrés depuis le nord, sens horaire",
+    "points": [
+      {
+        "hour": 8,
+        "azimuth": 97.5,
+        "altitude": 19.5,
+        "warmth": 0.63,
+        "dusk": 0
+      },
+      {
+        "hour": 8.5,
+        "azimuth": 102.8,
+        "altitude": 25.3,
+        "warmth": 0.495,
+        "dusk": 0
+      },
+      {
+        "hour": 9,
+        "azimuth": 108,
+        "altitude": 31,
+        "warmth": 0.36,
+        "dusk": 0
+      },
+      {
+        "hour": 9.5,
+        "azimuth": 115.8,
+        "altitude": 38,
+        "warmth": 0.3,
+        "dusk": 0
+      },
+      {
+        "hour": 10,
+        "azimuth": 123.7,
+        "altitude": 45,
+        "warmth": 0.24,
+        "dusk": 0
+      },
+      {
+        "hour": 10.5,
+        "azimuth": 131.5,
+        "altitude": 52,
+        "warmth": 0.18,
+        "dusk": 0
+      },
+      {
+        "hour": 11,
+        "azimuth": 139.3,
+        "altitude": 59,
+        "warmth": 0.12,
+        "dusk": 0
+      },
+      {
+        "hour": 11.5,
+        "azimuth": 147.2,
+        "altitude": 66,
+        "warmth": 0.06,
+        "dusk": 0
+      },
+      {
+        "hour": 12,
+        "azimuth": 155,
+        "altitude": 73,
+        "warmth": 0,
+        "dusk": 0
+      },
+      {
+        "hour": 12.5,
+        "azimuth": 167.5,
+        "altitude": 76,
+        "warmth": 0,
+        "dusk": 0
+      },
+      {
+        "hour": 13,
+        "azimuth": 180,
+        "altitude": 79,
+        "warmth": 0,
+        "dusk": 0
+      },
+      {
+        "hour": 13.5,
+        "azimuth": 196.5,
+        "altitude": 74,
+        "warmth": 0,
+        "dusk": 0
+      },
+      {
+        "hour": 14,
+        "azimuth": 213,
+        "altitude": 69,
+        "warmth": 0,
+        "dusk": 0
+      },
+      {
+        "hour": 14.5,
+        "azimuth": 220.8,
+        "altitude": 63,
+        "warmth": 0.205,
+        "dusk": 0.005
+      },
+      {
+        "hour": 15,
+        "azimuth": 228.5,
+        "altitude": 57,
+        "warmth": 0.41,
+        "dusk": 0.01
+      },
+      {
+        "hour": 15.5,
+        "azimuth": 236.3,
+        "altitude": 51,
+        "warmth": 0.615,
+        "dusk": 0.015
+      },
+      {
+        "hour": 16,
+        "azimuth": 244,
+        "altitude": 45,
+        "warmth": 0.82,
+        "dusk": 0.02
+      },
+      {
+        "hour": 16.5,
+        "azimuth": 248.8,
+        "altitude": 37.3,
+        "warmth": 0.84,
+        "dusk": 0.045
+      },
+      {
+        "hour": 17,
+        "azimuth": 253.5,
+        "altitude": 29.5,
+        "warmth": 0.86,
+        "dusk": 0.07
+      },
+      {
+        "hour": 17.5,
+        "azimuth": 258.3,
+        "altitude": 21.8,
+        "warmth": 0.88,
+        "dusk": 0.095
+      },
+      {
+        "hour": 18,
+        "azimuth": 263,
+        "altitude": 14,
+        "warmth": 0.9,
+        "dusk": 0.12
+      },
+      {
+        "hour": 18.5,
+        "azimuth": 268,
+        "altitude": 9,
+        "warmth": 0.95,
+        "dusk": 0.33
+      },
+      {
+        "hour": 19,
+        "azimuth": 273,
+        "altitude": 4,
+        "warmth": 1,
+        "dusk": 0.54
+      }
+    ]
+  }
+}

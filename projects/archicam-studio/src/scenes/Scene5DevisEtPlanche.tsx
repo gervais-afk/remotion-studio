@@ -2,7 +2,17 @@ import React from 'react';
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { FloatingBadge } from '../../../../shared';
 import { SfxCue } from '../SfxCue';
-import { FONTS, PALETTE, VERANDAS_METRICS } from '../theme';
+import { FONTS, PALETTE } from '../theme';
+import { METRICS, MaterialRow, materialById, fmtDec, fmtInt, fmtMillions } from '../metrics';
+
+/** Poste du bordereau sourcé de CostEstimate.estimate (generated/metrics.json) — jamais inventé. */
+const material = (id: string): MaterialRow => {
+  const row = materialById(id);
+  if (!row) {
+    throw new Error(`Poste matériaux manquant dans generated/metrics.json : ${id} — relancer npm run sync-metrics`);
+  }
+  return row;
+};
 
 export const Scene5DevisEtPlanche: React.FC = () => {
   const frame = useCurrentFrame();
@@ -16,11 +26,20 @@ export const Scene5DevisEtPlanche: React.FC = () => {
     extrapolateRight: 'clamp',
   });
 
+  const parpaings20 = material('parpaing-20');
+  const parpaings15 = material('parpaing-15');
+  const carrelageRow = material('carrelage');
+  const couvertureRow = material('couverture');
+
+  const overallRange = METRICS.estimate.overall
+    ? `${fmtMillions(METRICS.estimate.overall.low)} M – ${fmtMillions(METRICS.estimate.overall.high)} M FCFA`
+    : null;
+
   const rows = [
-    { label: 'Parpaings creux 20 (ext.)', qty: VERANDAS_METRICS.parpaings20, unit: '425 FCFA/u' },
-    { label: 'Parpaings de 15 (cloisons)', qty: VERANDAS_METRICS.parpaings15, unit: '365 FCFA/u' },
-    { label: 'Carrelage grès cérame 40×40', qty: VERANDAS_METRICS.carrelage, unit: '11 000 FCFA/m²' },
-    { label: 'Toiture dalle béton armé', qty: VERANDAS_METRICS.dalleToit, unit: '28 000 FCFA/m²' },
+    { label: 'Parpaings creux 20 (ext.)', qty: `${fmtInt(parpaings20.quantity)} u`, unit: `${fmtInt(parpaings20.unitPrice)} FCFA/u` },
+    { label: 'Parpaings de 15 (cloisons)', qty: `${fmtInt(parpaings15.quantity)} u`, unit: `${fmtInt(parpaings15.unitPrice)} FCFA/u` },
+    { label: 'Carrelage grès cérame 40×40', qty: `${fmtDec(carrelageRow.quantity)} m²`, unit: `${fmtInt(carrelageRow.unitPrice)} FCFA/m²` },
+    { label: 'Toiture dalle béton armé', qty: `${fmtDec(couvertureRow.quantity)} m²`, unit: `${fmtInt(couvertureRow.unitPrice)} FCFA/m²` },
   ];
 
   return (
@@ -77,7 +96,7 @@ export const Scene5DevisEtPlanche: React.FC = () => {
             Chiffrage &amp; Bordereau FCFA
           </h2>
           <p style={{ fontFamily: FONTS.sans, fontSize: 15, color: 'rgba(245,242,235,0.78)', margin: 0 }}>
-            Quantités calculées automatiquement depuis les 22 murs et 19 pièces du modèle R+1.
+            Quantités calculées automatiquement depuis les {fmtInt(METRICS.counts.walls)} murs et {fmtInt(METRICS.counts.rooms)} pièces du modèle R+1.
           </p>
 
           {/* Chiffre clé budget */}
@@ -95,13 +114,13 @@ export const Scene5DevisEtPlanche: React.FC = () => {
           >
             <div>
               <div style={{ fontFamily: FONTS.mono, fontSize: 11, color: PALETTE.gold, letterSpacing: '0.14em' }}>
-                FOURCHETTE BÂTI (LEFISK · {VERANDAS_METRICS.tarifM2})
+                FOURCHETTE BÂTI (LEFISK · {fmtInt(METRICS.estimate.perM2)} FCFA/m²)
               </div>
               <div style={{ fontFamily: FONTS.serif, fontSize: 30, fontWeight: 700, color: '#FFFFFF', marginTop: 4 }}>
-                {VERANDAS_METRICS.fourchetteBati}
+                {fmtMillions(METRICS.estimate.built.low)} M – {fmtMillions(METRICS.estimate.built.high)} M FCFA
               </div>
               <div style={{ fontFamily: FONTS.sans, fontSize: 13, color: 'rgba(245,242,235,0.7)', marginTop: 3 }}>
-                Global avec études &amp; extérieurs : {VERANDAS_METRICS.budgetGlobal}
+                {overallRange ? `Global avec études & extérieurs : ${overallRange}` : null}
               </div>
             </div>
             <div style={{ textAlign: 'right' }}>
@@ -109,10 +128,10 @@ export const Scene5DevisEtPlanche: React.FC = () => {
                 HABITABLE NETTE
               </div>
               <div style={{ fontFamily: FONTS.serif, fontSize: 28, fontWeight: 700, color: PALETTE.gold }}>
-                {VERANDAS_METRICS.surfaceHabitableNet}
+                {fmtDec(METRICS.surfaces.habitableNet)} m²
               </div>
               <div style={{ fontFamily: FONTS.mono, fontSize: 11, color: 'rgba(245,242,235,0.68)' }}>
-                H.O. {VERANDAS_METRICS.surfaceHorsOeuvre}
+                H.O. {fmtDec(METRICS.surfaces.horsOeuvre)} m²
               </div>
             </div>
           </div>

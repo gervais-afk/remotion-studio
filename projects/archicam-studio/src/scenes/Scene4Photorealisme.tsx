@@ -2,11 +2,24 @@ import React from 'react';
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { FloatingBadge } from '../../../../shared';
 import { SfxCue } from '../SfxCue';
-import { FONTS, PALETTE, VERANDAS_METRICS } from '../theme';
+import { FONTS, PALETTE } from '../theme';
+import { FidelityEntry, fidelityById, fmtScore } from '../metrics';
+
+/** Score de fidélité sourcé du manifest.json réel (generated/metrics.json) — jamais inventé. */
+const fidelity = (id: string): FidelityEntry => {
+  const entry = fidelityById(id);
+  if (!entry) {
+    throw new Error(`Audit de fidélité manquant dans generated/metrics.json : ${id} — relancer npm run sync-metrics`);
+  }
+  return entry;
+};
 
 export const Scene4Photorealisme: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+
+  const diningFidelity = fidelity('photor-salle-a-manger');
+  const livingFidelity = fidelity('photor-sejour-veranda');
 
   // Partie 1 (0 -> 165) : Swipe Avant/Après Salle à manger (Three.js r13 -> photor-salle-a-manger, 0.855)
   // Partie 2 (165 -> 345) : Séjour Véranda Avant/Après + Cuisine (0.756) & Villa F3 Intérieur 3D
@@ -92,7 +105,7 @@ export const Scene4Photorealisme: React.FC = () => {
             fontWeight: 700,
           }}
         >
-          APRÈS · FIDELITY SCORE {VERANDAS_METRICS.fidelityDining} (CONFORME)
+          APRÈS · FIDELITY SCORE {fmtScore(diningFidelity.score)}{diningFidelity.verdict === 'faithful' ? ' (CONFORME)' : ''}
         </div>
       </AbsoluteFill>
 
@@ -153,7 +166,7 @@ export const Scene4Photorealisme: React.FC = () => {
               fontWeight: 700,
             }}
           >
-            SÉJOUR &amp; VÉRANDA · FIDELITY SCORE {VERANDAS_METRICS.fidelityLiving}
+            SÉJOUR &amp; VÉRANDA · FIDELITY SCORE {fmtScore(livingFidelity.score)}
           </div>
         </div>
 
@@ -171,12 +184,12 @@ export const Scene4Photorealisme: React.FC = () => {
           {[
             {
               title: 'Cuisine Vérandas',
-              score: `Score ${VERANDAS_METRICS.fidelityKitchen}`,
+              score: `Score ${fmtScore(fidelity('photor-cuisine').score)}`,
               img: 'verandas/images/photor-cuisine.png',
             },
             {
               title: 'Suite parentale R+1',
-              score: 'Score 0,637',
+              score: `Score ${fmtScore(fidelity('photor-suite-parentale').score)}`,
               img: 'verandas/images/photor-suite-parentale.png',
             },
           ].map((card) => (

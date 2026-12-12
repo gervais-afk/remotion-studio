@@ -1,8 +1,9 @@
 import React from 'react';
-import { AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { AppWindowFrame, FloatingBadge } from '../../../../shared';
 import { SfxCue } from '../SfxCue';
 import { FONTS, PALETTE } from '../theme';
+import { HouseThreeScene, formatHour } from '../three/HouseModel';
 
 export const Scene3VisiteAndVeo: React.FC = () => {
   const frame = useCurrentFrame();
@@ -15,17 +16,13 @@ export const Scene3VisiteAndVeo: React.FC = () => {
     extrapolateRight: 'clamp',
   });
 
-  // Simulation course solaire Jour -> Soir sur Résidence des Vérandas (frames 255 -> 390)
-  const duskMix = interpolate(frame, [265, 365], [0, 1], {
+  // Course solaire RÉELLE 8h -> 19h : table NOAA du module SolarStudy de
+  // l'atelier (js/solarStudy.js), échantillonnée dans generated/house.json.
+  // La maquette (murs, ouvertures, toitures de véranda) vient du project.json.
+  const solarHourFloat = interpolate(frame, [265, 365], [8, 19], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const solarHour = Math.round(
-    interpolate(frame, [265, 365], [9, 19], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    })
-  );
 
   let activeBadge = 'VEO 3.1 FAST · CROQUIS STYLO → 3D MEUBLÉE';
   let activeSub = 'Villa F3 (72 m²) · Géométrie préservée';
@@ -115,7 +112,8 @@ export const Scene3VisiteAndVeo: React.FC = () => {
             </AppWindowFrame>
           </div>
 
-          {/* Transition Soleil Matin -> Soir */}
+          {/* Étude solaire RÉELLE : maquette R3F construite depuis project.json,
+              soleil piloté par la table NOAA du module SolarStudy (house.json) */}
           <div
             style={{
               flex: 1,
@@ -125,23 +123,10 @@ export const Scene3VisiteAndVeo: React.FC = () => {
               position: 'relative',
               border: `1.5px solid rgba(200,155,60,0.45)`,
               boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
+              backgroundColor: PALETTE.paper,
             }}
           >
-            <Img
-              src={staticFile('verandas/renders/vue-aerienne.jpg')}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-            <Img
-              src={staticFile('verandas/renders/soir-aerien.jpg')}
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                opacity: duskMix,
-              }}
-            />
+            <HouseThreeScene hour={solarHourFloat} width={802} height={680} cameraMode="sun" />
             <div
               style={{
                 position: 'absolute',
@@ -157,7 +142,7 @@ export const Scene3VisiteAndVeo: React.FC = () => {
                 fontWeight: 700,
               }}
             >
-              COURSE SOLAIRE · {String(solarHour).padStart(2, '0')}H00
+              COURSE SOLAIRE · {formatHour(solarHourFloat)} · CALCULÉE
             </div>
             <div
               style={{
@@ -173,7 +158,7 @@ export const Scene3VisiteAndVeo: React.FC = () => {
                 Éclairage architectural &amp; ombres
               </div>
               <div style={{ fontFamily: FONTS.sans, fontSize: 13, color: 'rgba(245,242,235,0.82)', marginTop: 4 }}>
-                Simulation du rayonnement selon l’orientation et l’heure du jour.
+                Trajectoire NOAA du module SolarStudy de l’atelier · ombres calculées, maquette issue du plan.
               </div>
             </div>
           </div>

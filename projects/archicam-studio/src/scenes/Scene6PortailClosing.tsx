@@ -1,8 +1,25 @@
 import React from 'react';
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { AnimatedCursor, AppWindowFrame, FloatingBadge } from '../../../../shared';
 import { SfxCue } from '../SfxCue';
 import { FONTS, PALETTE } from '../theme';
+import { METRICS, fmtDec, fmtMillions, fmtScore } from '../metrics';
+import capturesData from '../generated/captures.json';
+
+/** L5 — séquence vidéo réelle du visiteur (coupe C / vue éclatée X) si générée
+ * localement (mp4 gitignés) ; repli sur la capture PNG sinon. */
+interface CapturedClip {
+  file: string;
+  durationSeconds: number;
+  description: string;
+}
+
+const viewerClip = (capturesData as { videos: Record<string, CapturedClip | undefined> }).videos.viewerCoupeEclate;
+
+/** Score de fidélité maximal parmi les rendus « faithful » du manifeste réel. */
+const bestFidelityScore = Math.max(
+  ...METRICS.fidelity.filter((entry) => entry.verdict === 'faithful').map((entry) => entry.score),
+);
 
 export const Scene6PortailClosing: React.FC = () => {
   const frame = useCurrentFrame();
@@ -56,11 +73,20 @@ export const Scene6PortailClosing: React.FC = () => {
           height={860}
           enterDelay={0}
         >
-          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-            <Img
-              src={staticFile('verandas/captures/viewer_tools_open.png')}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
+          <div style={{ position: 'relative', width: '100%', height: '100%', backgroundColor: '#101D18' }}>
+            {viewerClip ? (
+              /* Vraie visite filmée : navigation guidée, coupe, vue éclatée */
+              <OffthreadVideo
+                src={staticFile(viewerClip.file)}
+                muted
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            ) : (
+              <Img
+                src={staticFile('verandas/captures/viewer_tools_open.png')}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            )}
 
             {/* Carte flottante de validation portail client */}
             <div
@@ -84,9 +110,9 @@ export const Scene6PortailClosing: React.FC = () => {
                 Dossier APD &amp; Choix finitions
               </div>
               <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 8, fontFamily: FONTS.sans, fontSize: 14 }}>
-                <div>✓ Plans RDC &amp; Étage R+1 (218,3 m²)</div>
-                <div>✓ Rendus fidèles vérifiés (score jusqu’à 0,855)</div>
-                <div>✓ Estimation FCFA (79,3 M – 101,2 M)</div>
+                <div>✓ Plans RDC &amp; Étage R+1 ({fmtDec(METRICS.surfaces.habitableNet)} m²)</div>
+                <div>✓ Rendus fidèles vérifiés (score jusqu’à {fmtScore(bestFidelityScore)})</div>
+                <div>✓ Estimation FCFA ({fmtMillions(METRICS.estimate.built.low)} M – {fmtMillions(METRICS.estimate.built.high)} M)</div>
               </div>
 
               <div
@@ -108,17 +134,20 @@ export const Scene6PortailClosing: React.FC = () => {
               </div>
             </div>
 
-            <AnimatedCursor
-              fromX={680}
-              fromY={480}
-              toX={1420}
-              toY={336}
-              startFrame={42}
-              durationInFrames={54}
-              clickFrameOffset={66}
-              accentColor={PALETTE.gold}
-              hideAfterDuration={18}
-            />
+            {/* Curseur synthétique masqué lorsque la vraie visite est filmée */}
+            {!viewerClip && (
+              <AnimatedCursor
+                fromX={680}
+                fromY={480}
+                toX={1420}
+                toY={336}
+                startFrame={42}
+                durationInFrames={54}
+                clickFrameOffset={66}
+                accentColor={PALETTE.gold}
+                hideAfterDuration={18}
+              />
+            )}
           </div>
         </AppWindowFrame>
 
@@ -202,6 +231,24 @@ export const Scene6PortailClosing: React.FC = () => {
           >
             Dessinez, chiffrez, impressionnez.
           </p>
+
+          {/* La promesse : tous les projets du cabinet, organisés au même endroit */}
+          <div
+            style={{
+              marginTop: 22,
+              fontFamily: FONTS.mono,
+              fontSize: 14,
+              letterSpacing: '0.3em',
+              color: PALETTE.gold,
+              fontWeight: 700,
+              opacity: interpolate(frame, [216, 240], [0, 1], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              }),
+            }}
+          >
+            TOUS VOS PROJETS · UN SEUL ATELIER
+          </div>
 
           <div
             style={{

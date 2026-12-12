@@ -1,8 +1,26 @@
 import React from 'react';
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { AnimatedCursor, AppWindowFrame, FloatingBadge, ZoomFocusStage } from '../../../../shared';
 import { SfxCue } from '../SfxCue';
 import { FONTS, PALETTE } from '../theme';
+import capturesData from '../generated/captures.json';
+
+/**
+ * L5 — Captures vidéo TEMPS RÉEL de l'application (scripts/capture_app_video.py).
+ * Le manifeste src/generated/captures.json ne liste les vidéos que si elles ont
+ * été générées localement (mp4 gitignés) : sinon repli sur les PNG statiques +
+ * curseur guidé — le rendu ne casse jamais, quelle que soit la machine.
+ */
+interface CapturedClip {
+  file: string;
+  durationSeconds: number;
+  description: string;
+}
+
+const capturedClips = (capturesData as { videos: Record<string, CapturedClip | undefined> }).videos;
+const wallDrawingClip = capturedClips.editorWallDrawing;
+const split3dClip = capturedClips.editorSplit3d;
+const hasRealCaptures = Boolean(wallDrawingClip || split3dClip);
 
 export const Scene2EditeurRPlus1: React.FC = () => {
   const frame = useCurrentFrame();
@@ -58,35 +76,67 @@ export const Scene2EditeurRPlus1: React.FC = () => {
           focusY={36}
           spotlightDim={0.28}
         >
-          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-            <Img
-              src={staticFile('verandas/captures/editor_2d3d_rdc.png')}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-            <Img
-              src={staticFile('verandas/captures/editor_2d3d_etage1.png')}
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                opacity: switchOpacity,
-              }}
-            />
+          <div style={{ position: 'relative', width: '100%', height: '100%', backgroundColor: '#0E1915' }}>
+            {hasRealCaptures ? (
+              <>
+                {/* Vraie séquence filmée : tracé de mur à la souris, puis
+                    navigation 2D+3D / étage / rotation — la souris réelle est
+                    dans la vidéo (plus de curseur synthétique). */}
+                {wallDrawingClip && (
+                  <Sequence from={0} durationInFrames={168} layout="none">
+                    <OffthreadVideo
+                      src={staticFile(wallDrawingClip.file)}
+                      muted
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  </Sequence>
+                )}
+                {split3dClip && (
+                  <Sequence
+                    from={wallDrawingClip ? 168 : 0}
+                    durationInFrames={wallDrawingClip ? 147 : 315}
+                    layout="none"
+                  >
+                    <OffthreadVideo
+                      src={staticFile(split3dClip.file)}
+                      muted
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  </Sequence>
+                )}
+              </>
+            ) : (
+              <>
+                <Img
+                  src={staticFile('verandas/captures/editor_2d3d_rdc.png')}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+                <Img
+                  src={staticFile('verandas/captures/editor_2d3d_etage1.png')}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    opacity: switchOpacity,
+                  }}
+                />
 
-            {/* Curseur guidé jusqu'à l'onglet Étage 1 */}
-            <AnimatedCursor
-              fromX={1160}
-              fromY={480}
-              toX={212}
-              toY={64}
-              startFrame={42}
-              durationInFrames={46}
-              clickFrameOffset={50}
-              accentColor={PALETTE.gold}
-              hideAfterDuration={18}
-            />
+                {/* Curseur guidé jusqu'à l'onglet Étage 1 */}
+                <AnimatedCursor
+                  fromX={1160}
+                  fromY={480}
+                  toX={212}
+                  toY={64}
+                  startFrame={42}
+                  durationInFrames={46}
+                  clickFrameOffset={50}
+                  accentColor={PALETTE.gold}
+                  hideAfterDuration={18}
+                />
+              </>
+            )}
           </div>
         </ZoomFocusStage>
       </AppWindowFrame>
