@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "render:fr": "remotion render src/index.ts Master16x9 out/master-fr.mp4 --codec=h264 --crf=18 --props='{\"lang\":\"fr\"}'",
+    "render:en": "remotion render src/index.ts Master16x9 out/master-en.mp4 --codec=h264 --crf=18 --props='{\"lang\":\"en\"}'",
+    "render:whatsapp": "remotion render src/index.ts Capsule9x16 out/capsule-whatsapp.mp4 --codec=h264 --crf=29 --video-bitrate=2200K --audio-bitrate=96K"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.549",

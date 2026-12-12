@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, interpolate, random, useCurrentFrame} from 'remotion';
 import {BigTitle, Card, LogoDuo, Photo, PhotoCard, SceneFade, Vignette} from '../components/Common';
 import {FlowVideoSlot} from '../components/FlowVideoSlot';
 import {clamp, useSpringIn} from '../lib/anim';
@@ -33,6 +33,16 @@ export const Seq6Finale: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => 
         }}
       />
       <Vignette strength={0.55} />
+
+      {/* Particules dorées discrètes pour donner du relief à la montée finale. */}
+      <AbsoluteFill style={{pointerEvents: 'none', opacity: phaseA}}>
+        {Array.from({length: 32}, (_, i) => {
+          const x = random(`gold-x-${i}`) * 100;
+          const y = (random(`gold-y-${i}`) * 110 - (frame * (0.12 + random(`gold-speed-${i}`) * 0.22)) % 110 + 110) % 110;
+          const size = 3 + random(`gold-size-${i}`) * 6;
+          return <div key={i} style={{position: 'absolute', left: `${x}%`, top: `${y}%`, width: size, height: size, borderRadius: '50%', background: COLORS.gold, opacity: 0.25 + random(`gold-opacity-${i}`) * 0.5, boxShadow: `0 0 ${size * 2}px ${COLORS.gold}`}} />;
+        })}
+      </AbsoluteFill>
 
       {/* Phase A : fédérer */}
       <AbsoluteFill style={{opacity: phaseA, fontFamily: FONT_STACK}}>

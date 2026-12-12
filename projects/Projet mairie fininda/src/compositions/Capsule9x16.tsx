@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {TopProgress} from '../components/Common';
+import {AudioTrack} from '../components/AudioTrack';
 import {DynamicSubtitles} from '../components/DynamicSubtitles';
 import {MapJourney} from '../components/MapJourney';
 import {ASSETS} from '../lib/assets';
@@ -14,6 +15,7 @@ export const CAPSULE_DURATION = sec(45); // 1350 frames
 /** Capsule verticale 45 s pour WhatsApp / Reels. */
 export const Capsule9x16: React.FC<CapsuleProps> = ({lang = 'fr'}) => (
   <AbsoluteFill style={{background: COLORS.ink, fontFamily: FONT_STACK}}>
+    <AudioTrack lang={lang} />
     <Sequence from={0} durationInFrames={sec(4)} name="Accroche">
       <CapsuleHook lang={lang} dur={sec(4)} />
     </Sequence>
