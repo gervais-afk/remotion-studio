@@ -187,6 +187,14 @@ export const MapJourney: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => 
         );
       })}
 
+      {/* Itinéraire animé reliant le littoral, les villages et Fifinda. */}
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" style={{position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 45, pointerEvents: 'none'}}>
+        <path d="M120 760 C280 680 340 520 470 560 S650 430 760 470 S820 340 870 300" fill="none" stroke={COLORS.gold} strokeWidth="7" strokeLinecap="round" strokeDasharray="1400" strokeDashoffset={1400 * (1 - interpolate(frame, [layers[1].from, layers[4].from], [0, 1], clamp))} opacity={0.9} />
+        <path d="M120 760 C280 680 340 520 470 560 S650 430 760 470 S820 340 870 300" fill="none" stroke="#fff4b0" strokeWidth="2" strokeDasharray="1400" strokeDashoffset={1400 * (1 - interpolate(frame, [layers[1].from, layers[4].from], [0, 1], clamp))} opacity={0.9} />
+      </svg>
+      {/* Halo RDPC/Fifinda lors du zoom final. */}
+      <div style={{position: 'absolute', left: '87%', top: '30%', width: 100, height: 100, zIndex: 46, borderRadius: '50%', border: `5px solid ${COLORS.red}`, boxShadow: `0 0 0 ${12 + pulse * 28}px ${COLORS.gold}55, 0 0 55px ${COLORS.red}`, transform: `translate(-50%,-50%) scale(${0.8 + pulse * 0.4})`, opacity: interpolate(frame, [mairie.from - 15, mairie.from + 4], [0, 1], clamp), pointerEvents: 'none'}} />
+
       {/* Réticule de zoom */}
       <AbsoluteFill style={{zIndex: 50, alignItems: 'center', justifyContent: 'center', opacity: reticle, pointerEvents: 'none'}}>
         <div

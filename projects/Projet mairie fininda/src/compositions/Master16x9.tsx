@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {DynamicSubtitles} from '../components/DynamicSubtitles';
+import {AudioTrack} from '../components/AudioTrack';
 import {TopProgress} from '../components/Common';
 import {Seq1Hook} from '../sequences/Seq1Hook';
 import {Seq2MapZoom} from '../sequences/Seq2MapZoom';
@@ -30,6 +31,7 @@ export const Master16x9: React.FC<MasterProps> = ({lang = 'fr'}) => {
   const [s1, s2, s3, s4, s5, s6] = [T.s1, T.s2, T.s3, T.s4, T.s5, T.s6].map(seq);
   return (
     <AbsoluteFill style={{background: COLORS.ink, fontFamily: FONT_STACK}}>
+      <AudioTrack lang={lang} />
       <Sequence from={s1.from} durationInFrames={s1.dur} name="1 · Accroche forage">
         <Seq1Hook lang={lang} dur={s1.dur} />
       </Sequence>
