@@ -1,8 +1,23 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Capsule9x16, CAPSULE_DURATION, type CapsuleProps} from './compositions/Capsule9x16';
+import {
+  CapsuleEauSante,
+  CapsuleEmploiLittoral,
+  CapsuleNumBagyeli,
+  CapsuleProximite,
+  WHATSAPP_DURATION,
+} from './compositions/CapsulesWhatsApp';
 import {Master16x9, MASTER_DURATION, type MasterProps} from './compositions/Master16x9';
 import {FPS} from './theme';
+
+const whatsapp = {
+  width: 1080,
+  height: 1920,
+  fps: FPS,
+  durationInFrames: WHATSAPP_DURATION,
+  defaultProps: {lang: 'fr'} satisfies CapsuleProps,
+};
 
 /**
  * Racine Remotion — Commune de Lokoundjé · Mairie de Fifinda · S.O.S 2027–2032
@@ -30,6 +45,11 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{lang: 'fr'} satisfies CapsuleProps}
       />
+      {/* Capsules thématiques WhatsApp · 30 s (900 frames) */}
+      <Composition id="CapsuleEauSante" component={CapsuleEauSante} {...whatsapp} />
+      <Composition id="CapsuleNumBagyeli" component={CapsuleNumBagyeli} {...whatsapp} />
+      <Composition id="CapsuleEmploiLittoral" component={CapsuleEmploiLittoral} {...whatsapp} />
+      <Composition id="CapsuleProximite" component={CapsuleProximite} {...whatsapp} />
     </>
   );
 };

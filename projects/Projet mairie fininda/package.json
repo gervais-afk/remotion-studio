@@ -9,9 +9,14 @@
     "preview": "vite preview",
     "render:fr": "remotion render src/index.ts Master16x9 out/master-fr.mp4 --codec=h264 --crf=18 --props='{\"lang\":\"fr\"}'",
     "render:en": "remotion render src/index.ts Master16x9 out/master-en.mp4 --codec=h264 --crf=18 --props='{\"lang\":\"en\"}'",
-    "render:whatsapp": "remotion render src/index.ts Capsule9x16 out/capsule-whatsapp.mp4 --codec=h264 --crf=29 --video-bitrate=2200K --audio-bitrate=96K"
+    "render:whatsapp": "remotion render src/index.ts Capsule9x16 out/capsule-whatsapp.mp4 --codec=h264 --video-bitrate=2200K --audio-bitrate=96K",
+    "render:wa-eau": "node scripts/wa-theme.mjs && remotion render src/index.ts CapsuleEauSante out/wa-eau.mp4 --codec=h264 --video-bitrate=1800K --audio-bitrate=96K",
+    "render:wa-num": "node scripts/wa-theme.mjs && remotion render src/index.ts CapsuleNumBagyeli out/wa-num.mp4 --codec=h264 --video-bitrate=1800K --audio-bitrate=96K",
+    "render:wa-emploi": "node scripts/wa-theme.mjs && remotion render src/index.ts CapsuleEmploiLittoral out/wa-emploi.mp4 --codec=h264 --video-bitrate=1800K --audio-bitrate=96K",
+    "render:wa-prox": "node scripts/wa-theme.mjs && remotion render src/index.ts CapsuleProximite out/wa-prox.mp4 --codec=h264 --video-bitrate=1800K --audio-bitrate=96K"
   },
   "dependencies": {
+    "@fontsource-variable/outfit": "5.3.1",
     "@remotion/cli": "^4.0.549",
     "@remotion/player": "^4.0.549",
     "clsx": "2.1.1",

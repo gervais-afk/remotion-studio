@@ -1,9 +1,10 @@
 import React from 'react';
-import {AbsoluteFill, Sequence} from 'remotion';
+import {AbsoluteFill, Sequence, useVideoConfig} from 'remotion';
 import {TopProgress} from '../components/Common';
 import {AudioTrack} from '../components/AudioTrack';
 import {DynamicSubtitles} from '../components/DynamicSubtitles';
 import {MapJourney} from '../components/MapJourney';
+import type {WhatsAppTrack} from '../data/subtitles';
 import {ASSETS} from '../lib/assets';
 import {CapsuleFinale, CapsuleHook, PillarCapsule} from '../sequences/CapsuleScenes';
 import {COLORS, FONT_STACK, sec, tr, type Lang} from '../theme';
@@ -12,10 +13,24 @@ export type CapsuleProps = {lang: Lang};
 
 export const CAPSULE_DURATION = sec(45); // 1350 frames
 
+/** Habillage commun aux formats verticaux, hors des séquences de plans. */
+export const CapsuleFrame: React.FC<React.PropsWithChildren<CapsuleProps & {
+  track?: WhatsAppTrack;
+}>> = ({lang, track, children}) => {
+  const {durationInFrames} = useVideoConfig();
+  return (
+    <AbsoluteFill style={{background: COLORS.ink, fontFamily: FONT_STACK}}>
+      <AudioTrack lang={lang} capsule={track} />
+      {children}
+      <TopProgress total={durationInFrames} height={10} />
+      <DynamicSubtitles lang={lang} track={track ?? 'capsule'} bottom={250} fontSize={44} maxWidth={980} />
+    </AbsoluteFill>
+  );
+};
+
 /** Capsule verticale 45 s pour WhatsApp / Reels. */
 export const Capsule9x16: React.FC<CapsuleProps> = ({lang = 'fr'}) => (
-  <AbsoluteFill style={{background: COLORS.ink, fontFamily: FONT_STACK}}>
-    <AudioTrack lang={lang} />
+  <CapsuleFrame lang={lang}>
     <Sequence from={0} durationInFrames={sec(4)} name="Accroche">
       <CapsuleHook lang={lang} dur={sec(4)} />
     </Sequence>
@@ -72,8 +87,5 @@ export const Capsule9x16: React.FC<CapsuleProps> = ({lang = 'fr'}) => (
     <Sequence from={sec(38)} durationInFrames={sec(7)} name="Final">
       <CapsuleFinale lang={lang} dur={sec(7)} />
     </Sequence>
-
-    <TopProgress total={CAPSULE_DURATION} height={10} />
-    <DynamicSubtitles lang={lang} track="capsule" bottom={250} fontSize={44} maxWidth={980} />
-  </AbsoluteFill>
+  </CapsuleFrame>
 );

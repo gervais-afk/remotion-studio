@@ -91,6 +91,7 @@ export const DynamicSubtitles: React.FC<Props> = ({
             fontSize,
             lineHeight: 1.2,
             textAlign: 'center',
+            textWrap: 'balance',
             textShadow: '0 2px 6px rgba(0,0,0,.9)',
           }}
         >

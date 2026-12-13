@@ -25,10 +25,21 @@ export const ASSETS = {
   forage: a('WhatsApp Image 2026-12-11 at 16.04.34.jpeg'),
   /** Populations Bagyeli de Bipaga */
   bagyeli: a('WhatsApp Image 2026-12-11 at 16.04.31 (2).jpeg'),
+  /** Bipaga 1 recadrée sur les deux adultes (bord bas au-dessus de l'enfant) */
+  bagyeliPortrait: a('bagyeli-portrait.webp'),
   /** Séance du Conseil Municipal */
   conseil: a('WhatsApp Image 2026-12-11 at 16.04.34 (1).jpeg'),
   /** Logo RDPC / CPDM */
   logoRdpc: a('OIP.webp'),
   /** Écharpes RDPC / OFRDPC / YCPDM */
   echarpes: a('EKR6THULMZHF7HUJPJDHB4WNJU.avif'),
+  /** Illustrations du programme, dans le style des scènes Flow. */
+  pompe: a('pompe.webp'),
+  clinique: a('clinique.webp'),
+  etatCivil: a('etat-civil.webp'),
+  paiement: a('paiement.webp'),
+  vivres: a('vivres.webp'),
+  bidou: a('bidou.webp'),
+  littoral: a('littoral.webp'),
+  route: a('route.webp'),
 } as const;
