@@ -9,7 +9,7 @@ import type {Lang} from '../theme';
 export const AudioTrack: React.FC<{lang: Lang; capsule?: WhatsAppTrack}> = ({lang, capsule}) => {
   const {durationInFrames: end} = useVideoConfig();
   const customMusic = useOptionalFile('audio/music.mp3');
-  const instrumental = useOptionalFile(capsule ? 'audio/wa-theme.wav' : null);
+  const instrumental = useOptionalFile(capsule ? 'audio/wa-theme.wav' : 'audio/master-music.wav');
   const voice = useOptionalFile(`audio/voice-${capsule ? `${capsule}-` : ''}${lang}.mp3`);
   const music = customMusic ?? instrumental;
   const fade = (level: number) => (frame: number) =>

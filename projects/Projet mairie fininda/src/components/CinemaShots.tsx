@@ -134,6 +134,78 @@ const Scrim: React.FC<{pos?: 'bl' | 'tl'; strength?: number}> = ({pos = 'bl', st
 /* ------------------------------------------------------------------ */
 /* Plan personnage animé plein écran (FlowVideoSlot)                  */
 /* ------------------------------------------------------------------ */
+/* Respiration continue + cartes-villages flottants (anti-temps-mort)  */
+/* ------------------------------------------------------------------ */
+
+/** Y de respiration (px) : micro-mouvement sinusoïdal, jamais figé. */
+export const useBreathY = (seed = 0, amp = 5, period = 46): number => {
+  const frame = useCurrentFrame();
+  return Math.sin((frame / period + seed) * Math.PI * 2) * amp;
+};
+
+const VILLAGES = ['Fifinda', 'Bonguen', 'Bipaga 1', 'Bidou', 'Pama', 'Bella', 'Elogbatindi', 'Nkollo'];
+
+type Spot = {left?: string; right?: string; top: string};
+
+/** Marges sûres (en %) : x ≤ 10 % / ≥ 87 % (côtés) et y hors zone sous-titres. */
+const FULL_SPOTS: Spot[] = [
+  {left: '3%', top: '6%'}, {right: '4%', top: '5%'}, {right: '3%', top: '28%'}, {left: '2%', top: '31%'},
+  {left: '3%', top: '62%'}, {right: '4%', top: '60%'}, {left: '2%', top: '84%'}, {right: '3%', top: '84%'},
+];
+const PANEL_SPOTS: Spot[] = [
+  {left: '4%', top: '4%'}, {right: '4%', top: '3%'}, {left: '36%', top: '10%'},
+];
+
+/**
+ * Cartes de villages en parallaxe douce — comble les temps morts entre
+ * deux prises de parole sans entrer dans la zone sous-titres (bas) ni
+ * sur le bloc de texte central.
+ */
+export const VillageFloat: React.FC<{variant?: 'full' | 'panel'; delay?: number}> = ({
+  variant = 'full',
+  delay = 4,
+}) => {
+  const frame = useCurrentFrame();
+  const spots = variant === 'full' ? FULL_SPOTS : PANEL_SPOTS;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {spots.map((spot, i) => {
+        const p = interpolate(frame, [delay + i * 5, delay + i * 5 + 18], [0, 1], clamp);
+        const dx = Math.sin(frame / (44 + (i % 4) * 9) + i * 1.7) * 10;
+        const dy = Math.cos(frame / (52 + (i % 3) * 11) + i * 2.3) * 7;
+        return (
+          <div
+            key={VILLAGES[i]}
+            style={{
+              position: 'absolute',
+              ...spot,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '6px 15px',
+              borderRadius: 999,
+              background: 'rgba(2,10,20,.62)',
+              border: '1.5px solid rgba(255,211,78,.5)',
+              color: 'rgba(255,255,255,.86)',
+              fontFamily: FONT_STACK,
+              fontSize: 20,
+              fontWeight: 800,
+              letterSpacing: 1.4,
+              whiteSpace: 'nowrap',
+              opacity: 0.62 * p,
+              transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`,
+            }}
+          >
+            <span style={{width: 7, height: 7, borderRadius: '50%', background: COLORS.gold}} />
+            {VILLAGES[i]}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/* ------------------------------------------------------------------ */
 
 export const FlowHero: React.FC<{
   scene: FlowScene;
@@ -225,6 +297,7 @@ export const PhotoShot: React.FC<{
     : 1;
   const chipAvant = interpolate(wipe, [0, 0.12, 0.5, 0.62], [0, 1, 1, 0], clamp);
   const chipApres = interpolate(wipe, [0.42, 0.58], [0, 1], clamp);
+  const by = useBreathY(0.62, 4);
   const grade = (vivid: boolean): React.CSSProperties =>
     vivid
       ? {filter: 'saturate(1.18) brightness(1.05) contrast(1.04)'}
@@ -271,6 +344,7 @@ export const PhotoShot: React.FC<{
               background: 'rgba(2,10,20,.72)',
               color: 'rgba(255,255,255,.85)',
               opacity: chipAvant,
+              transform: `translateY(${by.toFixed(1)}px)`,
             }}
           >
             AVANT
@@ -290,6 +364,7 @@ export const PhotoShot: React.FC<{
               background: COLORS.gold,
               color: COLORS.ink,
               opacity: chipApres,
+              transform: `translateY(${by.toFixed(1)}px)`,
             }}
           >
             APRÈS
@@ -322,10 +397,12 @@ export const StatShot: React.FC<{
 }> = ({kicker, title, sub, color = COLORS.gold, bgFrom = '#0A2C4A', bgTo = COLORS.ink, visual, big, children, chips}) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame, [6, 30], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const by = useBreathY(0.13, 5);
   return (
     <AbsoluteFill style={{overflow: 'hidden', fontFamily: FONT_STACK}}>
       <Backdrop from={bgFrom} to={bgTo} accent={color} />
       <Vignette strength={0.5} />
+      <VillageFloat variant="full" />
       <AbsoluteFill
         style={{
           alignItems: 'center',
@@ -334,7 +411,7 @@ export const StatShot: React.FC<{
           gap: 18,
           paddingBottom: 120,
           opacity: p,
-          transform: `translateY(${((1 - p) * 50).toFixed(1)}px)`,
+          transform: `translateY(${((1 - p) * 50 + by).toFixed(1)}px)`,
         }}
       >
         {kicker ? (
@@ -423,9 +500,11 @@ export const PanelStat: React.FC<{
   children?: React.ReactNode;
 }> = ({kicker, big, title, sub, color = COLORS.gold, bgFrom = '#0A2C4A', bgTo = COLORS.ink, visual, children}) => {
   const p = useSpringIn(6);
+  const by = useBreathY(0.41, 4);
   return (
     <AbsoluteFill style={{overflow: 'hidden', fontFamily: FONT_STACK}}>
       <Backdrop from={bgFrom} to={bgTo} accent={color} />
+      <VillageFloat variant="panel" />
       <AbsoluteFill
         style={{
           alignItems: 'center',
@@ -435,7 +514,7 @@ export const PanelStat: React.FC<{
           padding: '60px 54px 185px',
           textAlign: 'center',
           opacity: Math.min(1, p * 1.5),
-          transform: `translateY(${((1 - p) * 40).toFixed(1)}px)`,
+          transform: `translateY(${((1 - p) * 40 + by).toFixed(1)}px)`,
         }}
       >
         {kicker ? <div style={{fontSize: 24, fontWeight: 900, letterSpacing: 6, color}}>{kicker}</div> : null}
@@ -539,6 +618,7 @@ const KineticLine: React.FC<{text: string; delay: number; size?: number; color?:
 export const SosCard: React.FC<{lang: Lang; delay?: number}> = ({lang, delay = 0}) => {
   const fp = useSpringIn(delay + 10, {damping: 14, stiffness: 90});
   const sos = useSpringIn(delay + 26, {damping: 10, stiffness: 120});
+  const by = useBreathY(0.27, 4);
   return (
     <AbsoluteFill
       style={{
@@ -560,14 +640,14 @@ export const SosCard: React.FC<{lang: Lang; delay?: number}> = ({lang, delay = 0
           lineHeight: 1,
           color: COLORS.gold,
           letterSpacing: 4,
-          transform: `scale(${(0.6 + sos * 0.4).toFixed(3)})`,
+          transform: `translateY(${by.toFixed(1)}px) scale(${(0.6 + sos * 0.4).toFixed(3)})`,
           opacity: sos,
           textShadow: '0 10px 40px rgba(0,0,0,.7)',
         }}
       >
         S.O.S <span style={{color: COLORS.white}}>2027–2032</span>
       </div>
-      <div style={{display: 'flex', gap: 22, transform: `translateY(${((1 - fp) * 50).toFixed(1)}px)`, opacity: fp}}>
+      <div style={{display: 'flex', gap: 22, transform: `translateY(${((1 - fp) * 50 + by).toFixed(1)}px)`, opacity: fp}}>
         {[
           [tr(lang, 'Services', 'Services'), COLORS.blue],
           [tr(lang, 'Opportunités', 'Opportunities'), COLORS.green],
@@ -590,7 +670,7 @@ export const SosCard: React.FC<{lang: Lang; delay?: number}> = ({lang, delay = 0
           </div>
         ))}
       </div>
-      <div style={{fontSize: 50, fontWeight: 800, color: COLORS.white, opacity: fp}}>
+      <div style={{fontSize: 50, fontWeight: 800, color: COLORS.white, opacity: fp, transform: `translateY(${by.toFixed(1)}px)`}}>
         {tr(lang, 'Commune de Lokoundjé • Mairie de Fifinda', 'Lokoundjé Municipality • Fifinda Town Hall')}
       </div>
       <div style={{display: 'flex', width: 700 * fp, height: 10, borderRadius: 5, overflow: 'hidden'}}>
