@@ -1,92 +1,89 @@
-// Indicatif instrumental original, reproductible sans banque de sons ni téléchargement.
-// À 96 bpm, deux mesures de 4 temps accompagnent chaque plan de 5 secondes.
-import {mkdirSync, writeFileSync} from 'node:fs';
+// Indicatif Afro-camerounais des capsules — 104 bpm, 30 s.
+// Groove kalimba/guitare syncopée, basse ronde, djembé/shaker doux,
+// nappes chaudes. Reproducible sans banque de sons ni téléchargement.
+import {
+  BAR,
+  BEAT,
+  CHORDS,
+  bass,
+  conga,
+  createMix,
+  djembe,
+  echo,
+  fadeOut,
+  guitar,
+  kalimba,
+  pad,
+  shaker,
+  writeWav,
+} from './afro-synth.mjs';
 
-const rate = 48000;
-const beat = 60 / 96;
-const mix = new Float32Array(30 * rate);
-const tau = 2 * Math.PI;
+const SECONDS = 30;
+const mix = createMix(SECONDS);
 
-function play(at, seconds, sound) {
-  const start = Math.round(at * beat * rate);
-  const count = Math.min(mix.length - start, Math.ceil(seconds * rate));
-  for (let i = 0; i < count; i++) mix[start + i] += sound(i / rate);
-}
-
-// Notes MIDI : basse ronde, accords pincés, lame de bois à l'octave supérieure.
-function note(at, key, level, decay, overtone = 2) {
-  const w = tau * 440 * 2 ** ((key - 69) / 12);
-  play(at, decay * 7, (t) => {
-    const env = (1 - Math.exp(-t * 350)) * Math.exp(-t / decay);
-    const attack = Math.sin(w * t * overtone) + 0.4 * Math.sin(w * t * 3.01);
-    return level * env * (Math.sin(w * t) + 0.38 * attack * Math.exp(-t * 8));
-  });
-}
-
-const D = [38, 54, 57, 62];
-const A = [33, 52, 57, 61];
-const Bm = [35, 54, 59, 62];
-const G = [31, 55, 59, 62];
-const chords = [D, A, Bm, G, D, A, G, A, Bm, G, A, D];
-const melody = [
-  [69, 71, 74, 0, 76, 74], [0, 69, 73, 71, 69, 0],
-  [66, 69, 71, 0, 74, 71], [67, 0, 71, 69, 0, 66],
-  [69, 0, 74, 76, 78, 76], [73, 0, 69, 0, 71, 73],
-  [74, 71, 67, 0, 69, 71], [0, 69, 73, 76, 0, 74],
-  [71, 69, 66, 0, 71, 74], [0, 71, 74, 76, 74, 71],
-  [69, 0, 73, 76, 73, 69], [74, 0, 69, 74, 0, 0],
+// 13 mesures pile (13 × 2.3077 s = 30 s), finale sur D.
+const prog = ['D', 'A', 'Bm', 'G', 'D', 'A', 'Bm', 'G', 'D', 'A', 'G', 'A', 'D'];
+const KAL_POS = [0, 0.76, 1.5, 2, 2.76, 3.5];
+const MELODY = [
+  [74, 0, 78, 76, 0, 74], [0, 73, 76, 74, 71, 0],
+  [71, 0, 74, 76, 0, 78], [76, 74, 71, 0, 69, 0],
+  [74, 0, 76, 78, 81, 78], [0, 76, 73, 0, 74, 76],
+  [78, 76, 71, 0, 74, 76], [0, 74, 76, 78, 0, 76],
+  [74, 0, 78, 81, 0, 78], [0, 76, 78, 74, 0, 71],
+  [74, 0, 71, 74, 76, 0], [0, 78, 76, 74, 76, 78],
+  [74, 0, 0, 0, 0, 0],
 ];
 
-let seed = 2027;
-chords.forEach(([bass, ...triad], bar) => {
-  const b = bar * 4;
-  const last = bar === chords.length - 1;
-  note(b, bass, 0.44, 0.36);
-  if (!last) {
-    note(b + 1.5, bass + 12, 0.23, 0.19);
-    note(b + 2.5, bass + 7, 0.34, 0.27);
+prog.forEach((name, bar) => {
+  const [root, ...triad] = CHORDS[name];
+  const t0 = bar * BAR;
+  const last = bar === prog.length - 1;
+
+  // Nappe chaude (dès la 2e mesure, plus pleine sur la fin)
+  pad(mix, t0, [...triad, triad[0] + 12], last ? SECONDS - t0 : BAR + 0.45, bar >= 10 ? 0.1 : 0.075);
+
+  // Basse ronde syncopée (à partir de la 3e mesure)
+  if (bar >= 2) {
+    bass(mix, t0, root, last ? 0.55 : 0.5, last ? 1 : 0.42);
+    if (!last) {
+      bass(mix, t0 + 1.5 * BEAT, root + 12, 0.26, 0.2);
+      bass(mix, t0 + 2.5 * BEAT, root + 7, 0.36, 0.3);
+    }
   }
-  for (const offset of last ? [0] : [0, 0.52, 1.77, 2.52, 3.27]) {
-    triad.forEach((key, j) => note(b + offset + j * 0.016, key, 0.09, offset ? 0.11 : 0.54));
-  }
-  melody[bar].forEach((key, i) => {
-    if (key) note(b + [0, 0.76, 1.5, 2, 2.76, 3.5][i], key, 0.2, 0.22, 3.98);
+
+  // Kalimba : mélodie syncopée
+  MELODY[bar].forEach((key, i) => {
+    if (key) kalimba(mix, t0 + KAL_POS[i] * BEAT, key, 0.2, 0.24);
   });
-  for (const hit of last ? [0] : [0, 1.5, 2.5]) {
-    play(b + hit, 0.38, (t) => 0.38 * Math.sin(tau * (54 * t + 1.7 * (1 - Math.exp(-45 * t)))) * Math.exp(-17 * t));
+
+  // Guitare syncopée sur les contretemps (à partir de la 7e mesure)
+  if (bar >= 6 && !last) {
+    [0.5, 1.5, 2.5, 3.5].forEach((o, k) => guitar(mix, t0 + o * BEAT, triad[(k + bar) % 3], 0.1, 0.26));
+    guitar(mix, t0, triad[0], 0.13, 0.4);
   }
-  if (last) return;
-  for (const hit of [1, 3]) note(b + hit, 74, 0.14, 0.036, 1.57);
-  for (let i = 0; i < 8; i++) {
-    let previous = 0;
-    play(b + i / 2 + (i % 2) * 0.018, 0.13, (t) => {
-      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-      const noise = seed / 2 ** 31 - 1;
-      const high = noise - previous;
-      previous = noise;
-      return high * (i % 2 ? 0.044 : 0.023) * Math.exp(-46 * t);
-    });
+
+  // Shaker doux sur les croches
+  if (bar >= 1) {
+    for (let i = 0; i < 8; i++) shaker(mix, t0 + (i / 2) * BEAT, i % 2 ? 0.1 : 0.055);
+  }
+
+  // Djembé (à partir de la 3e mesure) + congas légers (fin)
+  if (bar >= 2 && !last) {
+    djembe(mix, t0, 0.42);
+    djembe(mix, t0 + 1.5 * BEAT, 0.24);
+    djembe(mix, t0 + 2.5 * BEAT, 0.3);
+  }
+  if (bar >= 8 && !last) {
+    conga(mix, t0 + BEAT, 0.18);
+    conga(mix, t0 + 3 * BEAT, 0.2);
+  }
+  if (last) {
+    djembe(mix, t0, 0.5);
+    [74, 78, 81].forEach((k, i) => kalimba(mix, t0 + i * 0.16, k, 0.2, 0.5));
   }
 });
 
-// Écho court et sortie WAV PCM mono 16 bits. Le fondu est géré par AudioTrack.
-const wav = Buffer.alloc(44 + mix.length * 2);
-wav.write('RIFF');
-wav.writeUInt32LE(wav.length - 8, 4);
-wav.write('WAVEfmt ', 8);
-wav.writeUInt32LE(16, 16);
-wav.writeUInt16LE(1, 20);
-wav.writeUInt16LE(1, 22);
-wav.writeUInt32LE(rate, 24);
-wav.writeUInt32LE(rate * 2, 28);
-wav.writeUInt16LE(2, 32);
-wav.writeUInt16LE(16, 34);
-wav.write('data', 36);
-wav.writeUInt32LE(mix.length * 2, 40);
-const delay = Math.round(rate * beat * 0.75);
-for (let i = 0; i < mix.length; i++) {
-  if (i >= delay) mix[i] += mix[i - delay] * 0.13;
-  wav.writeInt16LE(Math.round(31000 * Math.tanh(mix[i] * 1.32)), 44 + i * 2);
-}
-mkdirSync('public/audio', {recursive: true});
-writeFileSync('public/audio/wa-theme.wav', wav);
+echo(mix, BEAT * 0.75, 0.12);
+fadeOut(mix, 0.3);
+writeWav('public/audio/wa-theme.wav', mix);
+console.log(`wa-theme.wav : ${SECONDS} s à 104 bpm (${prog.length} mesures)`);

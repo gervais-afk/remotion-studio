@@ -18,37 +18,37 @@ import {COLORS, tr, type Lang} from '../theme';
 
 /**
  * Séquence 4 (50–80 s) — Pilier 2 : Opportunités Locales.
- * 5 sous-plans plein écran de 4–7 s, entrées à −0.3 s des cues,
- * transitions glissement / fondu de 12 frames avec recouvrement.
- * Entrées locales : 0 · 141 · 351 · 531 · 711 (frames).
+ * 6 sous-plans plein écran de 5 s, calés au frame près sur les cues
+ * du MASTER (50/55/60/65/70/75/80 s) — aucune voix coupée.
+ * Entrées locales : 0 · 150 · 300 · 450 · 600 · 750 (frames).
  */
 export const Seq4Opportunities: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => (
   <SceneFade dur={dur}>
-    {/* 1 · Personnage animé plein écran */}
-    <Shot from={0} to={141} name="4-1 Flow C">
+    {/* 1 · 50–55 s — ouverture du pilier */}
+    <Shot from={0} to={150} name="4-1 Flow C">
       <FlowHero
         scene="C"
         lang={lang}
-        dur={141}
+        dur={150}
         badge={{n: 2, label: tr(lang, 'PILIER', 'PILLAR'), color: COLORS.red}}
         title={tr(lang, 'Opportunités Locales', 'Local Opportunities')}
-        sub={tr(lang, 'Vivres, littoral, crédit, jeunes', 'Food, coast, credit, youth')}
+        sub={tr(lang, 'Produire et transformer ici', 'Produce and process right here')}
         chips={[
           tr(lang, '50 % vivres locaux', '50% local food'),
-          tr(lang, '30 km de littoral', '30 km of coastline'),
-          tr(lang, 'Crédit Municipal', 'Municipal Credit'),
-          tr(lang, '10 jeunes / an', '10 youth / year'),
+          tr(lang, '25 % de cacao', '25% cocoa'),
+          tr(lang, '20 % d’huile de palme', '20% palm oil'),
+          tr(lang, 'Marché de Bidou', 'Bidou market'),
         ]}
         hint={tr(lang, 'Pilier 2 : opportunités locales', 'Pillar 2: local opportunities')}
       />
     </Shot>
 
-    {/* 2 · Photo plein écran Avant/Après + chiffre 50 % */}
-    <Shot from={141} to={351} mode="slideL" name="4-2 Photo vivres">
+    {/* 2 · 55–60 s — vivres 50 %, cacao 25 %, huile de palme 20 % */}
+    <Shot from={150} to={300} mode="slideL" name="4-2 Photo vivres">
       <PhotoShot
         src={ASSETS.vivres}
         label="Vivres locaux"
-        dur={210}
+        dur={150}
         lang={lang}
         kicker={tr(lang, 'PRODUCTION LOCALE', 'LOCAL PRODUCTION')}
         title={tr(lang, 'de vivres locaux', 'local food')}
@@ -57,24 +57,39 @@ export const Seq4Opportunities: React.FC<{lang: Lang; dur: number}> = ({lang, du
             <BigCount to={50} start={16} dur={55} suffix=" %" />
           </div>
         }
-        sub={tr(lang, "Nos producteurs d'abord", 'Our producers first')}
+        sub={tr(lang, '25 % de cacao · 20 % d’huile de palme', '25% cocoa · 20% palm oil')}
         kbFrom={1.05}
         kbTo={1.18}
       />
     </Shot>
 
-    {/* 3 · Split-screen 50/50 — littoral + infographie 30 km */}
-    <Shot from={351} to={531} name="4-3 Split littoral">
+    {/* 3 · 60–65 s — deux scieries & menuiseries, marché de Bidou */}
+    <Shot from={300} to={450} name="4-3 Photo Bidou">
+      <PhotoShot
+        src={ASSETS.bidou}
+        label="Marché de Bidou"
+        dur={150}
+        lang={lang}
+        kicker={tr(lang, 'TRANSFORMATION LOCALE', 'LOCAL PROCESSING')}
+        title={tr(lang, 'Scieries & menuiseries communales', 'Sawmills & communal joineries')}
+        sub={tr(lang, 'Et le marché de Bidou pour en vendre', 'And the Bidou market to sell them')}
+        kbFrom={1.05}
+        kbTo={1.18}
+      />
+    </Shot>
+
+    {/* 4 · 65–70 s — axe Fifinda–embouchure, auberge & restaurant municipal */}
+    <Shot from={450} to={600} mode="slideR" name="4-4 Split littoral">
       <SplitShot
-        left={<PanelPhoto src={ASSETS.littoral} label="Littoral de Lokoundjé" dur={180} kbFrom={1.04} kbTo={1.16} />}
+        left={<PanelPhoto src={ASSETS.littoral} label="Littoral de Lokoundjé" dur={150} kbFrom={1.04} kbTo={1.16} />}
         right={
           <PanelStat
             lang={lang}
-            kicker={tr(lang, 'LITTORAL', 'COASTLINE')}
+            kicker={tr(lang, 'AXE FIFINDA–EMBOUCHURE', 'FIFINDA–MOUTH AXIS')}
             visual={<Wave delay={8} />}
             big={<BigCount to={30} start={14} dur={55} suffix=" km" />}
             title={tr(lang, 'de littoral valorisés', 'of coastline developed')}
-            sub={tr(lang, 'Pêche, commerce, tourisme', 'Fishing, trade, tourism')}
+            sub={tr(lang, 'Auberge & restaurant municipal', 'Municipal inn & restaurant')}
             color={COLORS.white}
             bgFrom="#16944A"
             bgTo={COLORS.deepGreen}
@@ -83,14 +98,14 @@ export const Seq4Opportunities: React.FC<{lang: Lang; dur: number}> = ({lang, du
       />
     </Shot>
 
-    {/* 4 · Infographie chiffrée plein écran — Crédit Municipal */}
-    <Shot from={531} to={711} mode="slideR" name="4-4 Stat crédit">
+    {/* 5 · 70–75 s — Crédit Municipal, jusqu'aux chantiers HIMO */}
+    <Shot from={600} to={750} mode="slideL" name="4-5 Stat crédit">
       <StatShot
         lang={lang}
         kicker={tr(lang, 'FINANCER', 'FUNDING')}
         big={<span style={{fontSize: 150}}>{tr(lang, 'Crédit', 'Credit')}</span>}
-        title={tr(lang, 'Municipal pour financer les petits projets', 'Municipal Credit for small projects')}
-        sub={tr(lang, 'Un guichet dédié aux projets locaux', 'A dedicated window for local projects')}
+        title={tr(lang, 'Municipal pour financer vos projets', 'Municipal Credit for your projects')}
+        sub={tr(lang, 'Jusqu’aux chantiers HIMO', 'Down to HIMO work sites')}
         visual={<Coins delay={8} />}
         bgFrom="#16944A"
         bgTo={COLORS.ink}
@@ -98,23 +113,23 @@ export const Seq4Opportunities: React.FC<{lang: Lang; dur: number}> = ({lang, du
       />
     </Shot>
 
-    {/* 5 · Split-screen 50/50 — marché de Bidou + 10 jeunes / an */}
-    <Shot from={711} to={dur} name="4-5 Split jeunes">
-      <SplitShot
-        left={<PanelPhoto src={ASSETS.bidou} label="Marché de Bidou" dur={189} kbFrom={1.05} kbTo={1.18} />}
-        right={
-          <PanelStat
-            lang={lang}
-            kicker={tr(lang, 'JEUNESSE', 'YOUTH')}
-            visual={<People delay={8} />}
-            big={<BigCount to={10} start={14} dur={45} />}
-            title={tr(lang, 'jeunes accompagnés / an', 'youth supported / year')}
-            sub={tr(lang, 'Formation, stage, installation', 'Training, internship, start-up')}
-            color={COLORS.red}
-            bgFrom="#16944A"
-            bgTo={COLORS.ink}
-          />
-        }
+    {/* 6 · 75–80 s — plus de dix jeunes accompagnés / an */}
+    <Shot from={750} to={dur} name="4-6 Stat jeunes">
+      <StatShot
+        lang={lang}
+        kicker={tr(lang, 'JEUNESSE', 'YOUTH')}
+        big={<BigCount to={10} start={14} dur={45} />}
+        title={tr(lang, 'jeunes accompagnés / an', 'youth supported / year')}
+        sub={tr(lang, 'Formation, stage, installation', 'Training, internship, start-up')}
+        visual={<People delay={8} />}
+        chips={[
+          tr(lang, 'Chantiers HIMO', 'HIMO work sites'),
+          tr(lang, 'Agriculture', 'Agriculture'),
+          tr(lang, 'Élevage', 'Livestock'),
+        ]}
+        bgFrom="#16944A"
+        bgTo={COLORS.ink}
+        color={COLORS.red}
       />
     </Shot>
   </SceneFade>

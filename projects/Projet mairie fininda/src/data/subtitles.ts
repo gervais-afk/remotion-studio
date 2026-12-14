@@ -10,37 +10,47 @@ export type TrackName = 'master' | 'capsule' | WhatsAppTrack;
 
 type BilingualCue = {start: number; end: number; fr: string; en: string};
 
+/**
+ * Narratif dense et fidèle au Projet de Société S.O.S 2027–2032.
+ * Rythme : chaque phrase dure 3,5 à 5,5 s — ni phrase à 1,5 s (serrée),
+ * ni temps mort de 8–10 s. Frontières de séquences inchangées
+ * (0 / 5 / 20 / 50 / 80 / 110 / 135 s) pour caler Seq3–Seq6.
+ */
 const MASTER: BilingualCue[] = [
-  // Séquence 1 — Accroche (0–5 s)
-  {start: 0.1, end: 2.6, fr: "Ici, l'eau potable se mérite encore.", en: 'Here, clean water still has to be earned.'},
-  {start: 2.6, end: 5, fr: '36 villages. Une seule urgence : agir.', en: '36 villages. One urgency: act.'},
-  // Séquence 2 — Zoom cartographique (5–20 s)
-  {start: 5, end: 8, fr: "Du Cameroun jusqu'au Sud, là où la terre rencontre l'Océan…", en: 'From Cameroon down to the South, where land meets the Ocean…'},
-  {start: 8, end: 12.5, fr: 'Voici Lokoundjé : un littoral, des terroirs, des familles.', en: 'This is Lokoundjé: a coastline, rich lands, and families.'},
-  {start: 12.5, end: 16.5, fr: '36 villages. 21 094 habitants. Une seule communauté.', en: '36 villages. 21,094 inhabitants. One community.'},
-  {start: 16.5, end: 18.5, fr: 'Au cœur de tout : Fifinda I et II.', en: 'At the heart of it all: Fifinda I and II.'},
-  {start: 18.5, end: 20, fr: 'La Mairie de Fifinda, maison commune de tous.', en: 'Fifinda Town Hall, the common home of all.'},
-  // Séquence 3 — Pilier 1 (20–50 s)
-  {start: 20, end: 25, fr: 'Pilier 1 : les Services Numériques.', en: 'Pillar 1: Digital Services.'},
-  {start: 25, end: 32, fr: 'Rapprocher la Mairie de chaque village, sans des heures de marche.', en: 'Bringing the Town Hall to every village, without hours of walking.'},
-  {start: 32, end: 40, fr: 'État civil, démarches, informations : à portée de téléphone.', en: 'Civil registry, paperwork, information: within reach of your phone.'},
-  {start: 40, end: 50, fr: "Des Bagyeli de Bipaga à Fifinda : personne n'est laissé de côté.", en: 'From the Bagyeli of Bipaga to Fifinda: no one is left behind.'},
-  // Séquence 4 — Pilier 2 (50–80 s)
-  {start: 50, end: 55, fr: 'Pilier 2 : les Opportunités Locales.', en: 'Pillar 2: Local Opportunities.'},
-  {start: 55, end: 62, fr: '50 % de vivres locaux : nos producteurs d\'abord.', en: '50% local food: our producers first.'},
-  {start: 62, end: 68, fr: '30 km de littoral valorisés : pêche, commerce, tourisme.', en: '30 km of coastline developed: fishing, trade, tourism.'},
-  {start: 68, end: 74, fr: 'Un Crédit Municipal pour financer les petits projets.', en: 'A Municipal Credit to fund small local projects.'},
-  {start: 74, end: 80, fr: 'Dix jeunes accompagnés chaque année vers un métier.', en: 'Ten young people supported every year toward a career.'},
-  // Séquence 5 — Pilier 3 (80–110 s)
-  {start: 80, end: 85, fr: 'Pilier 3 : la Souveraineté de Proximité.', en: 'Pillar 3: Proximity Sovereignty.'},
-  {start: 85, end: 92, fr: '4 annexes de la Mairie pour décider et servir au plus près.', en: '4 Town Hall annexes to decide and serve closer to you.'},
-  {start: 92, end: 99, fr: "108 km d'électricité et 46 km de routes à réaliser.", en: '108 km of electricity and 46 km of roads to deliver.'},
-  {start: 99, end: 110, fr: 'Avec le FEICOM et le PNDP, nous financons durablement nos ambitions.', en: 'With FEICOM and PNDP, we sustainably fund our ambitions.'},
-  // Séquence 6 — Final (110–135 s)
-  {start: 110, end: 118, fr: 'Une seule commune. Une seule famille.', en: 'One municipality. One family.'},
-  {start: 118, end: 126, fr: "Rassemblés devant l'Hôtel de Ville, bâtissons ensemble.", en: 'Gathered before the Town Hall, let us build together.'},
-  {start: 126, end: 131, fr: 'S.O.S 2027–2032 : Services, Opportunités, Souveraineté.', en: 'S.O.S 2027–2032: Services, Opportunities, Sovereignty.'},
-  {start: 131, end: 135, fr: 'Lokoundjé d\'abord. Ensemble, on avance.', en: 'Lokoundjé first. Together, we move forward.'},
+  // Séquence 1 — Accroche (0–5 s) : une seule phrase, 4,9 s
+  {start: 0.1, end: 5, fr: "Ici, l'eau potable se mérite encore : 36 villages, une seule urgence.", en: 'Here, clean water still has to be earned: 36 villages, one urgency.'},
+  // Séquence 2 — Zoom cartographique (5–20 s) : 4 phrases de 3,6–3,8 s
+  {start: 5, end: 8.8, fr: "Du Cameroun jusqu'au Sud, là où la terre rencontre l'Océan.", en: 'From Cameroon down to the South, where land meets the Ocean.'},
+  {start: 8.8, end: 12.6, fr: 'Voici Lokoundjé : un littoral, des terroirs, des familles.', en: 'This is Lokoundjé: a coastline, rich lands, and families.'},
+  {start: 12.6, end: 16.4, fr: '36 villages, 21 094 habitants, une seule communauté.', en: '36 villages, 21,094 inhabitants, one community.'},
+  {start: 16.4, end: 20, fr: 'Au cœur de tout : Fifinda, maison commune de tous.', en: 'At the heart of it all: Fifinda, the common home of all.'},
+  // Séquence 3 — Pilier 1 : Services Numériques (20–50 s) : 6 phrases de 5 s
+  {start: 20, end: 25, fr: 'Pilier 1 : les Services Numériques, la Mairie dans chaque village.', en: 'Pillar 1: Digital Services, the Town Hall in every village.'},
+  {start: 25, end: 30, fr: 'Carte publique des chantiers, signalez les pannes en un clic.', en: 'A public map of works, report breakdowns in one click.'},
+  {start: 30, end: 35, fr: 'Espaces multimédias, paiement par mobile money, reçu numérique.', en: 'Multimedia spaces, mobile money payments, digital receipts.'},
+  {start: 35, end: 40, fr: 'CNI et actes de naissance pour tous, sans déplacement coûteux.', en: 'IDs and birth certificates for all, without costly trips.'},
+  {start: 40, end: 45, fr: "Des équipes d'état civil jusqu'aux campements bagyeli de Bipaga 1.", en: 'Civil registry teams down to the Bagyeli camps of Bipaga 1.'},
+  {start: 45, end: 50, fr: "De Bipaga à Fifinda, personne n'est laissé de côté.", en: 'From Bipaga to Fifinda, no one is left behind.'},
+  // Séquence 4 — Pilier 2 : Opportunités Locales (50–80 s) : 6 phrases de 5 s
+  {start: 50, end: 55, fr: 'Pilier 2 : les Opportunités Locales, produire et transformer ici.', en: 'Pillar 2: Local Opportunities, produce and process right here.'},
+  {start: 55, end: 60, fr: "50 % de vivres locaux, 25 % de cacao, 20 % d'huile de palme.", en: '50% local food, 25% cocoa, 20% palm oil.'},
+  {start: 60, end: 65, fr: 'Deux scieries et menuiseries communales, le marché de Bidou.', en: 'Two communal sawmills and joineries, the Bidou market.'},
+  {start: 65, end: 70, fr: "L'axe Fifinda–embouchure : auberge et restaurant municipal au bord de mer.", en: 'The Fifinda river-mouth axis: a municipal inn and restaurant by the sea.'},
+  {start: 70, end: 75, fr: 'Le Crédit Municipal finance vos projets, jusqu’aux chantiers HIMO.', en: 'Municipal Credit funds your projects, down to HIMO work sites.'},
+  {start: 75, end: 80, fr: 'Et plus de dix jeunes accompagnés chaque année vers un métier.', en: 'And more than ten young people guided into a trade every year.'},
+  // Séquence 5 — Pilier 3 : Souveraineté de Proximité (80–110 s) : 6 phrases de 5 s
+  {start: 80, end: 85, fr: 'Pilier 3 : la Souveraineté de Proximité, décider et servir au plus près.', en: 'Pillar 3: Proximity Sovereignty, decide and serve as close as possible.'},
+  {start: 85, end: 90, fr: '4 annexes communales et 25 conseillers municipaux revalorisés.', en: '4 communal offices and 25 revalued municipal councillors.'},
+  {start: 90, end: 95, fr: "Un forage dans chaque village sans eau, pour ne plus aller chercher l'eau.", en: 'A borehole in every village without water, so water comes to you.'},
+  {start: 95, end: 100, fr: 'Deux centres de santé neufs, à Bipaga 1 et à Bonguen.', en: 'Two new health centres, in Bipaga 1 and Bonguen.'},
+  {start: 100, end: 105, fr: "108 km d'électricité, 46 km de routes : Pama–Bella, Fifinda–Béhondo.", en: '108 km of power lines, 46 km of roads: Pama–Bella, Fifinda–Béhondo.'},
+  {start: 105, end: 110, fr: 'Ville verte à Fifinda, foncier sécurisé, transparence FEICOM, PNDP et SIMBA.', en: 'Green Town at Fifinda, secured land, transparent FEICOM, PNDP and SIMBA funds.'},
+  // Séquence 6 — Final (110–135 s) : 5 phrases de 5 s
+  {start: 110, end: 115, fr: 'Une seule commune, une seule famille, de Bipaga à Bonguen.', en: 'One municipality, one family, from Bipaga to Bonguen.'},
+  {start: 115, end: 120, fr: "Rassemblés devant l'Hôtel de Ville, bâtissons ensemble.", en: 'Gathered before the Town Hall, let us build together.'},
+  {start: 120, end: 125, fr: 'S.O.S 2027–2032 : Services, Opportunités, Souveraineté.', en: 'S.O.S 2027–2032: Services, Opportunities, Sovereignty.'},
+  {start: 125, end: 130, fr: 'Le Projet de Société tient ses promesses, année après année.', en: 'The Societal Project keeps its promises, year after year.'},
+  {start: 130, end: 135, fr: "Lokoundjé d'abord. Ensemble, on avance.", en: 'Lokoundjé first. Together, we move forward.'},
 ];
 
 const CAPSULE: BilingualCue[] = [
