@@ -107,7 +107,7 @@ export const Seq1Hook: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => {
         <FlowVideoSlot scene="A" hint={tr(lang, 'Après : un accès durable à l’eau', 'After: reliable access to water')} />
       </AbsoluteFill>
       <div style={{position: 'absolute', zIndex: 6, top: 0, bottom: 0, left: `${interpolate(frame, [38, 88], [0, 100], clamp)}%`, width: 8, background: 'linear-gradient(180deg, #fff8c9, #d6a500, #fff)', boxShadow: '0 0 34px 12px #ffd54a'}} />
-      <div style={{position: 'absolute', zIndex: 7, left: 44, bottom: 50, padding: '10px 22px', background: 'rgba(2,10,20,.8)', color: COLORS.gold, fontSize: 30, fontWeight: 900}}>{tr(lang, 'AVANT / APRÈS', 'BEFORE / AFTER')}</div>
+      <div style={{position: 'absolute', zIndex: 7, left: 90, top: 64, padding: '10px 22px', background: 'rgba(2,10,20,.8)', color: COLORS.gold, fontSize: 30, fontWeight: 900}}>{tr(lang, 'AVANT / APRÈS', 'BEFORE / AFTER')}</div>
 
       {/* Slot Google Flow A */}
       <Card x={1290} y={70} w={540} h={304} delay={14} from="right" border={COLORS.red}>

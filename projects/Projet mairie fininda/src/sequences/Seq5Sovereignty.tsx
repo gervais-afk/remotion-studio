@@ -1,126 +1,132 @@
 import React from 'react';
-import {Backdrop, BigTitle, Card, Counter, PhotoCard, PillarBadge, SceneFade} from '../components/Common';
-import {FlowVideoSlot} from '../components/FlowVideoSlot';
-import {useSpringIn} from '../lib/anim';
+import {SceneFade} from '../components/Common';
+import {
+  BigCount,
+  BoltIcon,
+  Coins,
+  FlowHero,
+  PhotoShot,
+  RoadIcon,
+  Shot,
+  StatShot,
+} from '../components/CinemaShots';
 import {ASSETS} from '../lib/assets';
-import {COLORS, FONT_STACK, sec, tr, type Lang} from '../theme';
+import {COLORS, tr, type Lang} from '../theme';
 
-const Tile: React.FC<{
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  delay: number;
-  color: string;
-  children: React.ReactNode;
-}> = ({x, y, w, h, delay, color, children}) => {
-  const p = useSpringIn(delay + 4);
-  return (
-    <Card x={x} y={y} w={w} h={h} delay={delay} from="right" border={color} style={{background: 'rgba(2,14,28,.9)'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 12, background: color}} />
-      <div
-        style={{
-          position: 'absolute',
-          inset: '0 0 0 30px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          color: COLORS.white,
-          fontFamily: FONT_STACK,
-          opacity: p,
-        }}
-      >
-        {children}
-      </div>
-    </Card>
-  );
-};
+/**
+ * Séquence 5 (80–110 s) — Pilier 3 : Souveraineté de Proximité.
+ * 5 sous-plans plein écran de 4–7 s, entrées à −0.3 s des cues,
+ * transitions glissement / fondu de 12 frames avec recouvrement.
+ * Entrées locales : 0 · 141 · 351 · 561 · 741 (frames).
+ */
+export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => (
+  <SceneFade dur={dur}>
+    {/* 1 · Personnage animé plein écran */}
+    <Shot from={0} to={141} name="5-1 Flow D">
+      <FlowHero
+        scene="D"
+        lang={lang}
+        dur={141}
+        badge={{n: 3, label: tr(lang, 'PILIER', 'PILLAR'), color: COLORS.red}}
+        title={tr(lang, 'Souveraineté de Proximité', 'Proximity Sovereignty')}
+        sub={tr(lang, 'Décider et servir au plus près', 'Decide and serve closer')}
+        chips={[
+          tr(lang, '4 annexes', '4 annexes'),
+          '108 km',
+          '46 km',
+          'FEICOM · PNDP',
+        ]}
+        hint={tr(lang, 'Pilier 3 : souveraineté', 'Pillar 3: sovereignty')}
+      />
+    </Shot>
 
-const Big: React.FC<{color: string; children: React.ReactNode}> = ({color, children}) => (
-  <div style={{fontSize: 104, fontWeight: 900, color, lineHeight: 1}}>{children}</div>
-);
-const Lbl: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <div style={{fontSize: 30, fontWeight: 800, lineHeight: 1.15, marginTop: 6, opacity: 0.95}}>{children}</div>
-);
-
-/** Séquence 5 (80–110 s) — Pilier 3 : Souveraineté de Proximité. */
-export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => {
-  const a = sec(5);
-  const b = sec(12);
-  const c = sec(19);
-  const tw = 395;
-  const th = 215;
-  return (
-    <SceneFade dur={dur}>
-      <Backdrop from={COLORS.blue} to="#021F38" accent={COLORS.red} />
-
-      <PhotoCard
-        x={80}
-        y={60}
-        w={900}
-        h={520}
+    {/* 2 · Photo plein écran Avant/Après + chiffre 4 annexes */}
+    <Shot from={141} to={351} mode="slideR" name="5-2 Photo conseil">
+      <PhotoShot
         src={ASSETS.conseil}
         label="Séance du Conseil Municipal"
-        caption={tr(lang, 'Séance du Conseil Municipal', 'Municipal Council session')}
-        dur={dur}
-        from="left"
-        delay={6}
-        kbFrom={1.02}
-        kbTo={1.22}
-        panX={-50}
-        captionSize={34}
-      />
-
-      <div style={{position: 'absolute', left: 80, top: 610, width: 560}}>
-        <PillarBadge n={3} label={tr(lang, 'PILIER', 'PILLAR')} color={COLORS.red} size={24} delay={10} />
-        <div style={{height: 10}} />
-        <BigTitle size={58} delay={16}>
-          {tr(lang, 'Souveraineté de Proximité', 'Proximity Sovereignty')}
-        </BigTitle>
-      </div>
-
-      <Card x={680} y={640} w={300} h={226} delay={26} from="bottom" border={COLORS.gold}>
-        <FlowVideoSlot scene="D" hint={tr(lang, 'Pilier 3 : souveraineté', 'Pillar 3: sovereignty')} />
-      </Card>
-
-      {/* Compteurs animés */}
-      <Tile x={1030} y={60} w={tw} h={th} delay={a} color={COLORS.gold}>
-        <Big color={COLORS.gold}><Counter to={4} start={a + 6} dur={30} /></Big>
-        <Lbl>{tr(lang, 'annexes de la Mairie', 'Town Hall annexes')}</Lbl>
-      </Tile>
-      <Tile x={1445} y={60} w={tw} h={th} delay={b} color={COLORS.white}>
-        <Big color={COLORS.white}><Counter to={108} start={b + 6} dur={70} /><span style={{fontSize: 46}}> km</span></Big>
-        <Lbl>{tr(lang, "d'électricité", 'of electricity')} ⚡</Lbl>
-      </Tile>
-      <Tile x={1030} y={295} w={tw} h={th} delay={b + 12} color={COLORS.green}>
-        <Big color="#57D982"><Counter to={46} start={b + 18} dur={60} /><span style={{fontSize: 46}}> km</span></Big>
-        <Lbl>{tr(lang, 'de routes', 'of roads')} 🛣️</Lbl>
-      </Tile>
-      <Tile x={1445} y={295} w={tw} h={th} delay={c} color={COLORS.red}>
-        <div style={{fontSize: 62, fontWeight: 900, color: COLORS.white, lineHeight: 1}}>FEICOM</div>
-        <div style={{fontSize: 62, fontWeight: 900, color: COLORS.gold, lineHeight: 1.05}}>PNDP</div>
-        <Lbl>{tr(lang, 'Financements partenaires', 'Partner funding')}</Lbl>
-      </Tile>
-
-      {/* Bandeau de synthèse */}
-      <Card x={1030} y={545} w={810} h={320} delay={c + 20} from="bottom" border={COLORS.gold} style={{background: 'rgba(2,14,28,.82)'}}>
-        <div style={{padding: '30px 36px', color: COLORS.white, fontFamily: FONT_STACK}}>
-          <div style={{fontSize: 34, fontWeight: 900, color: COLORS.gold, letterSpacing: 3}}>
-            {tr(lang, 'DÉCIDER ET SERVIR AU PLUS PRÈS', 'DECIDE AND SERVE CLOSER TO YOU')}
+        dur={210}
+        lang={lang}
+        kicker={tr(lang, 'DÉCISION', 'DECISION')}
+        title={tr(lang, 'annexes de la Mairie', 'Town Hall annexes')}
+        stat={
+          <div style={{fontSize: 168, fontWeight: 900, lineHeight: 1, color: COLORS.gold, textShadow: '0 10px 36px rgba(0,0,0,.7)', fontVariantNumeric: 'tabular-nums'}}>
+            <BigCount to={4} start={16} dur={45} />
           </div>
-          {[
-            tr(lang, '4 annexes : la Mairie près de chaque habitant', '4 annexes: the Town Hall near every resident'),
-            tr(lang, '108 km de réseau électrique à étendre', '108 km of power grid to extend'),
-            tr(lang, '46 km de routes pour désenclaver nos villages', '46 km of roads to open up our villages'),
-            tr(lang, 'Financement durable : FEICOM & PNDP', 'Sustainable funding: FEICOM & PNDP'),
-          ].map((line, i) => (
-            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, fontSize: 31, fontWeight: 700, marginTop: 18}}>
-              <div style={{width: 18, height: 18, borderRadius: 5, background: [COLORS.gold, COLORS.white, COLORS.green, COLORS.red][i], flexShrink: 0}} />
-              {line}
+        }
+        sub={tr(lang, 'Pour décider et servir au plus près', 'To decide and serve closer to you')}
+        kbFrom={1.04}
+        kbTo={1.16}
+        position="center 40%"
+      />
+    </Shot>
+
+    {/* 3 · Infographie chiffrée plein écran — 108 km / 46 km */}
+    <Shot from={351} to={561} name="5-3 Stat réseaux">
+      <StatShot
+        lang={lang}
+        kicker={tr(lang, 'INFRASTRUCTURES', 'INFRASTRUCTURES')}
+        title={tr(lang, 'Électricité & routes', 'Electricity & roads')}
+        sub={tr(lang, 'De nouveaux réseaux à étendre', 'New networks to extend')}
+        bgFrom={COLORS.blue}
+        bgTo="#021F38"
+        color={COLORS.gold}
+      >
+        <div style={{display: 'flex', gap: 90, marginTop: 14}}>
+          <div style={{textAlign: 'center'}}>
+            <BoltIcon />
+            <div style={{fontSize: 92, fontWeight: 900, color: COLORS.gold, lineHeight: 1.05, fontVariantNumeric: 'tabular-nums'}}>
+              <BigCount to={108} start={12} dur={65} />
+              <span style={{fontSize: 52}}> km</span>
             </div>
-          ))}
+            <div style={{fontSize: 30, fontWeight: 800, color: COLORS.white, opacity: 0.92}}>{tr(lang, "d'électricité", 'of electricity')}</div>
+          </div>
+          <div style={{textAlign: 'center'}}>
+            <RoadIcon />
+            <div style={{fontSize: 92, fontWeight: 900, color: '#57D982', lineHeight: 1.05, fontVariantNumeric: 'tabular-nums'}}>
+              <BigCount to={46} start={20} dur={60} />
+              <span style={{fontSize: 52}}> km</span>
+            </div>
+            <div style={{fontSize: 30, fontWeight: 800, color: COLORS.white, opacity: 0.92}}>{tr(lang, 'de routes', 'of roads')}</div>
+          </div>
         </div>
-      </Card>
-    </SceneFade>
-  );
-};
+      </StatShot>
+    </Shot>
+
+    {/* 4 · Infographie chiffrée plein écran — FEICOM & PNDP */}
+    <Shot from={561} to={741} mode="slideL" name="5-4 Stat financement">
+      <StatShot
+        lang={lang}
+        kicker={tr(lang, 'FINANCEMENT', 'FUNDING')}
+        big={
+          <span style={{fontSize: 130, lineHeight: 1.04}}>
+            <span style={{color: COLORS.white}}>FEICOM</span>
+            <br />
+            PNDP
+          </span>
+        }
+        title={tr(lang, 'Financements partenaires', 'Partner funding')}
+        sub={tr(lang, 'Financer durablement nos ambitions', 'Sustainably fund our ambitions')}
+        visual={<Coins delay={8} />}
+        bgFrom={COLORS.blue}
+        bgTo={COLORS.ink}
+        color={COLORS.gold}
+      />
+    </Shot>
+
+    {/* 5 · Photo plein écran Avant/Après — ambitions sur le terrain */}
+    <Shot from={741} to={dur} name="5-5 Photo clinique">
+      <PhotoShot
+        src={ASSETS.clinique}
+        label="Clinique locale"
+        dur={159}
+        lang={lang}
+        kicker={tr(lang, 'AMBITIONS', 'AMBITIONS')}
+        title={tr(lang, 'Nos ambitions, sur le terrain', 'Our ambitions, on the ground')}
+        sub={tr(lang, 'Avec le FEICOM et le PNDP', 'With FEICOM and PNDP')}
+        kbFrom={1.05}
+        kbTo={1.18}
+      />
+    </Shot>
+  </SceneFade>
+);
