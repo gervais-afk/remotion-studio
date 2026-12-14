@@ -49,14 +49,14 @@ export const FlowNetwork: React.FC<{
         const cy = my + (dx / len) * bend;
         const d = `M ${hx} ${hy} Q ${cx} ${cy} ${vx} ${vy}`;
 
-        const delay = 20 + i * 3;
-        const draw = interpolate(frame, [delay, delay + 34], [0, 1], clamp);
+        const delay = 12 + i * 2;
+        const draw = interpolate(frame, [delay, delay + 26], [0, 1], clamp);
         const speed = 0.006 + random(`sp${i}`) * 0.006;
         const phase = random(`ph${i}`);
         const t = (frame * speed + phase) % 1;
         const reverse = i % 4 === 0;
         const color = FLOW_COLORS[i % FLOW_COLORS.length];
-        const nodePop = interpolate(frame, [delay + 26, delay + 40], [0, 1], clamp);
+        const nodePop = interpolate(frame, [delay + 20, delay + 32], [0, 1], clamp);
 
         return (
           <g key={i}>
