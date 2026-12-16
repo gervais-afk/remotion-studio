@@ -3,6 +3,7 @@ import {SceneFade} from '../components/Common';
 import {FlowNetwork} from '../components/FlowNetwork';
 import {
   BigCount,
+  Coins,
   FlowHero,
   PanelPhoto,
   PanelStat,
@@ -10,55 +11,79 @@ import {
   Shot,
   SplitShot,
   StatShot,
-  PhoneIcon,
 } from '../components/CinemaShots';
 import {ASSETS} from '../lib/assets';
-import {COLORS, tr, type Lang} from '../theme';
+import {tr, type Lang} from '../theme';
 
 /**
- * Séquence 3 (20–50 s) — Pilier 1 : Services Numériques.
- * 6 sous-plans plein écran de 5 s, calés au frame près sur les cues
- * du MASTER (20/25/30/35/40/45/50 s) — aucune voix coupée.
- * Entrées locales : 0 · 150 · 300 · 450 · 600 · 750 (frames).
+ * Séquence 3 (25–60 s) — Pilier 1 : la Mairie Digitale, parlée par ses
+ * usagers (Jeune ↔ Bagyeli ↔ Narrateur). 7 sous-plans de 5 s, calés au
+ * frame près sur les cues du MASTER (25/30/35/40/45/50/55 s) — les
+ * transitions tombent dans les respirations, aucune voix coupée.
+ * Entrées locales : 0 · 150 · 300 · 450 · 600 · 750 · 900 (frames).
  */
 export const Seq3Services: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => (
   <SceneFade dur={dur}>
-    {/* 1 · 20–25 s — ouverture du pilier */}
-    <Shot from={0} to={150} name="3-1 Flow B">
+    {/* 1 · 25–30 s — Jeune : ma CNI sur place */}
+    <Shot from={0} to={150} speaker="jeune" name="3-1 Flow B · CNI">
       <FlowHero
         scene="B"
         lang={lang}
         dur={150}
-        badge={{n: 1, label: tr(lang, 'PILIER', 'PILLAR'), color: COLORS.red}}
-        title={tr(lang, 'Services Numériques', 'Digital Services')}
-        sub={tr(lang, 'La Mairie dans chaque village', 'The Town Hall in every village')}
+        title={tr(lang, 'Ma CNI sur place', 'My ID card, right here')}
+        sub={tr(lang, 'À Bipaga 1 — sans six heures de route', 'In Bipaga 1 — no six-hour trip')}
         chips={[
-          tr(lang, 'Guichet numérique', 'Digital counter'),
-          tr(lang, 'État civil en ligne', 'Online civil registry'),
-          tr(lang, 'Aucun village oublié', 'No village left behind'),
+          tr(lang, 'Guichet de proximité', 'Local counter'),
+          tr(lang, 'CNI en 3 jours', 'ID in 3 days'),
+          tr(lang, 'Zéro déplacement coûteux', 'No costly trip'),
         ]}
-        hint={tr(lang, 'Pilier 1 : services numériques', 'Pillar 1: digital services')}
+        hint={tr(lang, 'Mairie numérique : la CNI', 'Digital town hall: the ID card')}
       />
     </Shot>
 
-    {/* 2 · 25–30 s — carte publique des chantiers, signalement des pannes */}
-    <Shot from={150} to={300} mode="slideR" name="3-2 Photo route">
-      <PhotoShot
-        src={ASSETS.route}
-        label="Route villageoise"
-        dur={150}
+    {/* 2 · 30–35 s — Bagyeli : nos actes viennent jusqu'à nous */}
+    <Shot from={150} to={300} mode="slideR" speaker="bagyeli" name="3-2 Split campements">
+      <SplitShot
+        ratio={56}
+        left={
+          <PanelPhoto
+            src={ASSETS.bagyeliPortrait}
+            label="Populations Bagyeli de Bipaga"
+            dur={150}
+            kbFrom={1.06}
+            kbTo={1.18}
+          />
+        }
+        right={
+          <PanelStat
+            lang={lang}
+            kicker={tr(lang, 'ÉTAT CIVIL', 'CIVIL REGISTRY')}
+            big={<BigCount to={790} start={12} dur={65} />}
+            title={tr(lang, 'personnes Bagyeli', 'Bagyeli people')}
+            sub={tr(
+              lang,
+              'Nos actes arrivent dans nos 23 campements',
+              'Our records reach our 23 camps',
+            )}
+          />
+        }
+      />
+    </Shot>
+
+    {/* 3 · 35–40 s — Narrateur : le flux des 36 villages */}
+    <Shot from={300} to={450} name="3-3 Stat flux 36 villages">
+      <StatShot
         lang={lang}
-        kicker={tr(lang, 'TRANSPARENCE', 'TRANSPARENCY')}
-        title={tr(lang, 'Carte publique des chantiers', 'Public map of works')}
-        sub={tr(lang, 'Signalez les pannes en un clic', 'Report breakdowns in one click')}
-        kbFrom={1.05}
-        kbTo={1.2}
-        position="center 60%"
+        kicker={tr(lang, 'MAIRIE NUMÉRIQUE', 'DIGITAL TOWN HALL')}
+        visual={<FlowNetwork width={660} height={320} villagesLabel={tr(lang, '36 VILLAGES', '36 VILLAGES')} />}
+        big={<BigCount to={23} start={14} dur={60} suffix=" campements" />}
+        title={tr(lang, 'État civil & CNI, partout', 'Civil registry & IDs, everywhere')}
+        sub={tr(lang, 'Le réseau relie Fifinda à chaque village', 'The network links Fifinda to every village')}
       />
     </Shot>
 
-    {/* 3 · 30–35 s — espaces multimédias, mobile money, reçu numérique */}
-    <Shot from={300} to={450} name="3-3 Photo paiement">
+    {/* 4 · 40–45 s — Jeune : mobile money, reçu au téléphone */}
+    <Shot from={450} to={600} mode="slideL" speaker="jeune" name="3-4 Photo paiement">
       <PhotoShot
         src={ASSETS.paiement}
         label="Paiement mobile money"
@@ -66,63 +91,53 @@ export const Seq3Services: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) =
         lang={lang}
         kicker={tr(lang, 'MOBILE MONEY', 'MOBILE MONEY')}
         title={tr(lang, 'Payer sans bouger', 'Pay without moving')}
-        sub={tr(lang, 'Espaces multimédias · reçu numérique', 'Multimedia spaces · digital receipt')}
+        sub={tr(lang, 'Le reçu arrive au téléphone', 'The receipt hits my phone')}
         kbFrom={1.04}
         kbTo={1.14}
       />
     </Shot>
 
-    {/* 4 · 35–40 s — CNI et actes de naissance pour tous */}
-    <Shot from={450} to={600} mode="slideL" name="3-4 Stat CNI">
-      <StatShot
+    {/* 5 · 45–50 s — Bagyeli : le guichet reste ouvert, dans nos langues */}
+    <Shot from={600} to={750} speaker="bagyeli" name="3-5 Photo guichet">
+      <PhotoShot
+        src={ASSETS.etatCivil}
+        label="Guichet d'état civil"
+        dur={150}
         lang={lang}
-        kicker={tr(lang, 'ÉTAT CIVIL EN LIGNE', 'ONLINE CIVIL REGISTRY')}
-        big={<span style={{fontSize: 150}}>CNI</span>}
-        title={tr(lang, 'et actes de naissance pour tous', 'and birth certificates for all')}
-        sub={tr(lang, 'Sans déplacement coûteux', 'Without costly trips')}
-        visual={<PhoneIcon />}
-        bgFrom="#0A5CA3"
-        bgTo={COLORS.navy}
-        color={COLORS.green}
+        kicker={tr(lang, 'GUICHET PHYSIQUE', 'PHYSICAL COUNTER')}
+        title={tr(lang, 'Ouvert, dans nos langues', 'Open, in our languages')}
+        sub={tr(lang, 'Le numérique ne remplace pas l’accueil', 'Digital never replaces a warm welcome')}
+        kbFrom={1.06}
+        kbTo={1.18}
+        position="center 45%"
       />
     </Shot>
 
-    {/* 5 · 40–45 s — équipes d'état civil jusqu'aux campements Bagyeli */}
-    <Shot from={600} to={750} name="3-5 Split Bagyeli">
-      <SplitShot
-        ratio={60}
-        left={<PanelPhoto src={ASSETS.bagyeliPortrait} label="Populations Bagyeli de Bipaga" dur={150} kbFrom={1.06} kbTo={1.2} />}
-        right={
-          <PanelStat
-            lang={lang}
-            kicker="BIPAGA · FIFINDA"
-            big={
-              <span style={{fontSize: 76, lineHeight: 1.06}}>
-                {tr(lang, 'Les équipes viennent à vous', 'Teams come to you')}
-              </span>
-            }
-            title={tr(lang, 'État civil dans les campements', 'Civil registry in the camps')}
-            sub={tr(lang, 'Bagyeli de Bipaga à Fifinda', 'Bagyeli from Bipaga to Fifinda')}
-            color={COLORS.gold}
-            bgFrom="#0A5CA3"
-            bgTo={COLORS.ink}
-          />
-        }
+    {/* 6 · 50–55 s — Narrateur : la carte publique des chantiers */}
+    <Shot from={750} to={900} mode="slideR" name="3-6 Stat carte chantiers">
+      <StatShot
+        lang={lang}
+        kicker={tr(lang, 'TRANSPARENCE', 'TRANSPARENCY')}
+        visual={<Coins />}
+        big={<span>Carte</span>}
+        title={tr(lang, 'publique des chantiers', 'public map of works')}
+        sub={tr(lang, 'Chaque franc dépensé, visible en ligne', 'Every franc spent, visible online')}
       />
     </Shot>
 
-    {/* 6 · 45–50 s — 36 villages connectés, de Bipaga à Fifinda */}
-    <Shot from={750} to={dur} mode="slideR" name="3-6 Stat 36 villages">
-      <StatShot
+    {/* 7 · 55–60 s — Jeune : le numéro d'alerte */}
+    <Shot from={900} to={dur} speaker="jeune" name="3-7 Photo alerte">
+      <PhotoShot
+        src={ASSETS.forage}
+        label="Forage en panne"
+        dur={150}
         lang={lang}
-        kicker={tr(lang, 'COMMUNE DE LOKOUNDJÉ', 'LOKOUNDJÉ MUNICIPALITY')}
-        big={<BigCount to={36} start={12} dur={60} />}
-        title={tr(lang, 'villages connectés', 'connected villages')}
-        sub={tr(lang, "De Bipaga à Fifinda, personne n'est laissé de côté", 'From Bipaga to Fifinda, no one is left behind')}
-        visual={<FlowNetwork width={920} height={430} hubLabel="FIFINDA" />}
-        bgFrom="#0A5CA3"
-        bgTo={COLORS.ink}
-        color={COLORS.gold}
+        kicker={tr(lang, 'NUMÉRO D’ALERTE', 'HOTLINE')}
+        title={tr(lang, 'Signaler les pannes', 'Report breakdowns')}
+        sub={tr(lang, 'Forages, routes, réseau — réponse rapide', 'Boreholes, roads, grid — fast response')}
+        kbFrom={1.03}
+        kbTo={1.13}
+        position="center 50%"
       />
     </Shot>
   </SceneFade>

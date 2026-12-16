@@ -1,17 +1,18 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {LogoDuo, SceneFade, Vignette} from '../components/Common';
-import {FlowHero, KineticTitle, PhotoShot, Shot, SosCard, useBreathY} from '../components/CinemaShots';
+import {FlowHero, PhotoShot, Shot, SosCard, useBreathY} from '../components/CinemaShots';
 import {useSpringIn} from '../lib/anim';
 import {ASSETS} from '../lib/assets';
 import {COLORS, FONT_STACK, tr, type Lang} from '../theme';
 
-/** Signature de fin : Lokoundjé d'abord. Ensemble, on avance. */
+/** Signature de fin : Votez S.O.S. — Lokoundjé d'abord, ensemble on avance. */
 const Outro: React.FC<{lang: Lang}> = ({lang}) => {
   const duo = useSpringIn(6, {damping: 13, stiffness: 110});
-  const t1 = useSpringIn(14, {damping: 15, stiffness: 100});
-  const t2 = useSpringIn(30, {damping: 15, stiffness: 100});
-  const bar = useSpringIn(44, {damping: 16, stiffness: 90});
+  const t0 = useSpringIn(10, {damping: 15, stiffness: 110});
+  const t1 = useSpringIn(22, {damping: 15, stiffness: 100});
+  const t2 = useSpringIn(38, {damping: 15, stiffness: 100});
+  const bar = useSpringIn(52, {damping: 16, stiffness: 90});
   const by = useBreathY(0.55, 5);
   return (
     <AbsoluteFill
@@ -19,17 +20,30 @@ const Outro: React.FC<{lang: Lang}> = ({lang}) => {
         alignItems: 'center',
         justifyContent: 'center',
         flexDirection: 'column',
-        gap: 26,
+        gap: 24,
         fontFamily: FONT_STACK,
         background: 'radial-gradient(ellipse at 50% 38%, rgba(3,44,77,.92), rgba(2,10,20,.98))',
       }}
     >
       <div style={{opacity: duo, transform: `translateY(${by.toFixed(1)}px) scale(${(0.7 + duo * 0.3).toFixed(3)})`}}>
-        <LogoDuo size={150} delay={6} gap={40} />
+        <LogoDuo size={140} delay={6} gap={40} />
       </div>
       <div
         style={{
-          fontSize: 126,
+          fontSize: 62,
+          fontWeight: 900,
+          letterSpacing: 6,
+          color: COLORS.white,
+          opacity: t0,
+          transform: `translateY(${((1 - t0) * 34 + by).toFixed(1)}px)`,
+          textShadow: '0 6px 22px rgba(0,0,0,.7)',
+        }}
+      >
+        {tr(lang, '2027 – 2032', '2027 – 2032')}
+      </div>
+      <div
+        style={{
+          fontSize: 132,
           fontWeight: 900,
           lineHeight: 1.04,
           color: COLORS.gold,
@@ -40,11 +54,11 @@ const Outro: React.FC<{lang: Lang}> = ({lang}) => {
           textShadow: '0 10px 36px rgba(0,0,0,.7)',
         }}
       >
-        {tr(lang, "Lokoundjé d'abord.", 'Lokoundjé first.')}
+        {tr(lang, 'Votez S.O.S.', 'Vote S.O.S.')}
       </div>
       <div
         style={{
-          fontSize: 66,
+          fontSize: 60,
           fontWeight: 900,
           color: COLORS.white,
           textAlign: 'center',
@@ -53,7 +67,7 @@ const Outro: React.FC<{lang: Lang}> = ({lang}) => {
           textShadow: '0 6px 22px rgba(0,0,0,.7)',
         }}
       >
-        {tr(lang, 'Ensemble, on avance.', 'Together, we move forward.')}
+        {tr(lang, 'Lokoundjé d’abord, ensemble on avance.', 'Lokoundjé first, together we move forward.')}
       </div>
       <div style={{display: 'flex', width: 640 * bar, height: 10, borderRadius: 5, overflow: 'hidden', opacity: bar, transform: `translateY(${by.toFixed(1)}px)`}}>
         <div style={{flex: 1, background: COLORS.blue}} />
@@ -67,69 +81,71 @@ const Outro: React.FC<{lang: Lang}> = ({lang}) => {
 };
 
 /**
- * Séquence 6 (110–135 s) — Final fédérateur.
- * 5 sous-plans plein écran de 5 s, calés au frame près sur les cues
- * du MASTER (110/115/120/125/130 s) — aucune voix coupée.
- * Entrées locales : 0 · 150 · 300 · 450 · 600 (frames).
+ * Séquence 6 (138–160 s) — Finale : les cinq archétypes réunis devant
+ * l'Hôtel de Ville, puis l'appel au vote. 5 sous-plans de 4,5 s, calés sur
+ * les cues du MASTER (138/142,5/147/151,5/156 s).
+ * Entrées locales : 0 · 135 · 270 · 405 · 540 (frames).
  */
 export const Seq6Finale: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => (
   <SceneFade dur={dur} inF={12} outF={30}>
-    {/* 1 · 110–115 s — grand titre cinétique (battement photo à 90) */}
-    <Shot from={0} to={150} name="6-1 Titre cinétique">
-      <KineticTitle
-        dur={150}
-        kicker={tr(lang, 'COMMUNE DE LOKOUNDJÉ', 'LOKOUNDJÉ MUNICIPALITY')}
-        bgSrc={ASSETS.echarpes}
-        bgLabel="Écharpes RDPC / OFRDPC / YCPDM"
-        bgAt={90}
-        lines={[
-          {text: tr(lang, 'UNE SEULE', 'ONE'), delay: 6},
-          {text: tr(lang, 'COMMUNE.', 'MUNICIPALITY.'), color: COLORS.gold, delay: 30},
-          {text: tr(lang, 'UNE SEULE', 'ONE'), delay: 62},
-          {text: tr(lang, 'FAMILLE.', 'FAMILY.'), color: COLORS.red, delay: 94},
-        ]}
-      />
-    </Shot>
-
-    {/* 2 · 115–120 s — personnage animé : rassemblement */}
-    <Shot from={150} to={300} mode="slideR" name="6-2 Flow E">
-      <FlowHero
-        scene="E"
-        lang={lang}
-        dur={150}
-        kicker={tr(lang, 'MAISON COMMUNE', 'COMMON HOUSE')}
-        title={tr(lang, "Rassemblés devant l'Hôtel de Ville", 'Gathered before the Town Hall')}
-        sub={tr(lang, 'Bâtissons ensemble', 'Let us build together')}
-        titleSize={70}
-        hint={tr(lang, 'Final : rassemblement', 'Finale: the gathering')}
-      />
-    </Shot>
-
-    {/* 3 · 120–125 s — carton S.O.S 2027–2032 */}
-    <Shot from={300} to={450} mode="slideL" name="6-3 Carton S.O.S">
+    {/* 1 · 138–142 s — Aîné : carton S.O.S 2027–2032 */}
+    <Shot from={0} to={135} speaker="aine" name="6-1 Carton S.O.S">
       <SosCard lang={lang} delay={2} />
     </Shot>
 
-    {/* 4 · 125–130 s — le Projet de Société tient ses promesses */}
-    <Shot from={450} to={600} name="6-4 Photo rassemblement">
+    {/* 2 · 142,5–147 s — Femme : produire et transformer */}
+    <Shot from={135} to={270} mode="slideR" speaker="femme" name="6-2 Photo vivres">
+      <PhotoShot
+        src={ASSETS.vivres}
+        label="Vivres transformés sur place"
+        dur={135}
+        lang={lang}
+        kicker={tr(lang, 'PRODUIRE & TRANSFORMER', 'PRODUCE & PROCESS')}
+        title={tr(lang, 'Sur place, pour nous tous', 'Right here, for all of us')}
+        sub={tr(lang, 'Une commune qui transforme', 'A commune that processes')}
+        kbFrom={1.05}
+        kbTo={1.17}
+        position="center 55%"
+      />
+    </Shot>
+
+    {/* 3 · 147–151,5 s — Jeune : des emplois ici */}
+    <Shot from={270} to={405} speaker="jeune" name="6-3 Flow E emplois">
+      <FlowHero
+        scene="E"
+        lang={lang}
+        dur={135}
+        title={tr(lang, 'Des emplois ici', 'Jobs right here')}
+        sub={tr(lang, 'Sans quitter nos villages', 'Without leaving our villages')}
+        chips={[
+          tr(lang, 'Emplois locaux', 'Local jobs'),
+          tr(lang, 'Jeunes formés', 'Youth trained'),
+          tr(lang, 'Zéro village oublié', 'No village forgotten'),
+        ]}
+        hint={tr(lang, 'Final : ensemble, on avance', 'Finale: together, we move forward')}
+      />
+    </Shot>
+
+    {/* 4 · 151,5–156 s — Bagyeli : aucun laissé de côté, devant l'Hôtel de Ville */}
+    <Shot from={405} to={540} mode="slideL" speaker="bagyeli" name="6-4 Photo rassemblement">
       <PhotoShot
         src={ASSETS.rassemblement}
         label="Rassemblement devant l'Hôtel de Ville"
-        dur={150}
+        dur={135}
         lang={lang}
-        kicker={tr(lang, 'PROJET DE SOCIÉTÉ', 'SOCIETAL PROJECT')}
-        title={tr(lang, 'Tient ses promesses', 'Keeps its promises')}
-        sub={tr(lang, 'Année après année', 'Year after year')}
+        kicker={tr(lang, 'ENSEMBLE', 'TOGETHER')}
+        title={tr(lang, 'Aucun laissé de côté', 'No one left behind')}
+        sub={tr(lang, 'Devant notre Hôtel de Ville', 'Before our Town Hall')}
         kbFrom={1.06}
         kbTo={1.2}
         avantApres={false}
         pos="tl"
-        titleSize={78}
+        titleSize={86}
       />
     </Shot>
 
-    {/* 5 · 130–135 s — signature de fin */}
-    <Shot from={600} to={dur} name="6-5 Outro">
+    {/* 5 · 156–160 s — Narrateur : appel au vote */}
+    <Shot from={540} to={dur} name="6-5 Outro vote">
       <Outro lang={lang} />
     </Shot>
   </SceneFade>

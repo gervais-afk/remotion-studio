@@ -9,20 +9,22 @@ import {Seq3Services} from '../sequences/Seq3Services';
 import {Seq4Opportunities} from '../sequences/Seq4Opportunities';
 import {Seq5Sovereignty} from '../sequences/Seq5Sovereignty';
 import {Seq6Finale} from '../sequences/Seq6Finale';
+import {ACTS, TOTAL_DURATION_FRAMES} from '../timeline';
 import {COLORS, FONT_STACK, sec, type Lang} from '../theme';
 
 export type MasterProps = {lang: Lang};
 
-export const MASTER_DURATION = sec(135); // 4050 frames
+/** Durée totale de la vidéo maîtresse V4 : 160 s (voir src/timeline.ts). */
+export const MASTER_DURATION = TOTAL_DURATION_FRAMES; // 4800 frames
 
-/** Chronologie : [début s, fin s] */
+/** Chronologie des six actes, en secondes (borne de début / de fin). */
 const T = {
-  s1: [0, 5],
-  s2: [5, 20],
-  s3: [20, 50],
-  s4: [50, 80],
-  s5: [80, 110],
-  s6: [110, 135],
+  s1: ACTS.accroche,
+  s2: ACTS.zoom,
+  s3: ACTS.pilier1,
+  s4: ACTS.pilier2,
+  s5: ACTS.pilier3,
+  s6: ACTS.finale,
 } as const;
 
 const seq = (r: readonly [number, number]) => ({from: sec(r[0]), dur: sec(r[1] - r[0])});
@@ -35,22 +37,22 @@ export const Master16x9: React.FC<MasterProps> = ({lang = 'fr'}) => {
   return (
     <AbsoluteFill style={{background: COLORS.ink, fontFamily: FONT_STACK}}>
       <AudioTrack lang={lang} />
-      <Sequence from={s1.from} durationInFrames={s1.dur + X} name="1 · Accroche forage">
+      <Sequence from={s1.from} durationInFrames={s1.dur + X} name="1 · Accroche piste & promesse">
         <Seq1Hook lang={lang} dur={s1.dur} />
       </Sequence>
-      <Sequence from={s2.from} durationInFrames={s2.dur + X} name="2 · Zoom cartographique">
+      <Sequence from={s2.from} durationInFrames={s2.dur + X} name="2 · Zoom Nuages → Fifinda">
         <Seq2MapZoom lang={lang} dur={s2.dur} />
       </Sequence>
-      <Sequence from={s3.from} durationInFrames={s3.dur + X} name="3 · Pilier 1 Services Numériques">
+      <Sequence from={s3.from} durationInFrames={s3.dur + X} name="3 · Pilier 1 Mairie Digitale">
         <Seq3Services lang={lang} dur={s3.dur + X} />
       </Sequence>
-      <Sequence from={s4.from} durationInFrames={s4.dur + X} name="4 · Pilier 2 Opportunités Locales">
+      <Sequence from={s4.from} durationInFrames={s4.dur + X} name="4 · Pilier 2 Opportunités">
         <Seq4Opportunities lang={lang} dur={s4.dur + X} />
       </Sequence>
-      <Sequence from={s5.from} durationInFrames={s5.dur + X} name="5 · Pilier 3 Souveraineté de Proximité">
+      <Sequence from={s5.from} durationInFrames={s5.dur + X} name="5 · Pilier 3 Souveraineté">
         <Seq5Sovereignty lang={lang} dur={s5.dur + X} />
       </Sequence>
-      <Sequence from={s6.from} durationInFrames={s6.dur} name="6 · Final fédérateur">
+      <Sequence from={s6.from} durationInFrames={s6.dur} name="6 · Finale archétypes & vote">
         <Seq6Finale lang={lang} dur={s6.dur} />
       </Sequence>
 

@@ -2,157 +2,182 @@ import React from 'react';
 import {SceneFade} from '../components/Common';
 import {
   BigCount,
-  BoltIcon,
-  Coins,
+  CountRange,
   FlowHero,
-  PanelPhoto,
-  PanelStat,
   PhotoShot,
-  RoadIcon,
+  PinIcon,
   Shot,
-  SplitShot,
   StatShot,
+  TransparencyFlow,
 } from '../components/CinemaShots';
 import {ASSETS} from '../lib/assets';
 import {COLORS, tr, type Lang} from '../theme';
 
+/** Cellule de chiffre pour les rangées d'infographie (taille maîtrisée). */
+const StatCell: React.FC<{color: string; label: string; children: React.ReactNode}> = ({
+  color,
+  label,
+  children,
+}) => (
+  <div
+    style={{
+      background: 'rgba(2,10,20,.82)',
+      border: `3px solid ${color}`,
+      borderRadius: 22,
+      padding: '16px 36px 20px',
+      minWidth: 320,
+      boxShadow: '0 18px 44px rgba(0,0,0,.5)',
+      textAlign: 'center',
+    }}
+  >
+    <div
+      style={{
+        fontSize: 116,
+        fontWeight: 900,
+        lineHeight: 1,
+        color,
+        fontVariantNumeric: 'tabular-nums',
+        textShadow: '0 10px 34px rgba(0,0,0,.6)',
+      }}
+    >
+      {children}
+    </div>
+    <div
+      style={{
+        fontSize: 23,
+        fontWeight: 800,
+        color: COLORS.white,
+        letterSpacing: 3,
+        textTransform: 'uppercase',
+        marginTop: 12,
+      }}
+    >
+      {label}
+    </div>
+  </div>
+);
+
 /**
- * Séquence 5 (80–110 s) — Pilier 3 : Souveraineté de Proximité.
- * 6 sous-plans plein écran de 5 s, calés au frame près sur les cues
- * du MASTER (80/85/90/95/100/105/110 s) — aucune voix coupée.
- * Entrées locales : 0 · 150 · 300 · 450 · 600 · 750 (frames).
+ * Séquence 5 (100–138 s) — Pilier 3 : la souveraineté, prouvée par l'Aîné
+ * (Aîné ↔ Narrateur). 8 sous-plans, calés sur les cues du MASTER
+ * (100/105/110/115/120/125/130/135 s) — le dernier beat dure 3 s.
+ * Entrées locales : 0 · 150 · 300 · 450 · 600 · 750 · 900 · 1050 (frames).
  */
 export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => (
   <SceneFade dur={dur}>
-    {/* 1 · 80–85 s — ouverture du pilier */}
-    <Shot from={0} to={150} name="5-1 Flow D">
+    {/* 1 · 100–105 s — Aîné : quatre annexes, un conseiller, l'hôtel de ville */}
+    <Shot from={0} to={150} speaker="aine" name="5-1 Flow D annexes">
       <FlowHero
         scene="D"
         lang={lang}
         dur={150}
-        badge={{n: 3, label: tr(lang, 'PILIER', 'PILLAR'), color: COLORS.red}}
-        title={tr(lang, 'Souveraineté de Proximité', 'Proximity Sovereignty')}
-        sub={tr(lang, 'Décider et servir au plus près', 'Decide and serve closer')}
+        title={tr(lang, 'Décider au plus près', 'Decide closer to home')}
+        sub={tr(lang, '4 annexes, un conseiller permanent', '4 offices, one permanent councillor')}
         chips={[
-          tr(lang, '4 annexes', '4 annexes'),
-          tr(lang, '25 conseillers', '25 councillors'),
-          tr(lang, '1 forage / village', '1 borehole / village'),
-          tr(lang, 'Ville verte', 'Green Town'),
+          tr(lang, '4 annexes', '4 offices'),
+          tr(lang, 'Conseiller permanent', 'Permanent councillor'),
+          tr(lang, 'Hôtel de Ville, Fifinda', 'Town Hall, Fifinda'),
         ]}
-        hint={tr(lang, 'Pilier 3 : souveraineté', 'Pillar 3: sovereignty')}
+        hint={tr(lang, 'Souveraineté : les annexes', 'Sovereignty: the offices')}
       />
     </Shot>
 
-    {/* 2 · 85–90 s — 4 annexes, 25 conseillers revalorisés */}
-    <Shot from={150} to={300} mode="slideR" name="5-2 Photo conseil">
+    {/* 2 · 105–110 s — Narrateur : compteur 46 % → 80 % */}
+    <Shot from={150} to={300} mode="slideR" name="5-2 Stat eau 46→80">
+      <StatShot
+        lang={lang}
+        kicker={tr(lang, 'EAU POTABLE', 'DRINKING WATER')}
+        big={<CountRange from={46} to={80} start={12} dur={70} suffix=" %" />}
+        title={tr(lang, 'd’accès à l’eau en 2032', 'access to water by 2032')}
+        sub={tr(lang, '46 % aujourd’hui — la cible est 80 %', '46% today — the target is 80%')}
+      />
+    </Shot>
+
+    {/* 3 · 110–115 s — Aîné : châteaux d'eau réparés, forages COGES */}
+    <Shot from={300} to={450} speaker="aine" name="5-3 Photo forages">
       <PhotoShot
-        src={ASSETS.conseil}
-        label="Séance du Conseil Municipal"
+        src={ASSETS.forage}
+        label="Forage communautaire"
         dur={150}
         lang={lang}
-        kicker={tr(lang, 'DÉCISION', 'DECISION')}
-        title={tr(lang, 'annexes de la Mairie', 'Town Hall annexes')}
-        stat={
-          <div style={{fontSize: 168, fontWeight: 900, lineHeight: 1, color: COLORS.gold, textShadow: '0 10px 36px rgba(0,0,0,.7)', fontVariantNumeric: 'tabular-nums'}}>
-            <BigCount to={4} start={16} dur={45} />
-          </div>
-        }
-        sub={tr(lang, '25 conseillers municipaux revalorisés', '25 revalued municipal councillors')}
+        kicker={tr(lang, 'CHÂTEAUX D’EAU & FORAGES', 'TOWERS & BOREHOLES')}
+        title={tr(lang, 'Réparés, avec COGES', 'Repaired, with COGES')}
+        sub={tr(lang, 'Trois châteaux d’eau, 38 forages en service', 'Three water towers, 38 boreholes running')}
         kbFrom={1.04}
-        kbTo={1.16}
-        position="center 40%"
+        kbTo={1.15}
+        position="center 55%"
       />
     </Shot>
 
-    {/* 3 · 90–95 s — un forage dans chaque village sans eau */}
-    <Shot from={300} to={450} name="5-3 Split forage">
-      <SplitShot
-        left={<PanelPhoto src={ASSETS.pompe} label="Forage / borne-fontaine" dur={150} kbFrom={1.05} kbTo={1.18} />}
-        right={
-          <PanelStat
-            lang={lang}
-            kicker={tr(lang, 'EAU POTABLE', 'DRINKING WATER')}
-            big={<BigCount to={1} start={14} dur={45} />}
-            title={tr(lang, 'forage par village sans eau', 'borehole per village without water')}
-            sub={tr(lang, 'L’eau vient à vous', 'Water comes to you')}
-            color={COLORS.white}
-            bgFrom="#0A5CA3"
-            bgTo={COLORS.ink}
-          />
-        }
-      />
-    </Shot>
-
-    {/* 4 · 95–100 s — deux centres de santé neufs */}
+    {/* 4 · 115–120 s — Narrateur : deux centres de santé, mortalité −50 % */}
     <Shot from={450} to={600} mode="slideL" name="5-4 Photo clinique">
       <PhotoShot
         src={ASSETS.clinique}
-        label="Clinique locale"
+        label="Centre de santé"
         dur={150}
         lang={lang}
-        kicker={tr(lang, 'SANTÉ', 'HEALTH')}
+        kicker={tr(lang, 'SANTÉ DE PROXIMITÉ', 'CARE CLOSE BY')}
+        stat={<BigCount to={2} start={12} dur={55} />}
         title={tr(lang, 'centres de santé neufs', 'new health centres')}
-        stat={
-          <div style={{fontSize: 168, fontWeight: 900, lineHeight: 1, color: COLORS.gold, textShadow: '0 10px 36px rgba(0,0,0,.7)', fontVariantNumeric: 'tabular-nums'}}>
-            <BigCount to={2} start={16} dur={45} />
-          </div>
-        }
-        sub={tr(lang, 'À Bipaga 1 et à Bonguen', 'In Bipaga 1 and Bonguen')}
+        sub={tr(lang, 'Bipaga 1 · Bonguen — mortalité −50 %', 'Bipaga 1 · Bonguen — mortality −50%')}
         kbFrom={1.05}
-        kbTo={1.18}
+        kbTo={1.16}
+        position="center 45%"
+        pos="tl"
       />
     </Shot>
 
-    {/* 5 · 100–105 s — 108 km d'électricité, 46 km de routes */}
-    <Shot from={600} to={750} name="5-5 Stat réseaux">
+    {/* 5 · 120–125 s — Aîné : 108 km d'électricité, 46 km de routes */}
+    <Shot from={600} to={750} speaker="aine" name="5-5 Stat réseaux">
       <StatShot
         lang={lang}
         kicker={tr(lang, 'INFRASTRUCTURES', 'INFRASTRUCTURES')}
-        title={tr(lang, 'Électricité & routes', 'Electricity & roads')}
+        visual={
+          <div style={{display: 'flex', gap: 30, alignItems: 'stretch'}}>
+            <StatCell color={COLORS.gold} label={tr(lang, 'Réseau électrique', 'Power grid')}>
+              <BigCount to={108} start={12} dur={65} suffix=" km" suffixSize={44} />
+            </StatCell>
+            <StatCell color="#57D982" label={tr(lang, 'Routes reprofiler', 'Roads regraded')}>
+              <BigCount to={46} start={20} dur={65} suffix=" km" suffixSize={44} />
+            </StatCell>
+          </div>
+        }
+        title={tr(lang, 'Doubler l’accès, relier les villages', 'Double access, link the villages')}
         sub={tr(lang, 'Pama–Bella · Fifinda–Béhondo', 'Pama–Bella · Fifinda–Béhondo')}
-        bgFrom={COLORS.blue}
-        bgTo="#021F38"
-        color={COLORS.gold}
-      >
-        <div style={{display: 'flex', gap: 90, marginTop: 14}}>
-          <div style={{textAlign: 'center'}}>
-            <BoltIcon />
-            <div style={{fontSize: 92, fontWeight: 900, color: COLORS.gold, lineHeight: 1.05, fontVariantNumeric: 'tabular-nums'}}>
-              <BigCount to={108} start={12} dur={65} />
-              <span style={{fontSize: 52}}> km</span>
-            </div>
-            <div style={{fontSize: 30, fontWeight: 800, color: COLORS.white, opacity: 0.92}}>{tr(lang, "d'électricité", 'of electricity')}</div>
-          </div>
-          <div style={{textAlign: 'center'}}>
-            <RoadIcon />
-            <div style={{fontSize: 92, fontWeight: 900, color: '#57D982', lineHeight: 1.05, fontVariantNumeric: 'tabular-nums'}}>
-              <BigCount to={46} start={20} dur={60} />
-              <span style={{fontSize: 52}}> km</span>
-            </div>
-            <div style={{fontSize: 30, fontWeight: 800, color: COLORS.white, opacity: 0.92}}>{tr(lang, 'de routes', 'of roads')}</div>
-          </div>
-        </div>
-      </StatShot>
+      />
     </Shot>
 
-    {/* 6 · 105–110 s — Ville verte, foncier, transparence FEICOM/PNDP/SIMBA */}
-    <Shot from={750} to={dur} mode="slideR" name="5-6 Stat financement">
+    {/* 6 · 125–130 s — Narrateur : Ville verte & PUGDT, terres sécurisées */}
+    <Shot from={750} to={900} mode="slideR" name="5-6 Stat PUGDT">
       <StatShot
         lang={lang}
-        kicker={tr(lang, 'TRANSPARENCE', 'TRANSPARENCY')}
-        big={
-          <span style={{fontSize: 130, lineHeight: 1.04}}>
-            <span style={{color: COLORS.white}}>FEICOM</span>
-            <br />
-            PNDP
-          </span>
-        }
-        title={tr(lang, 'Financements partenaires', 'Partner funding')}
-        sub={tr(lang, 'Ville verte · foncier sécurisé · SIMBA', 'Green Town · secured land · SIMBA')}
-        visual={<Coins delay={8} />}
-        bgFrom={COLORS.blue}
-        bgTo={COLORS.ink}
-        color={COLORS.gold}
+        kicker={tr(lang, 'VILLE VERTE & PUGDT', 'GREEN TOWN & PUGDT')}
+        visual={<PinIcon />}
+        big={<span style={{fontSize: 150}}>PUGDT</span>}
+        title={tr(lang, 'nos terres sécurisées', 'our land secured')}
+        sub={tr(lang, 'Jardin botanique · reboisement · titre foncier', 'Botanical garden · replanting · land titles')}
+      />
+    </Shot>
+
+    {/* 7 · 130–135 s — Aîné : le schéma de transparence animé */}
+    <Shot from={900} to={1050} speaker="aine" name="5-7 Schéma transparence">
+      <StatShot
+        lang={lang}
+        kicker={tr(lang, 'TRANSPARENCE PROUVÉE', 'PROVEN TRANSPARENCY')}
+        visual={<TransparencyFlow lang={lang} delay={8} />}
+        title={tr(lang, 'Chaque franc tracé', 'Every franc tracked')}
+        sub={tr(lang, 'Du PCD jusqu’au comité citoyen', 'From the PCD to the citizen committee')}
+      />
+    </Shot>
+
+    {/* 8 · 135–138 s — Narrateur : 1 042 M FEICOM (beat court) */}
+    <Shot from={1050} to={dur} name="5-8 Stat FEICOM">
+      <StatShot
+        lang={lang}
+        kicker={tr(lang, 'MOBILISATION', 'FUNDING MOBILISED')}
+        big={<CountRange from={0} to={1042} start={8} dur={45} suffix=" M" />}
+        title={tr(lang, 'FCFA de péréquation FEICOM', 'FCFA of FEICOM equalisation')}
+        sub={tr(lang, 'FEICOM · PNDP · comités citoyens', 'FEICOM · PNDP · citizen committees')}
       />
     </Shot>
   </SceneFade>

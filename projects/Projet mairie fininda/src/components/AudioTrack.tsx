@@ -5,7 +5,14 @@ import {clamp} from '../lib/anim';
 import {useOptionalFile} from '../lib/useOptionalFile';
 import type {Lang} from '../theme';
 
-/** Une voix facultative par capsule et par langue, indépendante de celle du master. */
+/**
+ * Une voix facultative par capsule et par langue, indépendante de celle du
+ * master. Pour le master V4 (160 s), `audio/voice-fr.mp3` / `voice-en.mp3`
+ * est un assemblage multi-voix (narrator, femme, jeune, bagyeli, aîné) : les
+ * clips TTS des cues de src/data/subtitles.ts sont décalés à leurs `start`
+ * (ffmpeg adelay) puis mixés — la piste tombe donc synchrone avec la
+ * nouvelle timeline sans réglage supplémentaire ici.
+ */
 export const AudioTrack: React.FC<{lang: Lang; capsule?: WhatsAppTrack}> = ({lang, capsule}) => {
   const {durationInFrames: end} = useVideoConfig();
   const customMusic = useOptionalFile('audio/music.mp3');
