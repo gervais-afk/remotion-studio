@@ -25,7 +25,7 @@ const whatsapp = {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {/* 1920×1080 · 30 fps · 135 s (4050 frames) */}
+      {/* 1920×1080 · 30 fps · 160 s (4800 frames) */}
       <Composition
         id="Master16x9"
         component={Master16x9}

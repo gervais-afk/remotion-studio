@@ -1,9 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COMMUNE_STATS, FIFINDA_ORIGIN, VILLAGE_POINTS} from '../data/villages';
-import {clamp, fmtInt, useSpringIn} from '../lib/anim';
+import {clamp, useSpringIn} from '../lib/anim';
 import {ASSETS} from '../lib/assets';
 import {COLORS, FONT_STACK, tr, type Lang} from '../theme';
+import {BigCount} from './CinemaShots';
 import {Counter, LogoDuo, Photo} from './Common';
 import {SmartImg} from './SmartImg';
 
@@ -404,43 +405,55 @@ export const MapJourney: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => 
         <div style={{position: 'absolute', width: 3, height: 60, background: COLORS.gold}} />
       </AbsoluteFill>
 
-      {/* Panneau compteur : 36 villages • 21 094 habitants */}
+      {/* Panneau compteur — grille 2×3 en 16:9 : les six chiffres du zoom */}
       <div
         style={{
           position: 'absolute',
           zIndex: 60,
           ...(vertical
-            ? {left: 50, right: 50, top: boxTop + box + 40}
-            : {left: boxLeft + box + 70, right: 80, top: height * 0.22}),
+            ? {left: 50, right: 50, top: boxTop + box + 40, display: 'flex', flexDirection: 'row', gap: 26}
+            : {
+                left: boxLeft + box + 70,
+                right: 80,
+                top: height * 0.18,
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: 18,
+              }),
           opacity: panelP,
           transform: `translateX(${vertical ? 0 : (1 - panelSpring) * 120}px) translateY(${vertical ? (1 - panelSpring) * 80 : 0}px)`,
-          display: 'flex',
-          flexDirection: vertical ? 'row' : 'column',
-          gap: 26,
         }}
       >
-        <StatBlock color={COLORS.gold} big={vertical ? 120 : 190} label={tr(lang, 'villages', 'villages')}>
-          <Counter to={COMMUNE_STATS.villages} start={villages.from + 14} dur={60} />
-        </StatBlock>
-        <StatBlock color={COLORS.white} big={vertical ? 90 : 150} label={tr(lang, 'habitants', 'inhabitants')}>
-          <Counter to={COMMUNE_STATS.habitants} start={villages.from + 14} dur={80} />
-        </StatBlock>
-        {!vertical && (
-          <div
-            style={{
-              fontWeight: 900,
-              fontSize: 38,
-              color: COLORS.white,
-              background: COLORS.green,
-              borderRadius: 16,
-              padding: '14px 26px',
-              width: 'fit-content',
-              boxShadow: '0 10px 30px rgba(0,0,0,.5)',
-            }}
-          >
-            {COMMUNE_STATS.villages} {tr(lang, 'villages', 'villages')} • {fmtInt(COMMUNE_STATS.habitants)}{' '}
-            {tr(lang, 'habitants', 'inhabitants')}
-          </div>
+        {vertical ? (
+          <>
+            <StatBlock color={COLORS.gold} big={120} label={tr(lang, 'villages', 'villages')}>
+              <Counter to={COMMUNE_STATS.villages} start={villages.from + 14} dur={60} />
+            </StatBlock>
+            <StatBlock color={COLORS.white} big={90} label={tr(lang, 'habitants', 'inhabitants')}>
+              <Counter to={COMMUNE_STATS.habitants} start={villages.from + 14} dur={80} />
+            </StatBlock>
+          </>
+        ) : (
+          <>
+            <StatBlock color={COLORS.gold} big={100} label={tr(lang, 'km² de superficie', 'km² of area')}>
+              <BigCount to={2254} start={villages.from + 10} dur={70} />
+            </StatBlock>
+            <StatBlock color={COLORS.white} big={100} label={tr(lang, 'km de littoral', 'km of coastline')}>
+              <BigCount to={30} start={villages.from + 14} dur={55} />
+            </StatBlock>
+            <StatBlock color={COLORS.green} big={100} label={tr(lang, 'fleuves majeurs', 'major rivers')}>
+              <BigCount to={2} start={villages.from + 18} dur={45} />
+            </StatBlock>
+            <StatBlock color={COLORS.gold} big={100} label={tr(lang, 'hectares arables', 'arable hectares')}>
+              <BigCount to={5000} start={villages.from + 22} dur={75} />
+            </StatBlock>
+            <StatBlock color={COLORS.white} big={100} label={tr(lang, 'chefferies', 'chieftaincies')}>
+              <BigCount to={COMMUNE_STATS.villages} start={villages.from + 14} dur={60} />
+            </StatBlock>
+            <StatBlock color={COLORS.green} big={100} label={tr(lang, 'habitants', 'inhabitants')}>
+              <BigCount to={COMMUNE_STATS.habitants} start={villages.from + 14} dur={80} />
+            </StatBlock>
+          </>
         )}
       </div>
 

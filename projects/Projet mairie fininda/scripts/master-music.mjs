@@ -1,4 +1,4 @@
-// Musique master Afro chaleureuse — 104 bpm, 135 s, montée émotionnelle
+// Musique master Afro chaleureuse — 104 bpm, 160 s, montée émotionnelle
 // sur le final. Groove kalimba/guitare syncopée, basse ronde, djembé/congas,
 // shaker et nappes chaudes, générés en PCM WAV (reproductible).
 import {
@@ -20,8 +20,8 @@ import {
   writeWav,
 } from './afro-synth.mjs';
 
-const SECONDS = 135;
-const BARS = 58; // 58 × 2.3077 = 133.85 s, la queue sonore va jusqu'à 135 s
+const SECONDS = 160;
+const BARS = 69; // 69 × 2.3077 = 159.23 s, la queue sonore va jusqu'à 160 s
 const mix = createMix(SECONDS);
 
 const KAL_POS = [0, 0.76, 1.5, 2, 2.76, 3.5];
@@ -42,8 +42,8 @@ const PHRASE_B = [
 const melodyAt = (bar) => {
   if (bar < 4) return PHRASE_A[bar]; // intro : motif kalimba
   if (bar < 28) return PHRASE_A[bar % 8];
-  if (bar < 40) return PHRASE_B[bar % 8];
-  if (bar < 50) return PHRASE_A[bar % 8];
+  if (bar < 48) return PHRASE_B[bar % 8];
+  if (bar < 58) return PHRASE_A[bar % 8];
   return PHRASE_B[bar % 8];
 };
 
@@ -52,12 +52,12 @@ for (let bar = 0; bar < BARS; bar++) {
   const [root, ...triad] = CHORDS[name];
   const t0 = bar * BAR;
   const last = bar === BARS - 1;
-  const climax = bar >= 50;
-  const build = bar >= 40 && !climax;
+  const climax = bar >= 58;
+  const build = bar >= 48 && !climax;
 
   // Nappes chaudes : intensité croissante, registre plus large au final
   if (bar >= 1) {
-    const lvl = bar < 16 ? 0.07 : bar < 40 ? 0.085 : bar < 50 ? 0.095 : 0.115;
+    const lvl = bar < 16 ? 0.07 : bar < 48 ? 0.085 : bar < 58 ? 0.095 : 0.115;
     const notes = climax || last ? [...triad, triad[0] + 12, triad[1] + 12] : [...triad, triad[0] + 12];
     pad(mix, t0, notes, last ? SECONDS - t0 : BAR + 0.5, lvl);
   }
@@ -116,7 +116,7 @@ for (let bar = 0; bar < BARS; bar++) {
   }
 
   // Montée émotionnelle : swell qui débouche sur le climax
-  if (bar === 49) swell(mix, t0, BAR, 0.28);
+  if (bar === 57) swell(mix, t0, BAR, 0.28);
 
   // Dernière mesure : grand accord D + arpeggio + coup de djembé
   if (last) {

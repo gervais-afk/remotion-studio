@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame} from 'remotion';
-import {clamp, useSpringIn} from '../lib/anim';
+import {clamp, fmtInt, useSpringIn} from '../lib/anim';
+import type {Speaker} from '../data/subtitles';
 import {ASSETS} from '../lib/assets';
 import {COLORS, FONT_STACK, tr, type Lang} from '../theme';
 import {Backdrop, Chip, Counter, Photo, PillarBadge, Vignette} from './Common';
@@ -40,12 +41,19 @@ export const Shot: React.FC<{
   to: number;
   mode?: ShotMode;
   name?: string;
+  /** Locuteur actif : badge discret en haut au centre pendant les dialogues. */
+  speaker?: Speaker;
+  /** Libellé override (ex. « Jeune pêcheur »). */
+  speakerLabel?: string;
   children: React.ReactNode;
-}> = ({from, to, mode = 'fade', name, children}) => (
+}> = ({from, to, mode = 'fade', name, speaker, speakerLabel, children}) => (
   <Sequence from={from} durationInFrames={Math.max(2, to - from + 12)} name={name}>
     <ShotBody mode={mode} first={from === 0}>
       {children}
     </ShotBody>
+    {speaker && speaker !== 'narrator' && (
+      <SpeakerBadge speaker={speaker} label={speakerLabel} />
+    )}
   </Sequence>
 );
 
@@ -529,6 +537,150 @@ export const PanelStat: React.FC<{
 };
 
 /* ------------------------------------------------------------------ */
+/* V4 : badge locuteur, compteurs progressifs, schéma de transparence   */
+/* ------------------------------------------------------------------ */
+
+const SPEAKER_META: Record<Speaker, {fr: string; en: string; color: string}> = {
+  narrator: {fr: 'NARRATEUR', en: 'NARRATOR', color: COLORS.gold},
+  femme: {fr: 'FEMME COMMERÇANTE', en: 'TRADER WOMAN', color: COLORS.green},
+  jeune: {fr: 'JEUNE', en: 'YOUTH', color: COLORS.blue},
+  bagyeli: {fr: 'BAGYELI', en: 'BAGYELI', color: COLORS.white},
+  aine: {fr: 'AÎNÉ', en: 'ELDER', color: COLORS.red},
+};
+
+/** Badge discret du locuteur actif — haut du cadre, jamais sur les visages. */
+export const SpeakerBadge: React.FC<{
+  speaker: Speaker;
+  label?: string;
+  style?: React.CSSProperties;
+  delay?: number;
+}> = ({speaker, label, style, delay = 4}) => {
+  const frame = useCurrentFrame();
+  const meta = SPEAKER_META[speaker];
+  const pop = useSpringIn(delay);
+  const fade = interpolate(frame, [delay, delay + 8], [0, 1], clamp);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: '50%',
+        top: 40,
+        transform: `translateX(-50%) translateY(${((1 - pop) * -16).toFixed(1)}px)`,
+        opacity: fade,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+        padding: '10px 26px',
+        borderRadius: 999,
+        background: 'rgba(2,10,20,.82)',
+        border: `2px solid ${meta.color}`,
+        color: COLORS.white,
+        fontWeight: 900,
+        fontSize: 24,
+        letterSpacing: 3,
+        textTransform: 'uppercase',
+        whiteSpace: 'nowrap',
+        boxShadow: '0 10px 30px rgba(0,0,0,.5)',
+        pointerEvents: 'none',
+        zIndex: 65,
+        ...style,
+      }}
+    >
+      <span
+        style={{
+          width: 14,
+          height: 14,
+          borderRadius: '50%',
+          background: meta.color,
+          boxShadow: `0 0 ${(8 + pop * 8).toFixed(0)}px ${meta.color}`,
+        }}
+      />
+      {label ?? meta.fr}
+    </div>
+  );
+};
+
+/** Compteur progressif entre deux valeurs (46 → 80, 500 → 3 000, 1 042…). */
+export const CountRange: React.FC<{
+  from: number;
+  to: number;
+  /** Frame locale de début du décompte. */
+  start?: number;
+  /** Durée du décompte en frames. */
+  dur?: number;
+  suffix?: string;
+  suffixSize?: number;
+}> = ({from, to, start = 10, dur = 55, suffix, suffixSize = 96}) => {
+  const frame = useCurrentFrame();
+  const v = Math.round(
+    interpolate(frame, [start, start + dur], [from, to], {...clamp, easing: Easing.out(Easing.cubic)}),
+  );
+  return (
+    <>
+      {fmtInt(v)}
+      {suffix && <span style={{fontSize: suffixSize}}>{suffix}</span>}
+    </>
+  );
+};
+
+const TF_STEPS = ['PCD', 'PIA', 'CIPM', 'SIMBA'] as const;
+
+/** Schéma animé : PCD → PIA → CIPM → SIMBA → Comité Citoyen. */
+export const TransparencyFlow: React.FC<{lang: Lang; delay?: number}> = ({lang, delay = 6}) => {
+  const frame = useCurrentFrame();
+  const steps: string[] = [...TF_STEPS, tr(lang, 'comité citoyen', 'citizen committee')];
+  return (
+    <div style={{display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', justifyContent: 'center'}}>
+      {steps.map((s, i) => {
+        const t0 = delay + i * 13;
+        const inP = interpolate(frame, [t0, t0 + 12], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.6))});
+        const arrowP = i > 0 ? interpolate(frame, [t0 - 6, t0], [0, 1], clamp) : 0;
+        const last = i === steps.length - 1;
+        const pulse = last ? 0.5 + 0.5 * Math.sin(frame / 9) : 0;
+        return (
+          <React.Fragment key={s}>
+            {i > 0 && (
+              <span
+                style={{
+                  color: COLORS.gold,
+                  fontWeight: 900,
+                  fontSize: 30,
+                  opacity: arrowP,
+                  transform: `translateX(${((1 - arrowP) * -8).toFixed(1)}px)`,
+                }}
+              >
+                {'> '}
+              </span>
+            )}
+            <div
+              style={{
+                padding: '12px 24px',
+                borderRadius: 14,
+                background: last ? `rgba(11,165,95,${(0.16 + pulse * 0.14).toFixed(2)})` : 'rgba(2,10,20,.8)',
+                border: `2px solid ${last ? COLORS.green : COLORS.gold}`,
+                color: COLORS.white,
+                fontWeight: 900,
+                fontSize: 24,
+                letterSpacing: 2,
+                textTransform: 'uppercase',
+                opacity: inP,
+                transform: `scale(${(0.86 + inP * 0.14).toFixed(3)})`,
+                boxShadow: last
+                  ? `0 0 ${(16 + pulse * 14).toFixed(0)}px rgba(11,165,95,.5)`
+                  : '0 8px 24px rgba(0,0,0,.45)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {s}
+            </div>
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
 /* Grand titre cinétique plein écran (final)                           */
 /* ------------------------------------------------------------------ */
 
@@ -712,15 +864,16 @@ const LogoDuoInline: React.FC<{delay: number}> = ({delay}) => {
 };
 
 /** Compteur géant réutilisable dans les StatShot. */
-export const BigCount: React.FC<{to: number; start?: number; dur?: number; suffix?: string}> = ({
-  to,
-  start = 10,
-  dur = 55,
-  suffix,
-}) => (
+export const BigCount: React.FC<{
+  to: number;
+  start?: number;
+  dur?: number;
+  suffix?: string;
+  suffixSize?: number;
+}> = ({to, start = 10, dur = 55, suffix, suffixSize = 96}) => (
   <>
     <Counter to={to} start={start} dur={dur} />
-    {suffix ? <span style={{fontSize: 96}}>{suffix}</span> : null}
+    {suffix ? <span style={{fontSize: suffixSize}}>{suffix}</span> : null}
   </>
 );
 
