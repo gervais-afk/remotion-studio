@@ -1,4 +1,6 @@
 import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {BlueprintReveal} from '../../../../shared/BlueprintReveal';
 import {SceneFade} from '../components/Common';
 import {
   BigCount,
@@ -131,22 +133,19 @@ export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}
 
     {/* 5 · 120–125 s — Aîné : 108 km d'électricité, 46 km de routes */}
     <Shot from={600} to={750} speaker="aine" name="5-5 Stat réseaux">
-      <StatShot
-        lang={lang}
-        kicker={tr(lang, 'INFRASTRUCTURES', 'INFRASTRUCTURES')}
-        visual={
-          <div style={{display: 'flex', gap: 30, alignItems: 'stretch'}}>
-            <StatCell color={COLORS.gold} label={tr(lang, 'Réseau électrique', 'Power grid')}>
-              <BigCount to={108} start={12} dur={65} suffix=" km" suffixSize={44} />
-            </StatCell>
-            <StatCell color="#57D982" label={tr(lang, 'Routes reprofilées', 'Roads regraded')}>
-              <BigCount to={46} start={20} dur={65} suffix=" km" suffixSize={44} />
-            </StatCell>
-          </div>
-        }
-        title={tr(lang, 'Doubler l’accès, relier les villages', 'Double access, link the villages')}
-        sub={tr(lang, 'Pama–Bella · Fifinda–Béhondo', 'Pama–Bella · Fifinda–Béhondo')}
-      />
+      <AbsoluteFill>
+        <BlueprintReveal durationInFrames={70} label=""
+          widthLabel="108 km" heightLabel="46 km" dimBox={{xMin: 460, yMin: 260, xMax: 1430, yMax: 760}}
+          segments={[
+            {x1: 460, y1: 600, x2: 780, y2: 430, w: 8}, {x1: 780, y1: 430, x2: 1080, y2: 530, w: 8},
+            {x1: 1080, y1: 530, x2: 1430, y2: 260, w: 8}, {x1: 780, y1: 430, x2: 840, y2: 760, w: 5},
+            {x1: 840, y1: 760, x2: 1300, y2: 680, w: 5},
+          ]} />
+        <div style={{position: 'absolute', bottom: 230, left: 120, right: 120, display: 'flex', justifyContent: 'center', gap: 30}}>
+          <StatCell color="#C89B3C" label={tr(lang, 'Réseau électrique', 'Power grid')}><BigCount to={108} start={65} dur={55} suffix=" km" suffixSize={44} /></StatCell>
+          <StatCell color="#57D982" label={tr(lang, 'Routes reprofilées', 'Roads regraded')}><BigCount to={46} start={70} dur={55} suffix=" km" suffixSize={44} /></StatCell>
+        </div>
+      </AbsoluteFill>
     </Shot>
 
     {/* 6 · 125–130 s — Narrateur : Ville verte & PUGDT, terres sécurisées */}

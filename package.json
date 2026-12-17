@@ -10,6 +10,8 @@
     "studio:archicam": "npm --workspace=archicam-studio-video run studio",
     "build:archicam": "npm --workspace=archicam-studio-video run build",
     "studio:k1": "npm --workspace=k1-remotion-motion-design run start",
-    "studio:cv": "npm --workspace=gervais-video-cv run studio"
+    "studio:cv": "npm --workspace=gervais-video-cv run studio",
+    "studio:fifinda": "npm --workspace=mairie-fifinda-video run studio",
+    "build:fifinda": "npm --workspace=mairie-fifinda-video run build"
   }
 }

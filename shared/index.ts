@@ -7,3 +7,7 @@ export { WordLevelSubtitles, type WordToken, type WordLevelSubtitlesProps } from
 export { ZoomFocusStage } from './ZoomFocusStage';
 export { AppWindowFrame } from './AppWindowFrame';
 export { BlueprintReveal } from './BlueprintReveal';
+
+export { StatCounter, formatStat } from './StatCounter';
+export { MapPinCallout } from './MapPinCallout';
+export { TransitionSequence } from './TransitionSequence';

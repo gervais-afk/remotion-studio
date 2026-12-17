@@ -20,6 +20,8 @@ const themes = {
     icon: 'M31 57V36C31 15 43 10 58 9C58 29 48 36 31 36Z M31 48C31 32 21 26 6 26C6 42 15 48 31 48Z M31 36L45 22'},
   proximite: {fr: 'Proximité', en: 'Local government', base: '#102948', accent: '#FFAF8A',
     icon: 'M5 23L32 6L59 23Z M13 30V48 M26 30V48 M38 30V48 M51 30V48 M8 50H56 M4 58H60'},
+  conclusion: {fr: 'Ensemble, on avance', en: 'Together we move forward', base: '#0A1B2E', accent: '#E6C27A',
+    icon: 'M32 6L39 24L59 26L44 39L48 59L32 49L16 59L20 39L5 26L25 24Z'},
 };
 
 /** La signature et le filet en forme de vague restent en place entre les plans. */
