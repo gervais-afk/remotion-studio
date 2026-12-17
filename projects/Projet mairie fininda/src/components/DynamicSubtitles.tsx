@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {WordLevelSubtitles} from '../../../../shared/WordLevelSubtitles';
 import {subtitles, type TrackName} from '../data/subtitles';
 import {COLORS, FONT_STACK, type Lang} from '../theme';
 import {clamp} from '../lib/anim';
@@ -95,23 +96,17 @@ export const DynamicSubtitles: React.FC<Props> = ({
             textShadow: '0 2px 6px rgba(0,0,0,.9)',
           }}
         >
-          {words.map((w, i) => {
-            const wOpacity = interpolate(sinceStart, [i * 1.6, i * 1.6 + 5], [0.15, 1], clamp);
-            const hot = /\d|S\.O\.S/.test(w);
-            return (
-              <span
-                key={i}
-                style={{
-                  opacity: wOpacity,
-                  color: hot ? COLORS.gold : COLORS.white,
-                  marginRight: '0.28em',
-                  display: 'inline-block',
-                }}
-              >
-                {w}
-              </span>
-            );
-          })}
+          <Sequence from={Math.round(cue.start * fps)} layout="none">
+            <WordLevelSubtitles variant="bare" fontSize={fontSize} accentColor={COLORS.gold} badgeColor={COLORS.gold}
+              totalDurationInFrames={Math.max  (1, Math.round((cue.end - cue.start) * fps))}
+              words={words.map((word, i) => {
+                const weights = words.map((w) => Math.max(1, w.length));
+                const total = weights.reduce((sum, n) => sum + n, 0);
+                const elapsed = weights.slice(0, i).reduce((sum, n) => sum + n, 0);
+                const duration = Math.max(1, (cue.end - cue.start) * fps - 6);
+                return {word, startFrame: Math.round(duration * elapsed / total), endFrame: Math.round(duration * (elapsed + weights[i]) / total)};
+              })} />
+          </Sequence>
         </div>
       </div>
     </AbsoluteFill>
