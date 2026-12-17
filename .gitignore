@@ -1,8 +1,6 @@
 # Dependencies & Remotion caches/renders
 node_modules/
 **/node_modules/
-package-lock.json
-**/package-lock.json
 .remotion/
 **/.remotion/
 out/
