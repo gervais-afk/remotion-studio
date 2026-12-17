@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {Capsule9x16, CAPSULE_DURATION, type CapsuleProps} from './compositions/Capsule9x16';
 import {
+  CapsuleConclusion,
   CapsuleEauSante,
   CapsuleEmploiLittoral,
   CapsuleNumBagyeli,
@@ -50,6 +51,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="CapsuleNumBagyeli" component={CapsuleNumBagyeli} {...whatsapp} />
       <Composition id="CapsuleEmploiLittoral" component={CapsuleEmploiLittoral} {...whatsapp} />
       <Composition id="CapsuleProximite" component={CapsuleProximite} {...whatsapp} />
+      <Composition id="CapsuleConclusion" component={CapsuleConclusion} {...whatsapp} />
     </>
   );
 };

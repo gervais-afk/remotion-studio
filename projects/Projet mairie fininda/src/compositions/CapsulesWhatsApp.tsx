@@ -119,6 +119,42 @@ export const CapsuleEmploiLittoral: React.FC<CapsuleProps> = ({lang = 'fr'}) => 
   ]} />
 );
 
+/** Capsule de conclusion — signature S.O.S 2027–2032 (30 s,6 plans). */
+export const CapsuleConclusion: React.FC<CapsuleProps> = ({lang = 'fr'}) => (
+  <Capsule lang={lang} track="conclusion" shots={[
+    {
+      visual: <FlowVideoSlot scene="E" />,
+      title: 'S.O.S',
+      detail: '2027–2032',
+    },
+    {
+      visual: <Still src={ASSETS.mairie} label="Mairie de Fifinda" />,
+      title: tr(lang, 'Notre mairie', 'Our town hall'),
+      detail: tr(lang, 'des 36 villages', 'of 36 villages'),
+    },
+    {
+      visual: <Still src={ASSETS.mapVillages} label="Fifinda & les villages" />,
+      title: 'Fifinda',
+      detail: tr(lang, 'capitale de la commune', 'municipal capital'),
+    },
+    {
+      visual: <Still src={ASSETS.route} label="Routes & réseau" from={1.12} to={1.02} />,
+      title: tr(lang, 'De l’eau, des routes', 'Water, roads'),
+      detail: tr(lang, 'des preuves, pas des mots', 'proof, not words'),
+    },
+    {
+      visual: <Still src={ASSETS.conseil} label="Conseil municipal" />,
+      title: tr(lang, 'Chaque franc', 'Every franc'),
+      detail: tr(lang, 'suivi en ligne', 'tracked online'),
+    },
+    {
+      visual: <Gathering lang={lang} />,
+      title: tr(lang, 'Ensemble,', 'Together,'),
+      detail: tr(lang, 'on avance', 'we move forward'),
+    },
+  ]} />
+);
+
 export const CapsuleProximite: React.FC<CapsuleProps> = ({lang = 'fr'}) => (
   <Capsule lang={lang} track="proximite" shots={[
     {

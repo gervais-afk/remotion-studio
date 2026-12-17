@@ -124,6 +124,15 @@ const PROXIMITE = whatsapp([
   {fr: 'Chacun pourra suivre le coût et l’avancement des travaux.', en: 'Everyone will be able to track project costs and progress.'},
 ]);
 
+const CONCLUSION = whatsapp([
+  {fr: 'S.O.S 2027–2032 : le temps des promesses tenues.', en: 'S.O.S 2027–2032: time to keep our promises.'},
+  {fr: 'Une mairie forte, au service des 36 villages.', en: 'A strong town hall, serving all 36 villages.'},
+  {fr: 'Fifinda, capitale de notre commune sur le littoral.', en: 'Fifinda, capital of our coastal municipality.'},
+  {fr: 'De l’eau, des routes et de la lumière : on livre.', en: 'Water, roads and power: we deliver.'},
+  {fr: 'Chaque franc dépensé sera suivi par tous.', en: 'Every franc spent will be open to all.'},
+  {fr: 'Ensemble, on avance. S.O.S Fifinda 2027–2032.', en: 'Together, we move forward. S.O.S Fifinda 2027–2032.'},
+]);
+
 const project = (cues: readonly BilingualCue[], lang: Lang): SubtitleCue[] =>
   cues.map((c) => ({start: c.start, end: c.end, text: c[lang]}));
 
@@ -134,9 +143,15 @@ const tracks = (lang: Lang): Record<TrackName, SubtitleCue[]> => ({
   numBagyeli: project(NUM_BAGYELI, lang),
   emploiLittoral: project(EMPLOI_LITTORAL, lang),
   proximite: project(PROXIMITE, lang),
+  conclusion: project(CONCLUSION, lang),
 });
 
-export type WhatsAppTrack = 'eauSante' | 'numBagyeli' | 'emploiLittoral' | 'proximite';
+export type WhatsAppTrack =
+  | 'eauSante'
+  | 'numBagyeli'
+  | 'emploiLittoral'
+  | 'proximite'
+  | 'conclusion';
 export type TrackName = 'master' | 'capsule' | WhatsAppTrack;
 
 /** Données finales, par langue puis par piste. */
