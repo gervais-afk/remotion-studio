@@ -24,7 +24,8 @@
     "render:wa-prox": "node scripts/wa-theme.mjs && remotion render src/index.ts CapsuleProximite out/wa-prox.mp4 --codec=h264 --video-bitrate=1800K --audio-bitrate=96K",
     "render:wa-prox-en": "node scripts/wa-theme.mjs && remotion render src/index.ts CapsuleProximite out/wa-prox-en.mp4 --codec=h264 --video-bitrate=1800K --audio-bitrate=96K --props='{\"lang\":\"en\"}'",
     "render:wa-concl": "node scripts/wa-theme.mjs && remotion render src/index.ts CapsuleConclusion out/wa-concl.mp4 --codec=h264 --video-bitrate=1800K --audio-bitrate=96K",
-    "render:wa-concl-en": "node scripts/wa-theme.mjs && remotion render src/index.ts CapsuleConclusion out/wa-concl-en.mp4 --codec=h264 --video-bitrate=1800K --audio-bitrate=96K --props='{\"lang\":\"en\"}'"
+    "render:wa-concl-en": "node scripts/wa-theme.mjs && remotion render src/index.ts CapsuleConclusion out/wa-concl-en.mp4 --codec=h264 --video-bitrate=1800K --audio-bitrate=96K --props='{\"lang\":\"en\"}'",
+    "qa:stills": "node scripts/render-qa-stills.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "5.3.1",
