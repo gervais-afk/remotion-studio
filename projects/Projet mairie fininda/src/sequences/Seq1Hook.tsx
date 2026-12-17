@@ -1,6 +1,8 @@
 import React from 'react';
+import {FloatingBadge} from '../../../../shared/FloatingBadge';
+import {StatCounter} from '../../../../shared/StatCounter';
 import {SceneFade} from '../components/Common';
-import {BigCount, CountRange, PhotoShot, Shot, StatShot} from '../components/CinemaShots';
+import {CountRange, PhotoShot, Shot, StatShot} from '../components/CinemaShots';
 import {ASSETS} from '../lib/assets';
 import {COLORS, tr, type Lang} from '../theme';
 
@@ -81,7 +83,7 @@ export const Seq1Hook: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => (
         visual={
           <div style={{display: 'flex', gap: 30, alignItems: 'stretch'}}>
             <StatCell color={COLORS.gold} label={tr(lang, "D'accès à l'eau", 'With access to water')}>
-              <BigCount to={46} start={12} dur={55} suffix=" %" />
+              <StatCounter to={46} startFrame={12} durationInFrames={55} suffix=" %" />
             </StatCell>
             <StatCell color={COLORS.red} label={tr(lang, 'Le m² non titré à Fifinda', 'Untitled m² in Fifinda')}>
               <CountRange from={500} to={3000} start={16} dur={70} suffix=" FCFA" suffixSize={44} />
@@ -104,6 +106,7 @@ export const Seq1Hook: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => (
           'Béhondo',
         ]}
       />
+      <FloatingBadge label="2032" sublabel={tr(lang, "CIBLE : 80 % D’EAU", 'TARGET: 80% WATER ACCESS')} delayInFrames={20} />
     </Shot>
   </SceneFade>
 );

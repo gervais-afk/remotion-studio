@@ -1,10 +1,13 @@
 import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {AppWindowFrame} from '../../../../shared/AppWindowFrame';
+import {HumanTypewriter} from '../../../../shared/HumanTypewriter';
+import {MultiStepAnimatedCursor} from '../../../../shared/AnimatedCursor';
 import {SceneFade} from '../components/Common';
 import {FlowNetwork} from '../components/FlowNetwork';
 import {
   BigCount,
   Coins,
-  FlowHero,
   PanelPhoto,
   PanelStat,
   PhotoShot,
@@ -26,19 +29,19 @@ export const Seq3Services: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) =
   <SceneFade dur={dur}>
     {/* 1 · 25–30 s — Jeune : ma CNI sur place */}
     <Shot from={0} to={150} speaker="jeune" name="3-1 Flow B · CNI">
-      <FlowHero
-        scene="B"
-        lang={lang}
-        dur={150}
-        title={tr(lang, 'Ma CNI sur place', 'My ID card, right here')}
-        sub={tr(lang, 'À Bipaga 1 — sans six heures de route', 'In Bipaga 1 — no six-hour trip')}
-        chips={[
-          tr(lang, 'Guichet de proximité', 'Local counter'),
-          tr(lang, 'CNI en 3 jours', 'ID in 3 days'),
-          tr(lang, 'Zéro déplacement coûteux', 'No costly trip'),
-        ]}
-        hint={tr(lang, 'Mairie numérique : la CNI', 'Digital town hall: the ID card')}
-      />
+      <AbsoluteFill style={{background: '#06233a', alignItems: 'center', justifyContent: 'center'}}>
+        <AppWindowFrame title={tr(lang, 'Mairie numérique', 'Digital town hall')} url="lokoundje.cm/services" width={1050} height={620}>
+          <div style={{background: '#f6f4ec', height: '100%', padding: '55px 75px', boxSizing: 'border-box', color: '#102948', fontSize: 32}}>
+            <div style={{fontSize: 48, fontWeight: 900}}>{tr(lang, 'Demande de CNI', 'ID card request')}</div>
+            <p>{tr(lang, 'Guichet de Bipaga 1', 'Bipaga 1 local counter')}</p>
+            <div style={{border: '2px solid #879a9c', background: 'white', borderRadius: 10, padding: 20, marginTop: 30}}>
+              <HumanTypewriter text={tr(lang, 'Je souhaite faire ma CNI sur place', 'I would like to request my ID locally')} startFrame={12} />
+            </div>
+            <div style={{marginTop: 30, background: '#0a5c78', borderRadius: 10, color: 'white', display: 'inline-block', padding: '16px 55px', fontWeight: 800}}>{tr(lang, 'ENVOYER', 'SEND')}</div>
+          </div>
+        </AppWindowFrame>
+        <MultiStepAnimatedCursor steps={[{fromX: 1270, fromY: 520, toX: 630, toY: 655, startFrame: 70, durationInFrames: 28}]} />
+      </AbsoluteFill>
     </Shot>
 
     {/* 2 · 30–35 s — Bagyeli : nos actes viennent jusqu'à nous */}

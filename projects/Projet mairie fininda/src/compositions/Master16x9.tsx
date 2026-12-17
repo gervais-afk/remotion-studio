@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Sequence} from 'remotion';
+import {AbsoluteFill} from 'remotion';
+import {TransitionSequence} from '../../../../shared/TransitionSequence';
 import {DynamicSubtitles} from '../components/DynamicSubtitles';
 import {AudioTrack} from '../components/AudioTrack';
 import {TopProgress} from '../components/Common';
@@ -37,24 +38,24 @@ export const Master16x9: React.FC<MasterProps> = ({lang = 'fr'}) => {
   return (
     <AbsoluteFill style={{background: COLORS.ink, fontFamily: FONT_STACK}}>
       <AudioTrack lang={lang} />
-      <Sequence from={s1.from} durationInFrames={s1.dur + X} name="1 · Accroche piste & promesse">
-        <Seq1Hook lang={lang} dur={s1.dur} />
-      </Sequence>
-      <Sequence from={s2.from} durationInFrames={s2.dur + X} name="2 · Zoom Nuages → Fifinda">
+      <TransitionSequence from={s1.from} durationInFrames={s1.dur} name="1 · Accroche piste & promesse">
+        <Seq1Hook lang={lang} dur={s1.dur + X} />
+      </TransitionSequence>
+      <TransitionSequence from={s2.from} durationInFrames={s2.dur} name="2 · Zoom Nuages → Fifinda">
         <Seq2MapZoom lang={lang} dur={s2.dur} />
-      </Sequence>
-      <Sequence from={s3.from} durationInFrames={s3.dur + X} name="3 · Pilier 1 Mairie Digitale">
+      </TransitionSequence>
+      <TransitionSequence from={s3.from} durationInFrames={s3.dur} name="3 · Pilier 1 Mairie Digitale">
         <Seq3Services lang={lang} dur={s3.dur + X} />
-      </Sequence>
-      <Sequence from={s4.from} durationInFrames={s4.dur + X} name="4 · Pilier 2 Opportunités">
+      </TransitionSequence>
+      <TransitionSequence from={s4.from} durationInFrames={s4.dur} name="4 · Pilier 2 Opportunités">
         <Seq4Opportunities lang={lang} dur={s4.dur + X} />
-      </Sequence>
-      <Sequence from={s5.from} durationInFrames={s5.dur + X} name="5 · Pilier 3 Souveraineté">
+      </TransitionSequence>
+      <TransitionSequence from={s5.from} durationInFrames={s5.dur} name="5 · Pilier 3 Souveraineté">
         <Seq5Sovereignty lang={lang} dur={s5.dur + X} />
-      </Sequence>
-      <Sequence from={s6.from} durationInFrames={s6.dur} name="6 · Finale archétypes & vote">
+      </TransitionSequence>
+      <TransitionSequence from={s6.from} durationInFrames={s6.dur} overlap={0} name="6 · Finale archétypes & vote">
         <Seq6Finale lang={lang} dur={s6.dur} />
-      </Sequence>
+      </TransitionSequence>
 
       <TopProgress total={MASTER_DURATION} />
       <DynamicSubtitles lang={lang} track="master" bottom={50} fontSize={44} />

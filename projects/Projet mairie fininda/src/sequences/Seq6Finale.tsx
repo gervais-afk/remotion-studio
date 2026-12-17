@@ -1,4 +1,5 @@
 import React from 'react';
+import {FloatingBadge} from '../../../../shared/FloatingBadge';
 import {AbsoluteFill} from 'remotion';
 import {LogoDuo, SceneFade, Vignette} from '../components/Common';
 import {FlowHero, PhotoShot, Shot, SosCard, useBreathY} from '../components/CinemaShots';
@@ -75,6 +76,7 @@ const Outro: React.FC<{lang: Lang}> = ({lang}) => {
         <div style={{flex: 1, background: COLORS.gold}} />
         <div style={{flex: 1, background: COLORS.red}} />
       </div>
+      <FloatingBadge label="2027–2032" sublabel={tr(lang, 'ENSEMBLE, ON AVANCE', 'TOGETHER, WE MOVE FORWARD')} delayInFrames={35} />
       <Vignette strength={0.5} />
     </AbsoluteFill>
   );
