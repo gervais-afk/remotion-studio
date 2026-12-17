@@ -17,6 +17,8 @@ export interface WordLevelSubtitlesProps {
   badgeLabel?: string;
   accentColor?: string;
   badgeColor?: string;
+  variant?: 'boxed' | 'bare';
+  fontSize?: number;
 }
 
 export const WordLevelSubtitles: React.FC<WordLevelSubtitlesProps> = ({
@@ -27,6 +29,8 @@ export const WordLevelSubtitles: React.FC<WordLevelSubtitlesProps> = ({
   badgeLabel,
   accentColor = '#C89B3C',
   badgeColor = '#E6C27A',
+  variant = 'boxed',
+  fontSize = 22,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -64,16 +68,16 @@ export const WordLevelSubtitles: React.FC<WordLevelSubtitlesProps> = ({
   return (
     <div
       style={{
-        position: 'absolute',
-        bottom: 32,
+        position: variant === 'bare' ? 'relative' : 'absolute',
+        bottom: variant === 'bare' ? undefined : 32,
         left: 0,
         right: 0,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        opacity: containerOpacity,
-        transform: `translateY(${translateY}px)`,
+        opacity: variant === 'bare' ? 1 : containerOpacity,
+        transform: variant === 'bare' ? undefined : `translateY(${translateY}px)`,
         pointerEvents: 'none',
         zIndex: 60,
       }}
@@ -83,13 +87,13 @@ export const WordLevelSubtitles: React.FC<WordLevelSubtitlesProps> = ({
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          backgroundColor: 'rgba(18, 27, 23, 0.88)',
+          backgroundColor: variant === 'bare' ? 'transparent' : 'rgba(18, 27, 23, 0.88)',
           backdropFilter: 'blur(16px)',
-          border: `1px solid ${accentColor}44`,
+          border: variant === 'bare' ? 'none' : `1px solid ${accentColor}44`,
           borderRadius: 18,
-          padding: '10px 24px 12px 24px',
-          maxWidth: '82%',
-          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
+          padding: variant === 'bare' ? 0 : '10px 24px 12px 24px',
+          maxWidth: variant === 'bare' ? '100%' : '82%',
+          boxShadow: variant === 'bare' ? 'none' : '0 10px 30px rgba(0, 0, 0, 0.45)',
         }}
       >
         {badgeLabel && (
@@ -108,7 +112,7 @@ export const WordLevelSubtitles: React.FC<WordLevelSubtitlesProps> = ({
               <span
                 key={idx}
                 style={{
-                  fontSize: 22,
+                  fontSize,
                   fontWeight: isCurrentlySpoken ? 700 : 500,
                   color: isCurrentlySpoken ? badgeColor : hasBeenSpoken ? '#FFFFFF' : 'rgba(255, 255, 255, 0.48)',
                   backgroundColor: isCurrentlySpoken ? `${accentColor}2A` : 'transparent',
