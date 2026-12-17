@@ -104,7 +104,21 @@ const ShotText: React.FC<{
           {kicker}
         </div>
       ) : null}
-      {stat ? <div style={{marginBottom: 10}}>{stat}</div> : null}
+      {stat ? (
+        <div
+          style={{
+            marginBottom: 8,
+            fontSize: 132,
+            fontWeight: 900,
+            lineHeight: 1,
+            color: COLORS.gold,
+            fontVariantNumeric: 'tabular-nums',
+            textShadow: '0 8px 26px rgba(0,0,0,.55)',
+          }}
+        >
+          {stat}
+        </div>
+      ) : null}
       <div style={{fontSize: titleSize, fontWeight: 900, lineHeight: 1.03, color: COLORS.white, letterSpacing: -1, textShadow: '0 8px 30px rgba(0,0,0,.75)'}}>
         {title}
       </div>
@@ -402,40 +416,131 @@ export const StatShot: React.FC<{
   big?: React.ReactNode;
   children?: React.ReactNode;
   chips?: string[];
-}> = ({kicker, title, sub, color = COLORS.gold, bgFrom = '#0A2C4A', bgTo = COLORS.ink, visual, big, children, chips}) => {
+  /** Variante : fond carte sombre, fiche technique claire, ou photo incrustée. */
+  variant?: 'dark' | 'light' | 'photo';
+  /** Photo de fond (requis si variant="photo"). */
+  photoSrc?: string;
+  /** Alignement du bloc de contenu. */
+  align?: 'center' | 'left';
+}> = ({
+  kicker,
+  title,
+  sub,
+  color = COLORS.gold,
+  bgFrom = '#0A2C4A',
+  bgTo = COLORS.ink,
+  visual,
+  big,
+  children,
+  chips,
+  variant = 'dark',
+  photoSrc,
+  align = 'center',
+}) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame, [6, 30], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   const by = useBreathY(0.13, 5);
+  const light = variant === 'light';
+  const kickerColor = light ? '#A26400' : color;
+  const bigColor = light ? '#A26400' : color;
+  const titleColor = light ? COLORS.ink : COLORS.white;
+  const titleShadow = light ? '0 4px 18px rgba(6,18,31,.18)' : '0 6px 24px rgba(0,0,0,.6)';
+  const subColor = light ? 'rgba(6,18,31,.78)' : 'rgba(255,255,255,.9)';
   return (
     <AbsoluteFill style={{overflow: 'hidden', fontFamily: FONT_STACK}}>
-      <Backdrop from={bgFrom} to={bgTo} accent={color} />
-      <Vignette strength={0.5} />
+      {variant === 'light' ? (
+        <AbsoluteFill style={{background: 'radial-gradient(ellipse at 30% 20%, #FAF6EA, #ECE3CE 75%)'}}>
+          <AbsoluteFill
+            style={{
+              opacity: 0.07,
+              backgroundImage:
+                'linear-gradient(rgba(6,18,31,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(6,18,31,.7) 1px, transparent 1px)',
+              backgroundSize: '70px 70px',
+              transform: `translate(${(frame * 0.4) % 70}px, ${(frame * 0.25) % 70}px)`,
+            }}
+          />
+          <AbsoluteFill
+            style={{background: 'radial-gradient(circle at 85% 90%, rgba(245,183,0,.20), transparent 45%)'}}
+          />
+        </AbsoluteFill>
+      ) : variant === 'photo' && photoSrc ? (
+        <>
+          <Photo src={photoSrc} label={kicker ?? title} dur={150} from={1.04} to={1.14} />
+          <AbsoluteFill
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(4,12,22,.80), rgba(4,12,22,.62) 48%, rgba(4,12,22,.86))',
+            }}
+          />
+          <Vignette strength={0.45} />
+        </>
+      ) : (
+        <>
+          <Backdrop from={bgFrom} to={bgTo} accent={color} />
+          <Vignette strength={0.5} />
+        </>
+      )}
       <VillageFloat variant="full" />
       <AbsoluteFill
         style={{
-          alignItems: 'center',
+          alignItems: align === 'left' ? 'flex-start' : 'center',
           justifyContent: 'center',
           flexDirection: 'column',
           gap: 18,
           paddingBottom: 120,
+          paddingLeft: align === 'left' ? 170 : 0,
+          paddingRight: align === 'left' ? 170 : 0,
           opacity: p,
           transform: `translateY(${((1 - p) * 50 + by).toFixed(1)}px)`,
         }}
       >
         {kicker ? (
-          <div style={{fontSize: 27, fontWeight: 900, letterSpacing: 7, color}}>{kicker}</div>
+          <div style={{fontSize: 27, fontWeight: 900, letterSpacing: 7, color: kickerColor}}>{kicker}</div>
         ) : null}
         <div style={{display: 'flex', alignItems: 'center', gap: 46}}>
           {visual ? <div style={{flexShrink: 0}}>{visual}</div> : null}
           {big ? (
-            <div style={{fontSize: 210, fontWeight: 900, lineHeight: 1, color, textShadow: '0 12px 44px rgba(0,0,0,.6)', fontVariantNumeric: 'tabular-nums'}}>
+            <div
+              style={{
+                fontSize: 210,
+                fontWeight: 900,
+                lineHeight: 1,
+                color: bigColor,
+                textShadow: light ? '0 6px 20px rgba(6,18,31,.15)' : '0 12px 44px rgba(0,0,0,.6)',
+                fontVariantNumeric: 'tabular-nums',
+                whiteSpace: 'nowrap',
+              }}
+            >
               {big}
             </div>
           ) : null}
         </div>
-        <div style={{fontSize: 64, fontWeight: 900, color: COLORS.white, textAlign: 'center', lineHeight: 1.1, textShadow: '0 6px 24px rgba(0,0,0,.6)'}}>{title}</div>
+        <div
+          style={{
+            fontSize: 64,
+            fontWeight: 900,
+            color: titleColor,
+            textAlign: align === 'left' ? 'left' : 'center',
+            maxWidth: 1560,
+            lineHeight: 1.1,
+            textShadow: titleShadow,
+          }}
+        >
+          {title}
+        </div>
         {sub ? (
-          <div style={{fontSize: 32, fontWeight: 700, color: 'rgba(255,255,255,.9)', textAlign: 'center', maxWidth: 1300, lineHeight: 1.3}}>{sub}</div>
+          <div
+            style={{
+              fontSize: 32,
+              fontWeight: 700,
+              color: subColor,
+              textAlign: align === 'left' ? 'left' : 'center',
+              maxWidth: 1300,
+              lineHeight: 1.3,
+            }}
+          >
+            {sub}
+          </div>
         ) : null}
         {children}
         {chips && chips.length ? (
@@ -452,8 +557,6 @@ export const StatShot: React.FC<{
   );
 };
 
-/* ------------------------------------------------------------------ */
-/* Plan split-screen large (50/50 ou ratio)                            */
 /* ------------------------------------------------------------------ */
 
 export const SplitShot: React.FC<{
@@ -626,7 +729,11 @@ export const CountRange: React.FC<{
 const TF_STEPS = ['PCD', 'PIA', 'CIPM', 'SIMBA'] as const;
 
 /** Schéma animé : PCD → PIA → CIPM → SIMBA → Comité Citoyen. */
-export const TransparencyFlow: React.FC<{lang: Lang; delay?: number}> = ({lang, delay = 6}) => {
+export const TransparencyFlow: React.FC<{lang: Lang; delay?: number; tone?: 'dark' | 'light'}> = ({
+  lang,
+  delay = 6,
+  tone = 'dark',
+}) => {
   const frame = useCurrentFrame();
   const steps: string[] = [...TF_STEPS, tr(lang, 'comité citoyen', 'citizen committee')];
   return (
@@ -642,7 +749,7 @@ export const TransparencyFlow: React.FC<{lang: Lang; delay?: number}> = ({lang, 
             {i > 0 && (
               <span
                 style={{
-                  color: COLORS.gold,
+                  color: tone === 'light' ? '#A26400' : COLORS.gold,
                   fontWeight: 900,
                   fontSize: 30,
                   opacity: arrowP,
@@ -656,9 +763,13 @@ export const TransparencyFlow: React.FC<{lang: Lang; delay?: number}> = ({lang, 
               style={{
                 padding: '12px 24px',
                 borderRadius: 14,
-                background: last ? `rgba(11,165,95,${(0.16 + pulse * 0.14).toFixed(2)})` : 'rgba(2,10,20,.8)',
+                background: last
+                  ? tone === 'light'
+                    ? `rgba(11,165,95,${(0.34 + pulse * 0.16).toFixed(2)})`
+                    : `rgba(11,165,95,${(0.16 + pulse * 0.14).toFixed(2)})`
+                  : 'rgba(2,10,20,.8)',
                 border: `2px solid ${last ? COLORS.green : COLORS.gold}`,
-                color: COLORS.white,
+                color: last && tone === 'light' ? '#0A3D22' : COLORS.white,
                 fontWeight: 900,
                 fontSize: 24,
                 letterSpacing: 2,
