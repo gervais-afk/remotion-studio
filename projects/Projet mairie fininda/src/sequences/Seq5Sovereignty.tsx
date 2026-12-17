@@ -87,6 +87,8 @@ export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}
       <StatShot
         lang={lang}
         kicker={tr(lang, 'EAU POTABLE', 'DRINKING WATER')}
+        variant="photo"
+        photoSrc={ASSETS.chateauEau}
         big={<CountRange from={46} to={80} start={12} dur={70} suffix=" %" />}
         title={tr(lang, 'd’accès à l’eau en 2032', 'access to water by 2032')}
         sub={tr(lang, '46 % aujourd’hui — la cible est 80 %', '46% today — the target is 80%')}
@@ -137,7 +139,7 @@ export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}
             <StatCell color={COLORS.gold} label={tr(lang, 'Réseau électrique', 'Power grid')}>
               <BigCount to={108} start={12} dur={65} suffix=" km" suffixSize={44} />
             </StatCell>
-            <StatCell color="#57D982" label={tr(lang, 'Routes reprofiler', 'Roads regraded')}>
+            <StatCell color="#57D982" label={tr(lang, 'Routes reprofilées', 'Roads regraded')}>
               <BigCount to={46} start={20} dur={65} suffix=" km" suffixSize={44} />
             </StatCell>
           </div>
@@ -152,6 +154,9 @@ export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}
       <StatShot
         lang={lang}
         kicker={tr(lang, 'VILLE VERTE & PUGDT', 'GREEN TOWN & PUGDT')}
+        variant="photo"
+        photoSrc={ASSETS.mapVillages}
+        align="left"
         visual={<PinIcon />}
         big={<span style={{fontSize: 150}}>PUGDT</span>}
         title={tr(lang, 'nos terres sécurisées', 'our land secured')}
@@ -164,7 +169,8 @@ export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}
       <StatShot
         lang={lang}
         kicker={tr(lang, 'TRANSPARENCE PROUVÉE', 'PROVEN TRANSPARENCY')}
-        visual={<TransparencyFlow lang={lang} delay={8} />}
+        variant="light"
+        visual={<TransparencyFlow lang={lang} delay={8} tone="light" />}
         title={tr(lang, 'Chaque franc tracé', 'Every franc tracked')}
         sub={tr(lang, 'Du PCD jusqu’au comité citoyen', 'From the PCD to the citizen committee')}
       />
@@ -175,8 +181,10 @@ export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}
       <StatShot
         lang={lang}
         kicker={tr(lang, 'MOBILISATION', 'FUNDING MOBILISED')}
-        big={<CountRange from={0} to={1042} start={8} dur={45} suffix=" M" />}
-        title={tr(lang, 'FCFA de péréquation FEICOM', 'FCFA of FEICOM equalisation')}
+        variant="light"
+        align="left"
+        big={<CountRange from={0} to={1042} start={8} dur={45} suffix=" M FCFA" suffixSize={58} />}
+        title={tr(lang, 'de péréquation FEICOM', 'of FEICOM equalisation')}
         sub={tr(lang, 'FEICOM · PNDP · comités citoyens', 'FEICOM · PNDP · citizen committees')}
       />
     </Shot>

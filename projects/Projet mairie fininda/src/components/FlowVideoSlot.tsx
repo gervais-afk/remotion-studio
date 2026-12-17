@@ -3,7 +3,7 @@ import {Img, interpolate, OffthreadVideo, useCurrentFrame, useVideoConfig} from 
 import {useOptionalFile} from '../lib/useOptionalFile';
 import {COLORS, FONT_STACK} from '../theme';
 
-export type FlowScene = 'A' | 'B' | 'C' | 'D' | 'E';
+export type FlowScene = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 
 type Props = {
   /** Slot Google Flow : A → public/flow/sceneA.mp4 … E → sceneE.mp4 */

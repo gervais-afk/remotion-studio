@@ -42,4 +42,8 @@ export const ASSETS = {
   bidou: a('bidou.webp'),
   littoral: a('littoral.webp'),
   route: a('route.webp'),
+  /** Magasin de Bella — crédit cacao (illustration 3D) */
+  magasin: a('magasin.jpg'),
+  /** Château d'eau — fond du compteur eau potable */
+  chateauEau: a('chateau-eau.jpg'),
 } as const;

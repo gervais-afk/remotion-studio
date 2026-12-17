@@ -117,6 +117,8 @@ export const Seq3Services: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) =
     <Shot from={750} to={900} mode="slideR" name="3-6 Stat carte chantiers">
       <StatShot
         lang={lang}
+        variant="light"
+        align="left"
         kicker={tr(lang, 'TRANSPARENCE', 'TRANSPARENCY')}
         visual={<Coins />}
         big={<span>Carte</span>}
@@ -128,8 +130,8 @@ export const Seq3Services: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) =
     {/* 7 · 55–60 s — Jeune : le numéro d'alerte */}
     <Shot from={900} to={dur} speaker="jeune" name="3-7 Photo alerte">
       <PhotoShot
-        src={ASSETS.forage}
-        label="Forage en panne"
+        src={ASSETS.pompe}
+        label="Pompe en panne"
         dur={150}
         lang={lang}
         kicker={tr(lang, 'NUMÉRO D’ALERTE', 'HOTLINE')}

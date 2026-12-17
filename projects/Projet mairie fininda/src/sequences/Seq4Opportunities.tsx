@@ -83,8 +83,8 @@ export const Seq4Opportunities: React.FC<{lang: Lang; dur: number}> = ({lang, du
     {/* 2 · 65–70 s — Narrateur : le crédit cacao adossé au magasin de Bella */}
     <Shot from={150} to={300} mode="slideR" name="4-2 Photo crédit cacao">
       <PhotoShot
-        src={ASSETS.vivres}
-        label="Vivres et cultures vivrières"
+        src={ASSETS.magasin}
+        label="Magasin de Bella"
         dur={150}
         lang={lang}
         kicker={tr(lang, 'CRÉDIT CACAO', 'COCOA CREDIT')}
@@ -97,13 +97,19 @@ export const Seq4Opportunities: React.FC<{lang: Lang; dur: number}> = ({lang, du
     </Shot>
 
     {/* 3 · 70–75 s — Femme : la moitié de nos vivres transformés sur place */}
-    <Shot from={300} to={450} speaker="femme" name="4-3 Stat 50 %">
-      <StatShot
+    <Shot from={300} to={450} speaker="femme" name="4-3 Flow F vivres">
+      <FlowHero
+        scene="F"
         lang={lang}
-        kicker={tr(lang, 'VIVRES TRANSFORMÉS', 'FOOD PROCESSED HERE')}
-        big={<BigCount to={50} start={12} dur={60} suffix=" %" />}
-        title={tr(lang, 'de nos vivres, transformés ici', 'of our food, processed here')}
+        dur={150}
+        title={tr(lang, '50 % de nos vivres, transformés ici', '50% of our food, processed here')}
         sub={tr(lang, 'Décortiqueuses · moulins · ensacheuses', 'Shellers · mills · baggers')}
+        chips={[
+          tr(lang, 'Transformation locale', 'Local processing'),
+          tr(lang, 'Emplois locaux', 'Local jobs'),
+          tr(lang, 'Pour nous tous', 'For all of us'),
+        ]}
+        hint={tr(lang, 'Opportunités : transformer', 'Opportunities: processing')}
       />
     </Shot>
 
@@ -175,6 +181,7 @@ export const Seq4Opportunities: React.FC<{lang: Lang; dur: number}> = ({lang, du
       <StatShot
         lang={lang}
         kicker={tr(lang, 'PRIORITÉ LOCALE', 'LOCAL FIRST')}
+        variant="light"
         title={tr(lang, 'Embauche locale', 'Local hiring')}
         sub={tr(lang, 'Stages et commandes sur le territoire', 'Internships and contracts on home soil')}
         chips={['SOCAPALM', 'HEVECAM', 'PHP', 'SNH']}

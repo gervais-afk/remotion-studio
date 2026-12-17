@@ -38,12 +38,14 @@ const PHRASE_B = [
   [81, 0, 78, 76, 78, 81], [0, 83, 81, 78, 0, 76],
 ];
 
-/** Structure émotionnelle : intro → A → B → C → build → climax. */
+/** Structure émotionnelle calée sur les actes (69 mesures ≈ 160 s) :
+ *  intro → A · montée P2 à la mes. 26 (60 s) · montée P3 à la mes. 43 (99 s)
+ *  · climax exact à la mes. 60 (138,5 s ≈ entrée Finale). */
 const melodyAt = (bar) => {
   if (bar < 4) return PHRASE_A[bar]; // intro : motif kalimba
-  if (bar < 28) return PHRASE_A[bar % 8];
-  if (bar < 48) return PHRASE_B[bar % 8];
-  if (bar < 58) return PHRASE_A[bar % 8];
+  if (bar < 26) return PHRASE_A[bar % 8];
+  if (bar < 43) return PHRASE_B[bar % 8];
+  if (bar < 60) return PHRASE_A[bar % 8];
   return PHRASE_B[bar % 8];
 };
 
@@ -52,12 +54,13 @@ for (let bar = 0; bar < BARS; bar++) {
   const [root, ...triad] = CHORDS[name];
   const t0 = bar * BAR;
   const last = bar === BARS - 1;
-  const climax = bar >= 58;
-  const build = bar >= 48 && !climax;
+  const climax = bar >= 60; // mes. 60 ≈ 138,5 s — pile sur l'entrée Finale
+  const build = bar >= 26 && !climax; // montée continue mes. 26 → 60
+  const build2 = bar >= 43 && !climax; // 2e palier (P3) : fills congas
 
   // Nappes chaudes : intensité croissante, registre plus large au final
   if (bar >= 1) {
-    const lvl = bar < 16 ? 0.07 : bar < 48 ? 0.085 : bar < 58 ? 0.095 : 0.115;
+    const lvl = bar < 16 ? 0.07 : bar < 26 ? 0.08 : bar < 43 ? 0.09 : bar < 60 ? 0.1 : 0.115;
     const notes = climax || last ? [...triad, triad[0] + 12, triad[1] + 12] : [...triad, triad[0] + 12];
     pad(mix, t0, notes, last ? SECONDS - t0 : BAR + 0.5, lvl);
   }
@@ -68,7 +71,7 @@ for (let bar = 0; bar < BARS; bar++) {
     if (!last) {
       bass(mix, t0 + 1.5 * BEAT, root + 12, 0.26, 0.2);
       bass(mix, t0 + 2.5 * BEAT, root + 7, 0.36, 0.3);
-      if (bar >= 28) bass(mix, t0 + 3.5 * BEAT, root, 0.3, 0.18);
+      if (bar >= 26) bass(mix, t0 + 3.5 * BEAT, root, 0.3, 0.18);
     }
   }
 
@@ -110,13 +113,15 @@ for (let bar = 0; bar < BARS; bar++) {
   if (bar >= 16 && !last) {
     conga(mix, t0 + BEAT, 0.18);
     conga(mix, t0 + 3 * BEAT, 0.2);
-    if (build && bar % 4 === 3) {
+    if (build2 && bar % 4 === 3) {
       [3, 3.25, 3.5, 3.75].forEach((o, i) => conga(mix, t0 + o * BEAT, 0.16 + i * 0.05));
     }
   }
 
-  // Montée émotionnelle : swell qui débouche sur le climax
-  if (bar === 57) swell(mix, t0, BAR, 0.28);
+  // Montée émotionnelle : swell de la mes. 59 qui débouche sur le climax (mes. 60)
+  if (bar === 59) swell(mix, t0, BAR, 0.3);
+  // Petit lift à la frontière P1 → P2 (mes. 26)
+  if (bar === 25) swell(mix, t0, BAR * 0.5, 0.16);
 
   // Dernière mesure : grand accord D + arpeggio + coup de djembé
   if (last) {
