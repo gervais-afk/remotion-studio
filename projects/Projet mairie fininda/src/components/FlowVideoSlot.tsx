@@ -3,10 +3,10 @@ import {Img, interpolate, OffthreadVideo, useCurrentFrame, useVideoConfig} from 
 import {useOptionalFile} from '../lib/useOptionalFile';
 import {COLORS, FONT_STACK} from '../theme';
 
-export type FlowScene = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+export type FlowScene = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
 
 type Props = {
-  /** Slot Google Flow : A → public/flow/sceneA.mp4 … E → sceneE.mp4 */
+  /** Slot Google Flow : A → public/flow/sceneA.mp4 … H → sceneH.mp4 */
   scene: FlowScene;
   /** Texte indicatif affiché dans le repli (ex. « Accroche : forage »). */
   hint?: string;

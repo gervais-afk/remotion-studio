@@ -63,8 +63,8 @@ export const CapsuleNumBagyeli: React.FC<CapsuleProps> = ({lang = 'fr'}) => (
     },
     {
       visual: <Still src={ASSETS.etatCivil} label="État civil" from={1.12} to={1.01} />,
-      title: tr(lang, 'CNI', 'ID cards'),
-      detail: tr(lang, 'et actes de naissance', '& birth certificates'),
+      title: tr(lang, 'Copies certifiées', 'Certified copies'),
+      detail: tr(lang, 'naissance · mariage · décès', 'birth · marriage · death'),
     },
     {
       visual: <BipagaPortrait />,

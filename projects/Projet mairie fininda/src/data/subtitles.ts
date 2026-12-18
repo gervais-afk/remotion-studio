@@ -24,11 +24,11 @@ const MASTER: MasterCue[] = [
   {start: 20.0, end: 24.5, speaker: 'narrator', fr: 'Trente-six chefferies, 21 094 habitants : une seule communauté.', en: 'Thirty-six chieftaincies, 21,094 inhabitants: one community.'},
 
   /* ---- Pilier 1 · Mairie Digitale 25 → 60 s (Jeune ↔ Bagyeli ↔ Narrateur) ---- */
-  {start: 25.0, end: 29.5, speaker: 'jeune', fr: 'À Bipaga 1, ma CNI, je l’obtiens sur place.', en: 'In Bipaga 1, I get my ID card right here.'},
+  {start: 25.0, end: 29.5, speaker: 'jeune', fr: 'À Bipaga 1, je demande une copie certifiée conforme de mon acte de naissance.', en: 'In Bipaga 1, I request a certified copy of my birth certificate.'},
   {start: 30.0, end: 34.5, speaker: 'bagyeli', fr: 'Nos actes arrivent dans nos 23 campements, 790 personnes.', en: 'Our records reach our 23 camps, 790 people.'},
-  {start: 35.0, end: 39.5, speaker: 'narrator', fr: 'État civil et CNI jusque dans les campements Bagyeli.', en: 'Civil records and IDs, right into the Bagyeli camps.'},
+  {start: 35.0, end: 39.5, speaker: 'narrator', fr: 'Naissance, mariage, décès : des copies certifiées conformes pour tous.', en: 'Certified copies of birth, marriage and death records for all.'},
   {start: 40.0, end: 44.5, speaker: 'jeune', fr: 'Je paie par mobile money, le reçu arrive au téléphone.', en: 'I pay by mobile money, the receipt hits my phone.'},
-  {start: 45.0, end: 49.5, speaker: 'bagyeli', fr: 'Le guichet reste ouvert, dans nos langues locales.', en: 'The counter stays open, in our own languages.'},
+  {start: 45.0, end: 49.5, speaker: 'bagyeli', fr: 'Communications officielles d’intérêt général en langues locales, bilinguisme français-anglais.', en: 'Official public-interest communications in local languages, promoting French-English bilingualism.'},
   {start: 50.0, end: 54.5, speaker: 'narrator', fr: 'La carte des chantiers montre chaque franc dépensé.', en: 'The works map shows every franc spent.'},
   {start: 55.0, end: 59.5, speaker: 'jeune', fr: 'Un numéro d’alerte signale les pannes, réponse rapide.', en: 'A hotline reports breakdowns, with a fast response.'},
 
@@ -46,7 +46,7 @@ const MASTER: MasterCue[] = [
   {start: 100.0, end: 104.5, speaker: 'aine', fr: 'Quatre annexes, un conseiller, l’hôtel de ville à Fifinda.', en: 'Four offices, a councillor, the town hall in Fifinda.'},
   {start: 105.0, end: 109.5, speaker: 'narrator', fr: 'L’eau potable passe de 46 à 80 pour cent.', en: 'Drinking water rises from 46 to 80 percent.'},
   {start: 110.0, end: 114.5, speaker: 'aine', fr: 'Trois châteaux d’eau réparés, des forages avec COGES.', en: 'Three water towers repaired, boreholes with COGES.'},
-  {start: 115.0, end: 119.5, speaker: 'narrator', fr: 'Deux CSI neufs : Bipaga 1, Bonguen, mortalité −50 %.', en: 'Two new clinics: Bipaga 1, Bonguen, mortality −50%.'},
+  {start: 115.0, end: 119.5, speaker: 'narrator', fr: 'À Bipaga 1 et Bonguen, réduire considérablement la mortalité infantile.', en: 'In Bipaga 1 and Bonguen, significantly reduce infant mortality.'},
   {start: 120.0, end: 124.5, speaker: 'aine', fr: 'Cent huit kilomètres d’électricité, quarante-six de routes.', en: '108 kilometres of power, 46 of roads.'},
   {start: 125.0, end: 129.5, speaker: 'narrator', fr: 'Ville verte, PUGDT : nos terres sécurisées.', en: 'Green Town, PUGDT: our land secured.'},
   {start: 130.0, end: 134.5, speaker: 'aine', fr: 'PCD, PIA, SIMBA, CIPM : chaque franc tracé.', en: 'PCD, PIA, SIMBA, CIPM: every franc tracked.'},
@@ -100,7 +100,7 @@ const EAU_SANTE = whatsapp([
 const NUM_BAGYELI = whatsapp([
   {fr: 'La Mairie Numérique reliera Fifinda aux 36 villages.', en: 'The Digital Town Hall will link Fifinda to all 36 villages.'},
   {fr: 'Suivre ses demandes d’actes d’état civil à distance.', en: 'Track requests for civil registry documents online.'},
-  {fr: 'CNI et actes de naissance pour tous, y compris les Bagyeli.', en: 'National IDs and birth certificates for all, including the Bagyeli.'},
+  {fr: 'Copies certifiées conformes d’actes de naissance, mariage et décès.', en: 'Certified copies of birth, marriage and death records.'},
   {fr: 'Les équipes d’état civil iront dans les campements.', en: 'Civil registry teams will visit Bagyeli communities.'},
   {fr: 'Payer par mobile money et recevoir un reçu numérique.', en: 'Pay by mobile money and get a digital receipt.'},
   {fr: 'L’objectif : zéro déplacement coûteux pour ces démarches.', en: 'The goal: no more costly trips for these services.'},

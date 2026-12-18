@@ -98,7 +98,7 @@ export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}
     </Shot>
 
     {/* 3 · 110–115 s — Aîné : châteaux d'eau réparés, forages COGES */}
-    <Shot from={300} to={450} speaker="aine" name="5-3 Photo forages">
+    <Shot from={300} to={420} speaker="aine" name="5-3 Photo forages">
       <PhotoShot
         src={ASSETS.forage}
         label="Forage communautaire"
@@ -113,22 +113,13 @@ export const Seq5Sovereignty: React.FC<{lang: Lang; dur: number}> = ({lang, dur}
       />
     </Shot>
 
-    {/* 4 · 115–120 s — Narrateur : deux centres de santé, mortalité −50 % */}
-    <Shot from={450} to={600} mode="slideL" name="5-4 Photo clinique">
-      <PhotoShot
-        src={ASSETS.clinique}
-        label="Centre de santé"
-        dur={150}
-        lang={lang}
+    {/* 4 · 114–120 s — CSI : objectif de réduction de la mortalité infantile */}
+    <Shot from={420} to={600} mode="slideL" name="5-4 Flow H · CSI">
+      <FlowHero scene="H" lang={lang} dur={180}
         kicker={tr(lang, 'SANTÉ DE PROXIMITÉ', 'CARE CLOSE BY')}
-        stat={<BigCount to={2} start={12} dur={55} />}
-        title={tr(lang, 'centres de santé neufs', 'new health centres')}
-        sub={tr(lang, 'Bipaga 1 · Bonguen — mortalité −50 %', 'Bipaga 1 · Bonguen — mortality −50%')}
-        kbFrom={1.05}
-        kbTo={1.16}
-        position="center 45%"
-        pos="tl"
-      />
+        title={tr(lang, 'CSI Bipaga 1 & Bonguen', 'Bipaga 1 & Bonguen health centres')}
+        sub={tr(lang, 'Réduire considérablement la mortalité infantile', 'Significantly reduce infant mortality')}
+        hint={tr(lang, 'Deux centres de santé', 'Two health centres')} />
     </Shot>
 
     {/* 5 · 120–125 s — Aîné : 108 km d'électricité, 46 km de routes */}

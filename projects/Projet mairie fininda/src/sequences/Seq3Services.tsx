@@ -8,6 +8,7 @@ import {FlowNetwork} from '../components/FlowNetwork';
 import {
   BigCount,
   Coins,
+  FlowHero,
   PanelPhoto,
   PanelStat,
   PhotoShot,
@@ -27,15 +28,15 @@ import {tr, type Lang} from '../theme';
  */
 export const Seq3Services: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) => (
   <SceneFade dur={dur}>
-    {/* 1 · 25–30 s — Jeune : ma CNI sur place */}
-    <Shot from={0} to={150} speaker="jeune" name="3-1 Flow B · CNI">
+    {/* 1 · 25–30 s — Jeune : mes actes sur place */}
+    <Shot from={0} to={150} speaker="jeune" name="3-1 Demande d’acte">
       <AbsoluteFill style={{background: '#06233a', alignItems: 'center', justifyContent: 'center'}}>
         <AppWindowFrame title={tr(lang, 'Mairie numérique', 'Digital town hall')} url="lokoundje.cm/services" width={1050} height={620}>
           <div style={{background: '#f6f4ec', height: '100%', padding: '55px 75px', boxSizing: 'border-box', color: '#102948', fontSize: 32}}>
-            <div style={{fontSize: 48, fontWeight: 900}}>{tr(lang, 'Demande de CNI', 'ID card request')}</div>
+            <div style={{fontSize: 48, fontWeight: 900}}>{tr(lang, 'Copie certifiée conforme', 'Certified copy request')}</div>
             <p>{tr(lang, 'Guichet de Bipaga 1', 'Bipaga 1 local counter')}</p>
             <div style={{border: '2px solid #879a9c', background: 'white', borderRadius: 10, padding: 20, marginTop: 30}}>
-              <HumanTypewriter text={tr(lang, 'Je souhaite faire ma CNI sur place', 'I would like to request my ID locally')} startFrame={12} />
+              <HumanTypewriter text={tr(lang, 'Copie de mon acte de naissance', 'Copy of my birth certificate')} startFrame={12} />
             </div>
             <div style={{marginTop: 30, background: '#0a5c78', borderRadius: 10, color: 'white', display: 'inline-block', padding: '16px 55px', fontWeight: 800}}>{tr(lang, 'ENVOYER', 'SEND')}</div>
           </div>
@@ -80,8 +81,8 @@ export const Seq3Services: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) =
         kicker={tr(lang, 'MAIRIE NUMÉRIQUE', 'DIGITAL TOWN HALL')}
         visual={<FlowNetwork width={660} height={320} villagesLabel={tr(lang, '36 VILLAGES', '36 VILLAGES')} />}
         big={<BigCount to={23} start={14} dur={60} suffix=" campements" />}
-        title={tr(lang, 'État civil & CNI, partout', 'Civil registry & IDs, everywhere')}
-        sub={tr(lang, 'Le réseau relie Fifinda à chaque village', 'The network links Fifinda to every village')}
+        title={tr(lang, 'Actes d’état civil, partout', 'Civil records, everywhere')}
+        sub={tr(lang, 'Naissance · mariage · décès · permis de bâtir et de démolir', 'Birth · marriage · death · building and demolition permits')}
       />
     </Shot>
 
@@ -100,20 +101,13 @@ export const Seq3Services: React.FC<{lang: Lang; dur: number}> = ({lang, dur}) =
       />
     </Shot>
 
-    {/* 5 · 45–50 s — Bagyeli : le guichet reste ouvert, dans nos langues */}
-    <Shot from={600} to={750} speaker="bagyeli" name="3-5 Photo guichet">
-      <PhotoShot
-        src={ASSETS.etatCivil}
-        label="Guichet d'état civil"
-        dur={150}
-        lang={lang}
-        kicker={tr(lang, 'GUICHET PHYSIQUE', 'PHYSICAL COUNTER')}
-        title={tr(lang, 'Ouvert, dans nos langues', 'Open, in our languages')}
-        sub={tr(lang, 'Le numérique ne remplace pas l’accueil', 'Digital never replaces a warm welcome')}
-        kbFrom={1.06}
-        kbTo={1.18}
-        position="center 45%"
-      />
+    {/* 5 · 45–50 s — communications officielles et bilinguisme */}
+    <Shot from={600} to={750} speaker="bagyeli" name="3-5 Flow G · langues et bilinguisme">
+      <FlowHero scene="G" lang={lang} dur={150}
+        kicker={tr(lang, 'COMMUNICATIONS OFFICIELLES', 'OFFICIAL COMMUNICATIONS')}
+        title={tr(lang, 'Langues locales & bilinguisme', 'Local languages & bilingualism')}
+        sub={tr(lang, 'Intérêt général · français / anglais', 'Public interest · French / English')}
+        hint={tr(lang, 'Communications en langues locales', 'Communications in local languages')} />
     </Shot>
 
     {/* 6 · 50–55 s — Narrateur : la carte publique des chantiers */}
